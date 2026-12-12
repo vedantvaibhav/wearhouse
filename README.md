@@ -167,6 +167,7 @@ bring them back. Deleting a file still offers Undo.
 
 - Light is the default for anyone who opens the link (`?theme=dark` or the account menu switches; a choice is remembered per browser).
 - No outline on the panels in either theme; they sit 8px in from the sides and the bottom.
-- README cards are filled, with a slash mark, and carry the folder's **MCP link** (`https://mcp.shopos.ai/warehouse/<warehouse id>/<folder>`) to share with people.
+- (Replaced below) README cards per folder.
 - Rules: **Add a rule** (name, the rule, applies to) instead of Add files.
 - Phone: menus open as sheets from the bottom over a dimmed page; the Flows control floats over everything in the page's opposite colours and pushes nothing up.
+- One README for the whole Warehouse (2026-12-13): a **README** button in the top bar on every page opens it, with the Warehouse's MCP link (`https://mcp.shopos.ai/warehouse/<warehouse id>`) to share and a section per folder. Folders no longer carry their own README.

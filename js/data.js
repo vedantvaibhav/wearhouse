@@ -202,7 +202,8 @@ WH.SOURCES = [
     inspiration: 'Moodboards\n\nLooks to follow, made from our own pictures and links we like.\n\n- The AI reads three things from a board: the mood, the pose type and the palette.\n- Start a board with New moodboard, or drop pictures here.',
     playbook: 'Rules\n\nWhat Claude and ChatGPT read first, before they make anything. How the brand sounds lives in Media › Voice.\n\n- Read this first stays at the top. Keep it short.\n- A rule applies to the whole brand or to one folder.\n- The AI reads the approved version. A draft or a rule added via Claude waits for an owner.\n- Notes need no approval.',
   };
-  WH.FOLDERS.forEach((fo) => add(fo.id, 'README.md', 'readme', { source: 'Written by ShopOS', size: '1 KB', pin: true, text: '# ' + README[fo.id] }));
+  WH.README = '# Olio Pizza’s Warehouse\n\nEverything Claude and ChatGPT know about Olio Pizza, in seven folders. They read this page first, then the folders it points to.\n\n- Anyone you invite can add files. What Claude adds waits for an owner.\n- Share the MCP link to give someone’s Claude or ChatGPT the whole Warehouse.\n\n'
+    + WH.FOLDERS.map((fo) => { const [name, ...rest] = README[fo.id].split('\n'); return `## ${name}\n${rest.join('\n')}`; }).join('\n\n');
 
   // when each was filed: spread over the last day, in a fixed shuffled order
   files.forEach((f) => { f.added = mins(4 + Math.round(rnd() * 1380)); });

@@ -600,6 +600,7 @@
         <a class="top__brand" href="#/" data-act="home" aria-label="Warehouse home">${logo()}<span class="top__word">Warehouse</span></a>
         <span class="top__gap"></span>
         <div class="top__right">
+          <button type="button" class="topreadme" data-act="modal" data-id="readme" aria-haspopup="dialog" aria-label="README: how this Warehouse works">${ic('slash')}<span>README</span></button>
           ${iconbtn('search', 'Search (press / or ⌘K)', 'search-open', 'aria-haspopup="dialog"')}
           ${connectPill('chip')}
           <div class="has-pop"><button type="button" class="me" data-act="menu" data-id="me" aria-expanded="${m === 'me'}" aria-haspopup="menu" aria-label="Account"><span class="ds-avatar ds-avatar--sm ds-avatar--square">${h(u.name.split(' ').map((w) => w[0]).join(''))}</span></button>
@@ -717,16 +718,8 @@
   }
   // Every folder opens with its README: what goes in it and how the AI uses it
   // A folder's MCP link: paste it into Claude or ChatGPT as a connector and that folder is all it sees.
-  const mcpLink = (fid) => `https://mcp.shopos.ai/warehouse/${WH.BRAND.whId}/${fid}`;
-  function readme(fid) {
-    const x = readmeOf(fid);
-    if (!x) return '';
-    const first = x.text.split('\n').filter((l) => l.trim() && !l.startsWith('#'))[0] || '';
-    const link = mcpLink(fid), done = S.ui.copied === link;
-    return `<div class="readme"><button type="button" class="readme__open" data-act="open-file" data-id="${x.id}"><span class="readme__ic">${ic('slash')}</span><span class="readme__t"><b>README</b><span>${h(first)}</span></span></button>
-      <button type="button" class="readme__go readme__mcp${done ? ' is-done' : ''}" data-act="copy-mcp" data-id="${fid}" aria-label="Copy the MCP link to share ${h(folder(fid).name)}">${ic(done ? 'ok' : 'link')}<span>${done ? 'Copied' : 'MCP link'}</span></button>
-      <span class="readme__go" aria-hidden="true">Read${ic('right')}</span></div>`;
-  }
+  const mcpLink = () => `https://mcp.shopos.ai/warehouse/${WH.BRAND.whId}`;
+
   // What sits on top of a file in the drawer: a draft that waits, an approval, a review the AI could not read
   function approval(x) {
     const note = (kind, text, acts) => `<div class="note note--${kind}"><p>${text}</p>${acts ? `<div class="note__acts">${acts}</div>` : ''}</div>`;
@@ -1029,7 +1022,6 @@
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
           ${more}</div>${acts}</div>` : ''}
       </div>
-      ${loading || !all.length ? '' : readme(f.id)}
       ${f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id) : ''}
       ${f.id === 'brand-kit' && !loading && all.length && S.ui.kit !== 'files' ? kitPanel(list, r.b) : body}
     </main>`;
@@ -1081,11 +1073,12 @@
     const m = S.ui.modal;
     if (!m) return '';
     if (m === 'search') return palShell();
-    const shellOf = (o) => `<div class="ds-overlay" data-act="overlay"><div class="ds-modal ds-modal--md" role="dialog" aria-modal="true" aria-labelledby="mt">
+    const shellOf = (o) => `<div class="ds-overlay" data-act="overlay"><div class="ds-modal ds-modal--${o.size || 'md'}" role="dialog" aria-modal="true" aria-labelledby="mt">
       <button type="button" class="ds-close ds-close--lg ds-modal__close" aria-label="Close" data-act="close-modal">${ic('x')}</button>
       <div class="ds-modal__header"><div class="ds-modal__text"><h3 class="ds-modal__title" id="mt">${o.title}</h3><p class="ds-modal__sub">${o.sub}</p></div></div>
       ${o.body ? `<div class="ds-modal__body">${o.body}</div>` : ''}${o.foot ? `<div class="ds-modal__footer ds-modal__footer--end">${o.foot}</div>` : ''}</div></div>`;
     if (m === 'wh-delete') return shellOf({ title: `Delete ${h(S.brand.name)}’s Warehouse?`, sub: 'Every file goes with it, for everyone. This can’t be undone.', body: '', foot: `${btn('Keep it', { size: 'lg', act: 'close-modal' })}${btn('Delete the Warehouse', { kind: 'primary', size: 'lg', act: 'wh-delete-yes', cls: 'ds-btn--destructive' })}` });
+    if (m === 'readme') return shellOf({ size: 'lg', title: 'README', sub: 'How this Warehouse works. Claude and ChatGPT read it before anything else.', body: `<div class="rdm"><div class="rdm__share"><span class="strong">MCP link</span><span class="xs muted">Share it so anyone’s Claude or ChatGPT can use the whole Warehouse.</span>${copyRow(mcpLink())}</div><div class="doc rdm__doc">${md(WH.README)}</div></div>`, foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
     if (m === 'ai-input') return shellOf({ title: 'The exact input', sub: `What Claude and ChatGPT get ${S.ui.scope === 'all' ? 'for the whole brand' : 'for ' + h(folder(S.ui.scope).name)}, word for word.`, body: `<pre class="aiin" tabindex="0">${h(aiInput())}</pre>`, foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
     if (m === 'proc-edit') return shellOf({ title: 'What the AI pulls from each review', sub: 'New reviews use this from the moment you save. Reviews already read keep their tags.', body: `<form novalidate class="tfld"><label class="ds-label" for="in-proc">Instructions</label><textarea id="in-proc" class="ds-textarea prop__ta" rows="5" data-bind="ui.procText" data-autofocus>${h(S.ui.procText)}</textarea></form>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Save', { kind: 'primary', size: 'lg', act: 'proc-save' })}` });
     if (m === 'connect') return shellOf({ title: 'Use it in Claude or ChatGPT', sub: 'One link and one ID. That’s all they need.', body: connectBody(true) });
@@ -1241,7 +1234,7 @@
       // LATER: ['Editing a proposal', () => at('/attention/p1', inn, () => ACT['prop-edit']({ dataset: { id: 'p1' } }))],
       ['A draft rule waits', () => at(`/f/playbook/${WH.FILES.find((x) => x.draft).id}`, () => { inn(); S.seen.add('playbook'); S.ui.compare = WH.FILES.find((x) => x.draft).id; })],
       ['A picture waits', () => at(`/f/images/${WH.FILES.find((x) => x.status === 'waiting').id}`, () => { inn(); S.seen.add('images'); })],
-      ['A folder’s README', () => at(`/f/brand-kit/${WH.FILES.find((x) => x.kind === 'readme' && x.folder === 'brand-kit').id}`, () => { inn(); S.seen.add('brand-kit'); })],
+      ['The README', () => at('/', () => { inn(); S.ui.modal = 'readme'; })],
       ['Rules as a table', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); })],
       ['Add a rule', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); ACT['rule-new'](); })],
       ['Voice in Media', () => at('/f/images', () => { inn(); S.seen.add('images'); S.ui.grpNext = 'voice'; })],
@@ -1504,7 +1497,6 @@
       go(`/f/${from}`); return false;
     },
     'delete-file': (el) => { const r = route(); trashFile(fileById(el.dataset.id)); go(`/f/${r.a}`); return false; },
-    'copy-mcp': (el) => { const f = folder(el.dataset.id); ACT.copy({ dataset: { id: mcpLink(f.id) } }); toast(`Copied the MCP link for ${f.name}. Anyone with access can add it to Claude or ChatGPT.`); },
     'rule-new': () => { Object.assign(S.ui, { modal: 'rule', menu: null, errs: {}, rname: '', rtext: '', rapp: 'all' }); },
     'rule-save': () => {
       const name = S.ui.rname.trim(), text = S.ui.rtext.trim();
