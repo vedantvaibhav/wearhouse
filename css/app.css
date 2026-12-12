@@ -405,6 +405,7 @@ body.panel-open .top{margin-right:calc(var(--push) * -1);transition:margin-right
 .fhead h1{font-size:var(--display-xs);line-height:var(--display-xs--lh);font-weight:var(--font-medium);letter-spacing:-0.02em}
 .fhead p{color:var(--text-tertiary)}
 .fhead__tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fhead__more{display:contents}
 .fhead__tools .iconbtn{width:var(--size-control);height:var(--size-control);background:var(--bg-quaternary);color:var(--fg-secondary)}
 
 /* Brand kit: line tabs under the header; colours, type and logos each get the page to themselves */
@@ -1099,3 +1100,22 @@ a.arow__n:hover{text-decoration:underline}
 .th--audio{display:grid;place-items:center;background:var(--bg-tertiary)}
 .th__wave{display:flex;align-items:center;gap:3%;width:66%;height:38%}
 .th__wave i{flex:1;height:var(--h);border-radius:99px;background:var(--fg-tertiary)}
+
+/* ================= phone: a folder's main button sits beside its title ================= */
+@media (max-width:640px){
+  .fhead{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:12px;row-gap:4px;align-items:center}
+  .fhead > .cover{grid-column:1;grid-row:1 / span 2;align-self:start}
+  .fhead__text{display:contents}
+  .fhead h1{grid-column:2;grid-row:1;min-width:0;font-size:var(--text-xl);line-height:1.25}
+  .fhead__text > p{grid-column:2 / -1;grid-row:2;align-self:start;font-size:var(--text-sm)}
+  .fhead__use{grid-column:2 / -1;grid-row:3}
+  .fhead__tools{display:contents}
+  .fhead__tools > .ds-btn{grid-column:3;grid-row:1}
+  .fhead__more{grid-column:2 / -1;grid-row:4;display:flex;gap:6px;margin-top:6px}
+  .fhead__more:not(:has(*)){display:none}
+  .fhead__use + .fhead__more{grid-row:4}
+  .fhead__tools .ds-btn{height:var(--size-control-sm);padding:0 10px;font-size:var(--text-sm)}
+  .fhead__tools .iconbtn{width:var(--size-control-sm);height:var(--size-control-sm)}
+  .wall,.page{margin-bottom:0;border-radius:var(--radius-card) var(--radius-card) 0 0}
+  .wall{padding-bottom:40px}
+}

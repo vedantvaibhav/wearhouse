@@ -1007,7 +1007,8 @@
     const acts = boards ? btn('New moodboard', { kind: 'primary', icon: 'plus', act: 'board-new' })
       : f.id === 'competitors' ? btn('Add a competitor', { kind: 'primary', icon: 'plus', act: 'comp-new' })
       : f.id === 'playbook' ? btn('Add a rule', { kind: 'primary', icon: 'plus', act: 'rule-new' })
-      : `${f.process ? btn(S.proc.on ? 'Pause' : 'Resume', { icon: S.proc.on ? 'pause' : 'play', act: 'proc-toggle' }) : ''}${links ? btn('Paste a link', { icon: 'link', act: 'modal', id: 'link' }) : ''}${btn('Add files', { kind: 'primary', icon: 'upload', act: 'pick' })}`;
+      : btn('Add files', { kind: 'primary', icon: 'upload', act: 'pick' });
+    const more = `${f.process ? btn(S.proc.on ? 'Pause' : 'Resume', { icon: S.proc.on ? 'pause' : 'play', act: 'proc-toggle' }) : ''}${links ? btn('Paste a link', { icon: 'link', act: 'modal', id: 'link' }) : ''}`;   // beside the main button on a wide screen; under the title on a phone
     let body;
     if (loading) body = `<div class="grid" role="status" aria-label="Loading ${h(f.name)}">${skelTiles(14)}</div>`;
     else if (!all.length) body = `<div class="empty${A('grid', 'ds-appear')}">
@@ -1024,9 +1025,9 @@
       <div class="fhead${A('view', 'enter')}">
         ${cover(f, true)}
         <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${useChip(f)}</div>
-        ${all.length || loading ? `<div class="fhead__tools">
+        ${all.length || loading ? `<div class="fhead__tools"><div class="fhead__more">
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
-          ${acts}</div>` : ''}
+          ${more}</div>${acts}</div>` : ''}
       </div>
       ${loading || !all.length ? '' : readme(f.id)}
       ${f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id) : ''}
