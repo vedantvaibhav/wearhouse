@@ -56,7 +56,7 @@
   }
   // The loader: a small square grid whose cells come and go at random (the wall's cells, not a spinner).
   const cells = (n = 9, cls = '') => `<span class="cells ${cls}" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="animation-delay:-${((i * 37 + 11) % 100) * 14}ms"></i>`).join('')}</span>`;
-  const logo = () => '<img class="logo light-only" src="assets/brand/logo-ink.svg" alt="ShopOS"><img class="logo dark-only" src="assets/brand/logo-white.svg" alt="ShopOS">';
+  const logo = () => '<img class="logo light-only" src="assets/brand/logo-ink.svg?v=bw" alt="ShopOS"><img class="logo dark-only" src="assets/brand/logo-white.svg?v=bw" alt="ShopOS">';
 
   /* ================= state ================= */
   const Q = new URLSearchParams(location.search);

@@ -168,7 +168,7 @@
   }
 
   /* ================= sign in: only people ShopOS has given access ================= */
-  const logo = () => `<img class="auth__logo light-only" src="assets/brand/logo-ink.svg" alt="ShopOS"><img class="auth__logo dark-only" src="assets/brand/logo-white.svg" alt="ShopOS">`;
+  const logo = () => `<img class="auth__logo light-only" src="assets/brand/logo-ink.svg?v=bw" alt="ShopOS"><img class="auth__logo dark-only" src="assets/brand/logo-white.svg?v=bw" alt="ShopOS">`;
 
   function viewSignIn() {
     return `<div class="auth"><div class="auth__card ${S.ui.fresh ? 'ds-appear-stagger' : ''}">
@@ -223,7 +223,7 @@
     }
     return `<div class="focus">
       <aside class="focus__side">
-        <div class="rail__logo"><img class="light-only" src="assets/brand/logo-ink.svg" alt="ShopOS"><img class="dark-only" src="assets/brand/logo-white.svg" alt="ShopOS"><span>Warehouse</span></div>
+        <div class="rail__logo"><img class="light-only" src="assets/brand/logo-ink.svg?v=bw" alt="ShopOS"><img class="dark-only" src="assets/brand/logo-white.svg?v=bw" alt="ShopOS"><span>Warehouse</span></div>
         <div class="row">${b ? mark(b) : `<span class="mark" style="background:var(--fg-quinary)">+</span>`}<span class="strong">${h(name)}</span></div>
         <ol class="ds-steps-v">${steps}</ol>
       </aside>
@@ -435,7 +435,7 @@
     const others = S.brands;
     return `<nav class="rail" aria-label="Warehouse">
       <div class="rail__top">
-        <div class="rail__logo"><img class="light-only" src="assets/brand/logo-ink.svg" alt="ShopOS"><img class="dark-only" src="assets/brand/logo-white.svg" alt="ShopOS"><span>Warehouse</span></div>
+        <div class="rail__logo"><img class="light-only" src="assets/brand/logo-ink.svg?v=bw" alt="ShopOS"><img class="dark-only" src="assets/brand/logo-white.svg?v=bw" alt="ShopOS"><span>Warehouse</span></div>
         <div class="ws-wrap">
           <button type="button" class="ws" data-act="menu" data-id="ws" aria-expanded="${S.ui.menu === 'ws'}" aria-haspopup="menu">${mark(b)}<span class="ws__text"><span class="ws__name">${h(b.name)}</span><span class="ws__sub">${h(b.group || 'Brand')}</span></span>${ic('chev')}</button>
           ${S.ui.menu === 'ws' ? `<div class="ds-menu pop" role="menu"><div class="shell-ws-menu__label ds-menu__header xs muted">Switch brand</div>
