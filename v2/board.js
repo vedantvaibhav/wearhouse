@@ -9,13 +9,13 @@
   /* ===== Illustrations: every path in one place. Each <img> falls back to an inline SVG placeholder
      (see PH below) if its file is missing. ===== */
   const ILLUS = {
-    emptyBoard: '../public/illustrations/empty-board.png',
-    scribbleIdle: '../public/illustrations/scribble-idle.png',
-    scribbleThinking: '../public/illustrations/scribble-thinking.png',
-    scribbleTalking: '../public/illustrations/scribble-talking.png',
-    references: '../public/illustrations/references.png',
-    loading: '../public/illustrations/loading.png',
-    nothingHere: '../public/illustrations/nothing-here.png',
+    emptyBoard: '../assets/illustrations/empty-board.png',
+    scribbleIdle: '../assets/illustrations/scribble-idle.png',
+    scribbleThinking: '../assets/illustrations/scribble-thinking.png',
+    scribbleTalking: '../assets/illustrations/scribble-talking.png',
+    references: '../assets/illustrations/references.png',
+    loading: '../assets/illustrations/loading.png',
+    nothingHere: '../assets/illustrations/nothing-here.png',
   };
   ['scribbleIdle', 'scribbleThinking', 'scribbleTalking'].forEach((k) => { new Image().src = ILLUS[k]; });   // so the agent never blinks between states
 
