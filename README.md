@@ -162,3 +162,11 @@ The button in the top bar switches between light and dark in one click.
 Switched off on 2026-12-13 until the folders are signed off: **Needs attention** (and proposals), **What the AI sees**
 and **Trash**. Their views, routes and flow steps are still in `js/app.js`, commented with `LATER`; search for it to
 bring them back. Deleting a file still offers Undo.
+
+## Round of 2026-12-13 (late)
+
+- Light is the default for anyone who opens the link (`?theme=dark` or the account menu switches; a choice is remembered per browser).
+- No outline on the panels in either theme; they sit 8px in from the sides and the bottom.
+- README cards are filled, with a slash mark, and carry the folder's **MCP link** (`https://mcp.shopos.ai/warehouse/<warehouse id>/<folder>`) to share with people.
+- Rules: **Add a rule** (name, the rule, applies to) instead of Add files.
+- Phone: menus open as sheets from the bottom over a dimmed page; the Flows control floats over everything in the page's opposite colours and pushes nothing up.

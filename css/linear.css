@@ -57,7 +57,7 @@
   --field-border:#3e3e44; --field-border-hover:#62666d;
   --plank:#2a2a2f; --plank-hi:#3c3c43; --plank-edge:#0c0c0e;
   --hero-field:#28282c; --hero-shadow:0 0 0 0 transparent;
-  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1c1c20 0%,#151518 40%,#0e0e10 75%,#09090a 100%);
+  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1e1e22 0%,#18181b 40%,#131315 75%,#111113 100%);
   --wall-glow:radial-gradient(closest-side,rgb(255 255 255 / .06),rgb(255 255 255 / .025) 55%,rgb(255 255 255 / 0));
   --wall-dot:rgb(255 255 255 / .085); --wall-cross:rgb(255 255 255 / .22); --wall-ghost:rgb(255 255 255 / .22);   /* quieter than in light: white on near-black carries further */
   --frame-line:rgb(255 255 255 / .12); --fill-on-frame:#1c1c1f;
@@ -83,7 +83,7 @@
   --field-border:#3e3e44; --field-border-hover:#62666d;
   --plank:#2a2a2f; --plank-hi:#3c3c43; --plank-edge:#0c0c0e;
   --hero-field:#28282c; --hero-shadow:0 0 0 0 transparent;
-  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1c1c20 0%,#151518 40%,#0e0e10 75%,#09090a 100%);
+  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1e1e22 0%,#18181b 40%,#131315 75%,#111113 100%);
   --wall-glow:radial-gradient(closest-side,rgb(255 255 255 / .06),rgb(255 255 255 / .025) 55%,rgb(255 255 255 / 0));
   --wall-dot:rgb(255 255 255 / .085); --wall-cross:rgb(255 255 255 / .22); --wall-ghost:rgb(255 255 255 / .22);   /* quieter than in light: white on near-black carries further */
   --frame-line:rgb(255 255 255 / .12); --fill-on-frame:#1c1c1f;

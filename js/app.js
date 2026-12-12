@@ -24,6 +24,7 @@
   };
   // icons this app needs that the icon set does not have, built the same way (so they animate the same way)
   const MORE = {
+    slash: '<svg class="ds-icon" data-icon="slash-square" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m14.5 7.5-5 9"/></svg>',
     md: '<svg class="ds-icon" data-icon="markdown" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 15V9l2.5 3L11 9v6"/><path d="M17 9v6"/><path d="m14.5 12.5 2.5 2.5 2.5-2.5"/></svg>',
     filter: '<svg class="ds-icon" data-icon="list-filter" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M3 6h18" pathLength="1" style="--i:0"/><path d="M7 12h10" pathLength="1" style="--i:1"/><path d="M10 18h4" pathLength="1" style="--i:2"/></g></svg>',
   };
@@ -76,7 +77,7 @@
     user: store.get('wh-user') === '1',
     ready: store.get('wh-ready') === '1',        // set-up finished
     apps: (store.get('wh-conn') || '').split(',').filter(Boolean),   // which of 'claude', 'chatgpt' are connected
-    theme: Q.get('theme') || localStorage.getItem('wh-theme') || 'system',
+    theme: Q.get('theme') || localStorage.getItem('wh-theme') || 'light',   // light for anyone the link is shared with; their own toggle is remembered
     brand: { ...WH.BRAND },
     ...seed(),
     seen: new Set(),                              // folders already opened this session (they load once)
@@ -659,7 +660,6 @@
     return `<main class="wall${A('arrive', 'is-arriving')}">
       <section class="hero">
         <h1>${hello}, ${h(WH.USER.name.split(' ')[0])}</h1>
-        <p>Everything Claude and ChatGPT know about ${h(S.brand.name)}, in ${['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][WH.FOLDERS.length]} folders.</p>
         ${searchBtn('hero__search', 'lg')}
         ${actions()}
       </section>
@@ -716,11 +716,16 @@
     return `<div class="has-pop fhead__use">${btn(u === 'search' ? 'Search only' : 'Claude and ChatGPT read this', { kind: 'tertiary', size: 'sm', icon: u === 'search' ? 'search' : 'eye', after: 'chev', act: 'menu', id: 'use', attrs: `aria-expanded="${open}" aria-haspopup="menu"` })}${open ? radioMenu([['ai', 'Claude and ChatGPT read it', 'They load it when they make something.'], ['search', 'Search only', 'People can search it. The AI doesn’t load it.']], u, 'use', '', 'usemenu') : ''}</div>`;
   }
   // Every folder opens with its README: what goes in it and how the AI uses it
+  // A folder's MCP link: paste it into Claude or ChatGPT as a connector and that folder is all it sees.
+  const mcpLink = (fid) => `https://mcp.shopos.ai/warehouse/${WH.BRAND.whId}/${fid}`;
   function readme(fid) {
     const x = readmeOf(fid);
     if (!x) return '';
     const first = x.text.split('\n').filter((l) => l.trim() && !l.startsWith('#'))[0] || '';
-    return `<button type="button" class="readme" data-act="open-file" data-id="${x.id}"><span class="readme__ic">${ic('md')}</span><span class="readme__t"><b>README</b><span>${h(first)}</span></span><span class="readme__go">Read${ic('right')}</span></button>`;
+    const link = mcpLink(fid), done = S.ui.copied === link;
+    return `<div class="readme"><button type="button" class="readme__open" data-act="open-file" data-id="${x.id}"><span class="readme__ic">${ic('slash')}</span><span class="readme__t"><b>README</b><span>${h(first)}</span></span></button>
+      <button type="button" class="readme__go readme__mcp${done ? ' is-done' : ''}" data-act="copy-mcp" data-id="${fid}" aria-label="Copy the MCP link to share ${h(folder(fid).name)}">${ic(done ? 'ok' : 'link')}<span>${done ? 'Copied' : 'MCP link'}</span></button>
+      <span class="readme__go" aria-hidden="true">Read${ic('right')}</span></div>`;
   }
   // What sits on top of a file in the drawer: a draft that waits, an approval, a review the AI could not read
   function approval(x) {
@@ -1001,6 +1006,7 @@
     // Moodboards has one way in: a new moodboard, which takes uploads, links and pictures from Media itself
     const acts = boards ? btn('New moodboard', { kind: 'primary', icon: 'plus', act: 'board-new' })
       : f.id === 'competitors' ? btn('Add a competitor', { kind: 'primary', icon: 'plus', act: 'comp-new' })
+      : f.id === 'playbook' ? btn('Add a rule', { kind: 'primary', icon: 'plus', act: 'rule-new' })
       : `${f.process ? btn(S.proc.on ? 'Pause' : 'Resume', { icon: S.proc.on ? 'pause' : 'play', act: 'proc-toggle' }) : ''}${links ? btn('Paste a link', { icon: 'link', act: 'modal', id: 'link' }) : ''}${btn('Add files', { kind: 'primary', icon: 'upload', act: 'pick' })}`;
     let body;
     if (loading) body = `<div class="grid" role="status" aria-label="Loading ${h(f.name)}">${skelTiles(14)}</div>`;
@@ -1105,6 +1111,9 @@
           ${err ? `<p class="ds-hint fld__err${A('err')}" role="alert">${h(err)}</p>` : ''}</div></div></form>`,
         foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Make the moodboard', { kind: 'primary', size: 'lg', act: 'board-save' })}` });
     }
+    if (m === 'rule') return shellOf({ title: 'Add a rule', sub: 'Write it the way you’d tell a new designer. Claude and ChatGPT follow it from the moment you save.', body: `<form novalidate class="cform">${field('Name', 'rname', { bind: 'ui.rname', value: S.ui.rname, ph: 'Never show a cold pizza', enter: 'rule-save', focus: true, auto: 'off' })}
+        <div class="tfld"><label class="ds-label" for="in-rtext">The rule</label><textarea id="in-rtext" class="ds-textarea prop__ta" rows="4" data-bind="ui.rtext" placeholder="Every picture shows the pizza hot: steam, melted cheese, a pull." ${S.ui.errs.rtext ? 'aria-invalid="true" aria-describedby="note-rtext"' : ''}>${h(S.ui.rtext)}</textarea>${S.ui.errs.rtext ? `<p class="ds-hint fld__err${A('err')}" id="note-rtext" role="alert">${h(S.ui.errs.rtext)}</p>` : ''}</div>
+        <div class="tfld"><label class="ds-label" for="in-rapp">Applies to</label><div class="ds-select"><select id="in-rapp">${[['all', 'The whole brand'], ...WH.FOLDERS.filter((o) => o.id !== 'playbook').map((o) => [o.id, o.name])].map(([v, t]) => `<option value="${v}" ${S.ui.rapp === v ? 'selected' : ''}>${h(t)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div></div></form>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Add the rule', { kind: 'primary', size: 'lg', act: 'rule-save' })}` });
     if (m === 'comp') return shellOf({ title: 'Add a competitor', sub: 'We read their site and what they post, and keep it here for people to search.', body: `<form novalidate class="cform">${field('Name', 'cname', { bind: 'ui.cname', value: S.ui.cname, ph: 'Slice Bros', enter: 'comp-save', focus: true, auto: 'off' })}${field('Website', 'curl', { bind: 'ui.curl', value: S.ui.curl, mode: 'url', ph: 'slicebros.co', icon: 'globe', enter: 'comp-save' })}${field('Instagram', 'cig', { bind: 'ui.cig', value: S.ui.cig, ph: '@slicebros', icon: 'at', enter: 'comp-save', optional: true })}</form>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Add the competitor', { kind: 'primary', size: 'lg', act: 'comp-save' })}` });
     const f = folder(route().a) || folder('inspiration');
     return shellOf({ title: `Add a link to ${h(f.name)}`, sub: 'A page, a post or an ad. We’ll keep the link and a snapshot of it.', body: `<form novalidate>${field('Link', 'link', { bind: 'ui.link', value: S.ui.link, mode: 'url', ph: 'https://', icon: 'link', enter: 'add-link', focus: true })}</form>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Add the link', { kind: 'primary', size: 'lg', act: 'add-link' })}` });
@@ -1233,6 +1242,7 @@
       ['A picture waits', () => at(`/f/images/${WH.FILES.find((x) => x.status === 'waiting').id}`, () => { inn(); S.seen.add('images'); })],
       ['A folder’s README', () => at(`/f/brand-kit/${WH.FILES.find((x) => x.kind === 'readme' && x.folder === 'brand-kit').id}`, () => { inn(); S.seen.add('brand-kit'); })],
       ['Rules as a table', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); })],
+      ['Add a rule', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); ACT['rule-new'](); })],
       ['Voice in Media', () => at('/f/images', () => { inn(); S.seen.add('images'); S.ui.grpNext = 'voice'; })],
       ['Brand identity', () => at('/f/brand-kit', () => { inn(); S.seen.add('brand-kit'); S.ui.kit = 'identity'; })],
       ['Search-only folder', () => at('/f/competitors', () => { inn(); S.seen.add('competitors'); S.ui.menu = 'use'; })],
@@ -1493,6 +1503,19 @@
       go(`/f/${from}`); return false;
     },
     'delete-file': (el) => { const r = route(); trashFile(fileById(el.dataset.id)); go(`/f/${r.a}`); return false; },
+    'copy-mcp': (el) => { const f = folder(el.dataset.id); ACT.copy({ dataset: { id: mcpLink(f.id) } }); toast(`Copied the MCP link for ${f.name}. Anyone with access can add it to Claude or ChatGPT.`); },
+    'rule-new': () => { Object.assign(S.ui, { modal: 'rule', menu: null, errs: {}, rname: '', rtext: '', rapp: 'all' }); },
+    'rule-save': () => {
+      const name = S.ui.rname.trim(), text = S.ui.rtext.trim();
+      S.ui.errs = {};
+      if (!name) S.ui.errs.rname = 'Give the rule a name.';
+      if (!text) S.ui.errs.rtext = 'Write the rule.';
+      if (Object.keys(S.ui.errs).length) return;
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.md';
+      S.files.unshift({ id: 'u' + (++uid), folder: 'playbook', name: slug, kind: 'doc', group: 'rule', status: 'approved', ver: 1, applies: S.ui.rapp, text: `# ${name}\n\n${text}`, source: 'Added by you', added: new Date(), size: '1 KB', tags: [], isNew: true });
+      S.ui.modal = null; anim.add('grid'); toast(`${name} added. Claude and ChatGPT follow it from now on.`);
+      setTimeout(() => { S.files.forEach((x) => { x.isNew = false; }); }, 1600);
+    },
     'comp-new': () => { Object.assign(S.ui, { modal: 'comp', menu: null, errs: {}, cname: '', curl: '', cig: '' }); },
     'comp-save': () => {
       const name = S.ui.cname.trim(), url = S.ui.curl.trim().replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -1610,7 +1633,8 @@
   /* ================= events ================= */
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-act]');
-    if (S.ui.menu && !e.target.closest('.has-pop, #jumper')) { S.ui.menu = null; if (!el) return render(); }
+    const scrim = e.target.matches('.has-pop');   // on a phone, the dim area around a menu sheet (the .has-pop's own ::before)
+    if (S.ui.menu && (scrim || !e.target.closest('.has-pop, #jumper'))) { S.ui.menu = null; if (!el || scrim) return render(); }
     if (!el || el.disabled) return;
     const fn = ACT[el.dataset.act];
     if (fn && fn(el, e) !== false) render();
@@ -1677,8 +1701,8 @@
   window.addEventListener('dragenter', (e) => { if (hasFiles(e) && inApp() && !S.ui.drag) { S.ui.drag = true; render(); } });
   window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
   window.addEventListener('dragleave', (e) => { if (!e.relatedTarget && S.ui.drag) { S.ui.drag = false; render(); } });
-  window.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); S.ui.drag = false; const r = route(); if (S.ui.modal !== 'board' && inApp() && r.name === 'f' && r.a === 'inspiration') ACT['board-new'](); else if (inApp() && r.name === 'f' && r.a === 'competitors') { ACT['comp-new'](); render(); return; } if (S.ui.modal === 'board') boardFiles(e.dataTransfer.files); else if (inApp()) fileIn(e.dataTransfer.files); else render(); });
-  document.addEventListener('change', (e) => { if (e.target.id === 'bfile') { boardFiles(e.target.files); e.target.value = ''; } });
+  window.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); S.ui.drag = false; const r = route(); if (S.ui.modal !== 'board' && inApp() && r.name === 'f' && r.a === 'inspiration') ACT['board-new'](); else if (inApp() && r.name === 'f' && (r.a === 'competitors' || r.a === 'playbook')) { ACT[r.a === 'playbook' ? 'rule-new' : 'comp-new'](); render(); return; } if (S.ui.modal === 'board') boardFiles(e.dataTransfer.files); else if (inApp()) fileIn(e.dataTransfer.files); else render(); });
+  document.addEventListener('change', (e) => { if (e.target.id === 'in-rapp') S.ui.rapp = e.target.value; if (e.target.id === 'bfile') { boardFiles(e.target.files); e.target.value = ''; } });
   $('#file').addEventListener('change', (e) => { fileIn(e.target.files); e.target.value = ''; });
 
   let per = innerWidth > 620;
