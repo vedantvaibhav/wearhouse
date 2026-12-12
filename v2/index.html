@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Warehouse · board</title>
+  <link rel="icon" href="../assets/brand/favicon-light.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- ShopOS tokens and v1's Linear greys, read-only; the board's own styles on top -->
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/linear.css">
+  <link rel="stylesheet" href="board.css">
+</head>
+<body>
+  <!-- the canvas: one board per brand -->
+  <main id="viewport" class="viewport" aria-label="Board">
+    <div id="grid" class="grid" aria-hidden="true"></div>
+    <div id="world" class="world">
+      <svg id="links" class="links" aria-hidden="true"></svg>
+      <div id="cards" class="cards"></div>
+    </div>
+    <div id="lasso" class="lasso" hidden></div>
+    <div id="empty" class="empty" hidden></div>
+  </main>
+
+  <!-- the only chrome: brand top-left, avatar top-right -->
+  <header class="corner corner--tl">
+    <button type="button" id="brandBtn" class="brandbtn" aria-haspopup="menu" aria-expanded="false"></button>
+    <div id="brandMenu" class="menu menu--tl" role="menu" hidden></div>
+  </header>
+  <div class="corner corner--tr">
+    <button type="button" id="avatarBtn" class="avatar" aria-haspopup="menu" aria-expanded="false" aria-label="Vedant, account">V</button>
+    <div id="avatarMenu" class="menu menu--tr" role="menu" hidden></div>
+  </div>
+
+  <!-- references: the brand's memory, a small stack in the corner -->
+  <section id="refs" class="refs" aria-label="References"></section>
+
+  <!-- the speak-or-write pill, and the scribble agent beside it -->
+  <div class="dock">
+    <div id="suggest" class="suggest" hidden></div>
+    <div id="scrib" class="scrib"></div>
+    <form id="pill" class="pill" autocomplete="off">
+      <div id="pointing" class="pointing" hidden></div>
+      <label for="ask" class="sr">Ask the Warehouse</label>
+      <input id="ask" class="pill__in" type="text" placeholder="Ask, or point at something first" enterkeyhint="send" spellcheck="false">
+      <div id="wave" class="wave" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <button type="button" id="mic" class="pill__btn" aria-label="Speak" aria-pressed="false"></button>
+      <button type="submit" id="send" class="pill__btn pill__btn--send" aria-label="Ask" hidden></button>
+    </form>
+  </div>
+
+  <!-- tiny view controls, bottom-right -->
+  <div class="viewctl" role="group" aria-label="View">
+    <button type="button" id="lassoBtn" class="viewctl__b" aria-pressed="false" aria-label="Lasso: drag to point at several cards" title="Lasso (or hold Shift and drag)"></button>
+    <button type="button" id="fitBtn" class="viewctl__b viewctl__zoom" aria-label="Fit the board to the screen" title="Fit the board">100%</button>
+  </div>
+
+  <div id="live" class="sr" aria-live="polite"></div>
+
+  <script src="../js/icons.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="data.js"></script>
+  <script src="board.js"></script>
+</body>
+</html>

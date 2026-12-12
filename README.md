@@ -171,3 +171,7 @@ bring them back. Deleting a file still offers Undo.
 - Rules: **Add a rule** (name, the rule, applies to) instead of Add files.
 - Phone: menus open as sheets from the bottom over a dimmed page; the Flows control floats over everything in the page's opposite colours and pushes nothing up.
 - One README for the whole Warehouse (2026-12-13): a **README** button in the top bar on every page opens it, with the Warehouse's MCP link (`https://mcp.shopos.ai/warehouse/<warehouse id>`) to share and a section per folder. Folders no longer carry their own README.
+
+## v2: the board (2026-12-13)
+
+`/v2/` is a studia-style take on the same Warehouse: one calm board per brand, one speak-or-write pill, point at cards (click, shift-click or lasso) and ask, answers land as cards beside what you pointed at, the references stack in the corner is the brand's memory, and a clay bird is the agent. v1 at `/` is unchanged. Notes on studia are in `research/studia-flow.md` (not deployed); the critter illustrations and their index are in `public/illustrations/`.
