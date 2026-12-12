@@ -1,0 +1,107 @@
+/* Warehouse · colours after Linear (linear.app), light and dark.
+   tokens.css and components.css are the design system and are not edited. This file loads after them
+   and only re-points tokens (colours, and the corner sizes at the end), so every component picks the
+   new values up.
+   Values are Linear's own; where a grey sits behind the page it is one step darker than theirs, so
+   white pages and fields stand out more. Still neutral: the main button and the focus ring are ink,
+   and Linear's purple accent is not used. */
+
+:root{
+  /* text and icons: Linear's four cool greys */
+  --tone-1:#282a30; --tone-2:#3c4149; --tone-3:#6f6e77; --tone-4:#86848d;
+  /* fills: white page; the frame and cards one step darker than Linear's */
+  --bg-primary:#ffffff;
+  --bg-frame:#f4f2f4; --bg-panel:#f4f2f4;
+  --bg-secondary:#f9f8f9; --bg-tertiary:#f4f2f4; --bg-quaternary:#e9e8ea;
+  --bg-primary_hover:#f9f8f9; --bg-secondary_hover:#f4f2f4; --bg-active:#eeedef;
+  /* lines: hairlines, then the border of a control */
+  --border-tertiary:#eeedef; --border-secondary:#e4e2e4; --border-secondary_alt:#e4e2e4; --border-primary:#d4d4d6;
+  --button-secondary-border:#d4d4d6;
+  /* the one main button */
+  --cta-solid:#282a30; --cta-solid-hover:#3c4149; --cta-fg:#ffffff;
+  /* a toast is a white card in both themes */
+  --toast-fg:#282a30; --toast-fg-secondary:#6f6e77; --toast-border:#e4e2e4;
+  /* the edge of a field at rest, on hover and with the cursor in it */
+  --field-border:#d4d4d6; --field-border-hover:#86848d;
+  /* the shelf on the overview: its one colour, the highlight along its top, the grey line along its bottom */
+  --plank:#ffffff; --plank-hi:#ffffff; --plank-edge:#c4c3ca;
+  /* the search on the overview: a fill and no outline */
+  --hero-field:#ffffff; --hero-shadow:0 1px 2px rgb(0 0 0 / .025),0 4px 12px -6px rgb(0 0 0 / .05);
+  /* the overview's wall (after Shopify Editions), the light around the shelves, and the
+     fill for controls that sit on the wall */
+  --wall-bg:linear-gradient(180deg,#ffffff 0%,#f5f5f5 22%,#e4e4e4 62%,#d2d2d2 100%);   /* light grey at the top to a darker grey at the bottom */
+  --wall-glow:radial-gradient(closest-side,rgb(255 255 255 / .9),rgb(255 255 255 / .5) 55%,rgb(255 255 255 / 0));
+  /* sign-in and set-up: the wall's dots, its plus marks and the outline of an object with nothing in it yet
+     (all drawn by js/backdrop.js), the hairline round the block, and the fill for what sits inside the block */
+  --wall-dot:rgb(0 0 0 / .16); --wall-cross:rgb(0 0 0 / .30); --wall-ghost:rgb(0 0 0 / .30);
+  --frame-line:rgb(0 0 0 / .12); --fill-on-frame:#ffffff;
+  --shadow-pop:0 0 0 1px rgb(0 0 0 / .06),0 2px 4px -1px rgb(0 0 0 / .08),0 12px 24px -6px rgb(0 0 0 / .18),0 32px 64px -16px rgb(0 0 0 / .30);
+  --wall-top:rgb(224 224 224 / .82);
+  --wall-control:rgb(255 255 255 / .62); --wall-control-hover:rgb(255 255 255 / .92);
+}
+
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --tone-1:#f7f8f8; --tone-2:#d0d6e0; --tone-3:#8a8f98; --tone-4:#62666d;
+  --bg-primary:#0f1011;
+  --bg-frame:#08090a; --bg-panel:#08090a;
+  --bg-secondary:#141516; --bg-tertiary:#1c1c1f; --bg-quaternary:#28282c;
+  --bg-primary_hover:#141516; --bg-secondary_hover:#1c1c1f; --bg-active:#232326;
+  --bg-primary_alt:#141516; --bg-secondary_alt:#141516; --bg-secondary_subtle:#141516;
+  --border-tertiary:#202122; --border-secondary:#23252a; --border-secondary_alt:#23252a; --border-primary:#34343a;
+  --button-secondary-border:#34343a;
+  --cta-solid:#f7f8f8; --cta-solid-hover:#e3e4e6; --cta-fg:#08090a;
+  --shadow-elevation-1:0 0 0 1px #23252a;
+  --shadow-elevation-2:0 0 0 1px #34343a, 0 6px 12px -3px rgb(0 0 0 / 0.5);
+  --shadow-elevation-3:0 0 0 1px #34343a, 0 12px 24px -6px rgb(0 0 0 / 0.6);
+  --shadow-elevation-high:0 0 0 1px #34343a, 0 16px 48px rgb(0 0 0 / 0.7);
+  --field-border:#3e3e44; --field-border-hover:#62666d;
+  --plank:#2a2a2f; --plank-hi:#3c3c43; --plank-edge:#0c0c0e;
+  --hero-field:#28282c; --hero-shadow:0 0 0 0 transparent;
+  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1c1c20 0%,#151518 40%,#0e0e10 75%,#09090a 100%);
+  --wall-glow:radial-gradient(closest-side,rgb(255 255 255 / .06),rgb(255 255 255 / .025) 55%,rgb(255 255 255 / 0));
+  --wall-dot:rgb(255 255 255 / .085); --wall-cross:rgb(255 255 255 / .22); --wall-ghost:rgb(255 255 255 / .22);   /* quieter than in light: white on near-black carries further */
+  --frame-line:rgb(255 255 255 / .12); --fill-on-frame:#1c1c1f;
+  --text-placeholder:var(--tone-3); --fg-disabled_subtle:#62666d; --bg-overlay:#000000;
+  --shadow-pop:0 0 0 1px #3a3a41,0 4px 8px -2px rgb(0 0 0 / .5),0 16px 32px -8px rgb(0 0 0 / .6),0 36px 72px -16px rgb(0 0 0 / .7);
+  --wall-top:rgb(17 17 19 / .82);
+  --wall-control:rgb(255 255 255 / .07); --wall-control-hover:rgb(255 255 255 / .12);
+}}
+:root[data-theme="dark"]{
+  --tone-1:#f7f8f8; --tone-2:#d0d6e0; --tone-3:#8a8f98; --tone-4:#62666d;
+  --bg-primary:#0f1011;
+  --bg-frame:#08090a; --bg-panel:#08090a;
+  --bg-secondary:#141516; --bg-tertiary:#1c1c1f; --bg-quaternary:#28282c;
+  --bg-primary_hover:#141516; --bg-secondary_hover:#1c1c1f; --bg-active:#232326;
+  --bg-primary_alt:#141516; --bg-secondary_alt:#141516; --bg-secondary_subtle:#141516;
+  --border-tertiary:#202122; --border-secondary:#23252a; --border-secondary_alt:#23252a; --border-primary:#34343a;
+  --button-secondary-border:#34343a;
+  --cta-solid:#f7f8f8; --cta-solid-hover:#e3e4e6; --cta-fg:#08090a;
+  --shadow-elevation-1:0 0 0 1px #23252a;
+  --shadow-elevation-2:0 0 0 1px #34343a, 0 6px 12px -3px rgb(0 0 0 / 0.5);
+  --shadow-elevation-3:0 0 0 1px #34343a, 0 12px 24px -6px rgb(0 0 0 / 0.6);
+  --shadow-elevation-high:0 0 0 1px #34343a, 0 16px 48px rgb(0 0 0 / 0.7);
+  --field-border:#3e3e44; --field-border-hover:#62666d;
+  --plank:#2a2a2f; --plank-hi:#3c3c43; --plank-edge:#0c0c0e;
+  --hero-field:#28282c; --hero-shadow:0 0 0 0 transparent;
+  --wall-bg:radial-gradient(ellipse 72% 62% at 50% 60%,#1c1c20 0%,#151518 40%,#0e0e10 75%,#09090a 100%);
+  --wall-glow:radial-gradient(closest-side,rgb(255 255 255 / .06),rgb(255 255 255 / .025) 55%,rgb(255 255 255 / 0));
+  --wall-dot:rgb(255 255 255 / .085); --wall-cross:rgb(255 255 255 / .22); --wall-ghost:rgb(255 255 255 / .22);   /* quieter than in light: white on near-black carries further */
+  --frame-line:rgb(255 255 255 / .12); --fill-on-frame:#1c1c1f;
+  --text-placeholder:var(--tone-3); --fg-disabled_subtle:#62666d; --bg-overlay:#000000;
+  --shadow-pop:0 0 0 1px #3a3a41,0 4px 8px -2px rgb(0 0 0 / .5),0 16px 32px -8px rgb(0 0 0 / .6),0 36px 72px -16px rgb(0 0 0 / .7);
+  --wall-top:rgb(17 17 19 / .82);
+  --wall-control:rgb(255 255 255 / .07); --wall-control-hover:rgb(255 255 255 / .12);
+}
+
+/* corners: three clear steps instead of five near-equal ones (12, 13, 14, 16, 20), each two pixels
+   rounder than the first pass. A control is small, a card is clearly rounder than the controls inside
+   it, and the big panels are rounder again. The small steps (icons, thumbnails, fills) move up by two
+   as well. */
+:root{
+  --radius-4:6px; --radius-sm:8px; --radius-md:10px; --radius-lg:12px;   /* icon tiles, thumbnails, small fills */
+  --radius-control-sm:9px;   /* 28 and 32px buttons, icon buttons, tabs */
+  --radius-control:10px;     /* 36px buttons, fields */
+  --radius-tile:12px;        /* 40px buttons, large fields */
+  --radius-card:18px;        /* cards, menus, dialogs */
+  --radius-banner:26px;      /* the sign-in and set-up cards */
+}

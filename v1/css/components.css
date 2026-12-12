@@ -1,0 +1,1502 @@
+/* ShopOS Studio design system: components.
+   Load tokens.css first. Every class is prefixed ds- so it can live next to the app's
+   existing .btn / .pill / .card / .tab styles while screens migrate one at a time.
+   Structure (parts, variants, states) comes from references/components-base.md and
+   references/components-application.md (Untitled UI PRO v7). The look follows SKILL.md
+   rules 13 to 31 (after the ElevenLabs app), and every component obeys the same few:
+   - One roundness for controls (rule 13): --radius-control-sm on 28 and 32px controls,
+     --radius-control on 36px, --radius-tile on 40px. Menus, cards and modals: --radius-card.
+   - Heights 28 / 32 / 36 / 40px from --size-control-* (rule 13). Icons are 16px.
+   - Fill or border, never both, at rest (rule 18), and no drop shadow. A hairline is a 1px
+     inset box-shadow, so it never changes a component's size.
+   - Floating surfaces (menus, modals, command menu, toasts) take --shadow-elevation-* as
+     their edge (rule 13). Cards at rest have a hairline and no shadow.
+   - Selected or current is --bg-quaternary (rule 19). On hover, text and icon go to the
+     primary colour and the fill steps one grey (rule 25). Focus is --ring (rule 13).
+   - Weights: 400 body; 500 labels, buttons, tabs, names and titles; 600 only on large
+     display numbers.
+   Colours, shadows, radii and type come only from tokens.css.
+   Icons are inline SVGs (24 viewBox, stroke currentColor); each component sizes its own. */
+
+/* ---------- 0. Shared ---------- */
+:where([class^="ds-"],[class*=" ds-"]),:where([class^="ds-"],[class*=" ds-"]) *,
+:where([class^="ds-"],[class*=" ds-"])::before,:where([class^="ds-"],[class*=" ds-"])::after{box-sizing:border-box}
+.ds-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@keyframes ds-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){
+  .ds-spinner,.ds-btn.is-loading::before,.ds-file-item__spin{animation-duration:2.4s!important}
+}
+
+/* ==========================================================================
+   Buttons/Button  +  Buttons/Button destructive
+   Hierarchy: --primary --secondary --tertiary --link-color --link-gray
+   Size: --xs 28px, --sm 32px, md 36px (default), --lg 40px (--size-control-*), with
+   12 / 12 / 13 / 14px corners (rule 13). Icon only: --icon (a square). A true circle:
+   --round. Full width: --block. Destructive: --destructive.
+   States: :hover, :focus-visible, :disabled / [aria-disabled="true"], .is-loading
+   Wrap the label in <span>. Icons are 16px at every size.
+   Roles (rules 18, 21, 25): primary is a fill in the darkest text tone (New request is the
+   app's one primary button); secondary is a hairline with no fill; tertiary is plain text.
+   On hover a non-primary button's text and icon go to the primary colour and it takes a
+   grey fill. No shadow, gradient or glass on any of them. Links are ink and underlined
+   (rule 5), never coloured.
+   ========================================================================== */
+.ds-btn{
+  --_h:var(--size-control); --_bg:transparent; --_fg:var(--text-secondary); --_icon:currentColor;
+  --_bw:0px; --_border:transparent; --_ring:var(--ring);
+  position:relative; display:inline-flex; align-items:center; justify-content:center; gap:var(--spacing-4);
+  min-height:var(--_h); padding:8px 12px; margin:0; border:0; border-radius:var(--radius-control);
+  background:var(--_bg); color:var(--_fg);
+  box-shadow:inset 0 0 0 var(--_bw) var(--_border);
+  font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  white-space:nowrap; text-decoration:none; cursor:pointer; user-select:none; -webkit-tap-highlight-color:transparent;
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-btn > span{padding:0 2px}
+.ds-btn > svg{width:16px;height:16px;flex:none;color:var(--_icon);transition:color var(--motion-duration-fast) var(--motion-ease-standard)}
+.ds-btn:focus-visible{outline:none;box-shadow:inset 0 0 0 var(--_bw) var(--_border),var(--_ring)}
+.ds-btn:disabled,.ds-btn[aria-disabled="true"]{cursor:not-allowed;--_fg:var(--fg-disabled);--_icon:var(--fg-disabled_subtle)}
+.ds-btn.is-loading{cursor:progress}
+.ds-btn.is-loading > svg{display:none}
+.ds-btn.is-loading::before{
+  content:""; width:16px; height:16px; flex:none; border-radius:var(--radius-full);
+  border:2px solid color-mix(in srgb,currentColor 30%,transparent); border-top-color:currentColor;
+  animation:ds-spin .8s linear infinite;
+}
+/* sizes: the 28 / 32 / 36 / 40 ladder */
+.ds-btn--xs{--_h:var(--size-control-xs);padding:4px 8px;border-radius:var(--radius-control-sm)}
+.ds-btn--sm{--_h:var(--size-control-sm);padding:6px 10px;border-radius:var(--radius-control-sm)}
+.ds-btn--lg{--_h:var(--size-control-lg);padding:10px 16px;border-radius:var(--radius-tile)}
+.ds-btn--icon{width:var(--_h);padding:0}
+.ds-btn--round{width:var(--_h);height:var(--_h);padding:0;border-radius:50%;aspect-ratio:1;flex:none} /* a true circle */
+.ds-btn--block{display:flex;width:100%}
+/* primary: a fill, no border */
+.ds-btn--primary{--_bg:var(--cta-solid);--_fg:var(--cta-fg);--_icon:var(--cta-fg)}
+.ds-btn--primary:hover:not(:disabled,[aria-disabled="true"]),.ds-btn--primary.is-loading{--_bg:var(--cta-solid-hover)}
+/* secondary: a hairline, no fill; fills on hover */
+.ds-btn--secondary{--_bg:var(--button-secondary-bg);--_fg:var(--button-secondary-fg);--_icon:var(--button-secondary-fg);--_bw:1px;--_border:var(--button-secondary-border)}
+.ds-btn--secondary:hover:not(:disabled,[aria-disabled="true"]){--_bg:var(--button-secondary-bg_hover);--_fg:var(--text-primary);--_icon:var(--fg-primary)}
+/* tertiary: plain text; fills on hover */
+.ds-btn--tertiary{--_fg:var(--text-tertiary);--_icon:var(--fg-quinary)}
+.ds-btn--tertiary:hover:not(:disabled,[aria-disabled="true"]){--_bg:var(--bg-tertiary);--_fg:var(--text-primary);--_icon:var(--fg-primary)}
+/* links: ink and underlined */
+.ds-btn--link-color,.ds-btn--link-gray{min-height:0;padding:0;border-radius:var(--radius-4);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ds-btn--link-color{--_fg:var(--text-brand-secondary);--_icon:var(--fg-brand-secondary_alt)}
+.ds-btn--link-gray{--_fg:var(--text-tertiary);--_icon:var(--fg-quinary)}
+.ds-btn--link-color:hover:not(:disabled,[aria-disabled="true"]),.ds-btn--link-gray:hover:not(:disabled,[aria-disabled="true"]){--_fg:var(--text-primary);--_icon:var(--fg-primary);text-decoration-thickness:2px}
+/* destructive */
+.ds-btn--destructive{--_ring:var(--ring-error)}
+.ds-btn--destructive.ds-btn--primary{--_bg:var(--bg-error-solid);--_fg:var(--text-white);--_icon:var(--fg-white)}
+.ds-btn--destructive.ds-btn--primary:hover:not(:disabled,[aria-disabled="true"]),.ds-btn--destructive.ds-btn--primary.is-loading{--_bg:var(--button-primary-error-border_hover)}
+.ds-btn--destructive.ds-btn--secondary{--_fg:var(--text-error-primary);--_icon:var(--fg-error-secondary);--_border:var(--border-error_subtle)}
+.ds-btn--destructive.ds-btn--secondary:hover:not(:disabled,[aria-disabled="true"]){--_bg:var(--bg-error-primary);--_fg:var(--text-error-primary_hover);--_icon:var(--fg-error-primary)}
+.ds-btn--destructive.ds-btn--tertiary{--_fg:var(--text-error-primary);--_icon:var(--fg-error-secondary)}
+.ds-btn--destructive.ds-btn--tertiary:hover:not(:disabled,[aria-disabled="true"]){--_bg:var(--bg-error-primary);--_fg:var(--text-error-primary_hover);--_icon:var(--fg-error-primary)}
+.ds-btn--destructive.ds-btn--link-color,.ds-btn--destructive.ds-btn--link-gray{--_fg:var(--text-error-primary);--_icon:var(--fg-error-secondary)}
+.ds-btn--destructive.ds-btn--link-color:hover:not(:disabled,[aria-disabled="true"]),.ds-btn--destructive.ds-btn--link-gray:hover:not(:disabled,[aria-disabled="true"]){--_fg:var(--text-error-primary_hover);--_icon:var(--fg-error-primary)}
+/* disabled: primary keeps a (disabled) fill, secondary keeps its hairline */
+.ds-btn--primary:is(:disabled,[aria-disabled="true"]){--_bg:var(--bg-disabled);--_fg:var(--fg-disabled);--_icon:var(--fg-disabled_subtle)}
+.ds-btn--secondary:is(:disabled,[aria-disabled="true"]){--_bg:transparent;--_border:var(--border-disabled_subtle);--_fg:var(--fg-disabled);--_icon:var(--fg-disabled_subtle)}
+.ds-btn--tertiary:is(:disabled,[aria-disabled="true"]),.ds-btn--link-color:is(:disabled,[aria-disabled="true"]),.ds-btn--link-gray:is(:disabled,[aria-disabled="true"]){--_fg:var(--fg-disabled);--_icon:var(--fg-disabled_subtle)}
+/* .ds-cta-fill paints small marks (counts, the phone's New request) in the primary button's colours */
+.ds-cta-fill{background:var(--cta-solid);color:var(--cta-fg)}
+
+/* ==========================================================================
+   Buttons/Button utility (small icon buttons in rows, cards, file items)
+   Size: --xs 28px, default 32px. Hierarchy: default plain, --secondary (a hairline).
+   ========================================================================== */
+.ds-btn-utility{
+  display:inline-flex; align-items:center; justify-content:center; width:var(--size-control-sm); height:var(--size-control-sm); padding:0; flex:none;
+  border:0; border-radius:var(--radius-control-sm); background:transparent; color:var(--fg-tertiary); cursor:pointer;
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-btn-utility svg{width:16px;height:16px}
+.ds-btn-utility--xs{width:var(--size-control-xs);height:var(--size-control-xs)}
+.ds-btn-utility:hover:not(:disabled){background:var(--bg-tertiary);color:var(--fg-primary)}
+.ds-btn-utility:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-btn-utility:disabled{color:var(--fg-disabled_subtle);cursor:not-allowed}
+.ds-btn-utility--secondary{box-shadow:inset 0 0 0 1px var(--border-primary)}
+.ds-btn-utility--secondary:focus-visible{box-shadow:inset 0 0 0 1px var(--border-primary),var(--ring)}
+
+/* ==========================================================================
+   Buttons/Button close X
+   Size: --sm 32px, default 36px, --lg 40px. Dark background: --on-dark.
+   ========================================================================== */
+.ds-close{
+  display:inline-flex; align-items:center; justify-content:center; width:var(--size-control); height:var(--size-control); padding:0; flex:none;
+  border:0; border-radius:var(--radius-control); background:transparent; color:var(--fg-tertiary); cursor:pointer;
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-close svg{width:16px;height:16px}
+.ds-close--sm{width:var(--size-control-sm);height:var(--size-control-sm);border-radius:var(--radius-control-sm)}
+.ds-close--lg{width:var(--size-control-lg);height:var(--size-control-lg);border-radius:var(--radius-tile)}
+.ds-close--lg svg{width:20px;height:20px}
+.ds-close:hover{background:var(--bg-tertiary);color:var(--fg-primary)}
+.ds-close:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-close--on-dark{color:var(--fg-white)}
+.ds-close--on-dark:hover{background:color-mix(in srgb,var(--fg-white) 10%,transparent);color:var(--fg-white)}
+
+/* ==========================================================================
+   Button group  (_Button group base)
+   One hairline around the row, hairline dividers between items, no fill at rest.
+   Item: .ds-btn-group__item (36px); current: .is-current or [aria-pressed="true"]
+   (--bg-quaternary); icon only: .ds-btn-group__item--icon; dot: .ds-btn-group__dot
+   ========================================================================== */
+.ds-btn-group{
+  display:inline-flex; width:fit-content; max-width:100%; overflow-x:auto; border-radius:var(--radius-control);
+  box-shadow:inset 0 0 0 1px var(--border-primary); scrollbar-width:none;
+}
+.ds-btn-group__item{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--spacing-sm);
+  min-height:var(--size-control); padding:8px 12px; margin:0; border:0; border-right:1px solid var(--border-primary);
+  background:transparent; color:var(--text-secondary); cursor:pointer; white-space:nowrap;
+  font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-btn-group__item:first-child{border-radius:var(--radius-control) 0 0 var(--radius-control)}
+.ds-btn-group__item:last-child{border-right:0;border-radius:0 var(--radius-control) var(--radius-control) 0}
+.ds-btn-group__item svg{width:16px;height:16px;flex:none;color:var(--fg-tertiary)}
+.ds-btn-group__item:has(> svg:first-child){padding-left:10px}
+.ds-btn-group__item--icon{padding:8px 10px}
+.ds-btn-group__item:hover:not(:disabled){background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-btn-group__item:hover:not(:disabled) svg{color:var(--fg-primary)}
+.ds-btn-group__item:is(.is-current,[aria-pressed="true"],[aria-current]){background:var(--bg-quaternary);color:var(--text-primary)}
+.ds-btn-group__item:is(.is-current,[aria-pressed="true"],[aria-current]) svg{color:var(--fg-primary)}
+.ds-btn-group__item:focus-visible{outline:none;position:relative;z-index:1;box-shadow:var(--ring)}
+.ds-btn-group__item:disabled{color:var(--text-disabled);cursor:not-allowed}
+.ds-btn-group__item:disabled svg{color:var(--fg-disabled_subtle)}
+.ds-btn-group__dot{width:8px;height:8px;border-radius:var(--radius-full);background:var(--fg-success-secondary);flex:none;margin:0 2px}
+.ds-btn-group__item:has(.ds-btn-group__dot){gap:var(--spacing-8)}
+
+/* ==========================================================================
+   Badge  (Pill color = default, Badge color = --color-badge, Badge modern = --modern)
+   Size: --sm(default) --md --lg. Colours: --gray(default) --brand --error --warning
+   --success --indigo --purple --pink --orange (Blue light, Blue, Blue gray and Gray
+   blue are not kept: they collapse onto brand or gray).
+   Parts: .ds-badge__dot, leading/trailing <svg>, .ds-badge__close, .ds-badge__avatar
+   Padding modifiers: --lead (dot, icon or avatar first), --trail (icon or close last),
+   --icon-only. Badges are labels, not controls: a fill and no border (rule 18), fully
+   round. --modern is the outlined kind: a hairline and no fill.
+   ========================================================================== */
+.ds-badge{
+  --_50:var(--utility-gray-50); --_100:var(--utility-gray-100); --_200:var(--utility-gray-200);
+  --_400:var(--utility-gray-400); --_500:var(--utility-gray-500); --_700:var(--utility-gray-700);
+  --_px:8px; --_py:2px;
+  display:inline-flex; align-items:center; gap:var(--spacing-4); padding:var(--_py) var(--_px); flex:none;
+  border-radius:var(--radius-full); background:var(--_50); color:var(--_700);
+  box-shadow:none; /* fill or border, never both (rule 18): badges are fill */
+  font-family:var(--font-body); font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium);
+  white-space:nowrap; vertical-align:middle;
+}
+.ds-badge--brand{--_50:var(--utility-brand-50);--_100:var(--utility-brand-100);--_200:var(--utility-brand-200);--_400:var(--utility-brand-400);--_500:var(--utility-brand-500);--_700:var(--utility-brand-700)}
+.ds-badge--error{--_50:var(--utility-error-50);--_100:var(--utility-error-100);--_200:var(--utility-error-200);--_400:var(--utility-error-400);--_500:var(--utility-error-500);--_700:var(--utility-error-700)}
+.ds-badge--warning{--_50:var(--utility-warning-50);--_100:var(--utility-warning-100);--_200:var(--utility-warning-200);--_400:var(--utility-warning-400);--_500:var(--utility-warning-500);--_700:var(--utility-warning-700)}
+.ds-badge--success{--_50:var(--utility-success-50);--_100:var(--utility-success-100);--_200:var(--utility-success-200);--_400:var(--utility-success-400);--_500:var(--utility-success-500);--_700:var(--utility-success-700)}
+.ds-badge--indigo{--_50:var(--utility-indigo-50);--_100:var(--utility-indigo-100);--_200:var(--utility-indigo-200);--_400:var(--utility-indigo-400);--_500:var(--utility-indigo-500);--_700:var(--utility-indigo-700)}
+.ds-badge--purple{--_50:var(--utility-purple-50);--_100:var(--utility-purple-100);--_200:var(--utility-purple-200);--_400:var(--utility-purple-400);--_500:var(--utility-purple-500);--_700:var(--utility-purple-700)}
+.ds-badge--pink{--_50:var(--utility-pink-50);--_100:var(--utility-pink-100);--_200:var(--utility-pink-200);--_400:var(--utility-pink-400);--_500:var(--utility-pink-500);--_700:var(--utility-pink-700)}
+.ds-badge--orange{--_50:var(--utility-orange-50);--_100:var(--utility-orange-100);--_200:var(--utility-orange-200);--_400:var(--utility-orange-400);--_500:var(--utility-orange-500);--_700:var(--utility-orange-700)}
+.ds-badge > svg{width:12px;height:12px;flex:none;color:var(--_500)}
+.ds-badge__dot{width:6px;height:6px;margin:0 1px;border-radius:var(--radius-full);background:var(--_500);flex:none}
+.ds-badge__avatar{width:16px;height:16px;border-radius:var(--radius-full);flex:none;object-fit:cover;background:var(--bg-tertiary)}
+.ds-badge__close{
+  display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; padding:2px; margin:0;
+  border:0; border-radius:3px; background:transparent; color:var(--_400); cursor:pointer;
+}
+.ds-badge__close svg{width:12px;height:12px}
+.ds-badge__close:hover{background:var(--_100);color:var(--_500)}
+.ds-badge__close:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-badge--md{--_px:10px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-badge--lg{--_px:12px;--_py:4px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-badge--lead{padding-left:calc(var(--_px) - 2px)}
+.ds-badge--trail{padding-right:calc(var(--_px) - 2px)}
+.ds-badge--lead,.ds-badge--trail{gap:var(--spacing-xxs)}
+.ds-badge--lead:has(.ds-badge__dot){gap:var(--spacing-4)}
+.ds-badge:has(.ds-badge__close){padding-right:3px;gap:var(--spacing-xxs)}
+.ds-badge--md:has(.ds-badge__close),.ds-badge--lg:has(.ds-badge__close){padding-right:4px}
+.ds-badge:has(> .ds-badge__avatar:first-child){padding-left:3px}
+.ds-badge--icon-only{padding:5px}
+.ds-badge--icon-only.ds-badge--md{padding:6px}
+.ds-badge--icon-only.ds-badge--lg{padding:8px}
+.ds-badge--md > svg,.ds-badge--lg > svg{width:12px;height:12px}
+/* Badge color: rounded rectangle, tighter padding */
+.ds-badge--color-badge{--_px:6px;border-radius:var(--radius-sm)}
+.ds-badge--color-badge.ds-badge--md{--_px:8px}
+.ds-badge--color-badge.ds-badge--lg{--_px:10px;border-radius:var(--radius-md)}
+/* Badge modern: outlined (a hairline, no fill), colour only in the dot/icon */
+.ds-badge--modern{--_px:6px;border-radius:var(--radius-sm);background:transparent;color:var(--text-secondary);box-shadow:inset 0 0 0 1px var(--border-primary)}
+.ds-badge--modern.ds-badge--md{--_px:8px}
+.ds-badge--modern.ds-badge--lg{--_px:10px;border-radius:var(--radius-md)}
+.ds-badge--modern .ds-badge__close{color:var(--fg-quinary)}
+.ds-badge--modern .ds-badge__close:hover{background:var(--bg-tertiary);color:var(--fg-primary)}
+
+/* Badge group (announcement link): leading badge + message + arrow. Size --lg; colours as Badge.
+   It is a control, so it takes the control corners; a fill and no border. */
+.ds-badge-group{
+  --_50:var(--utility-gray-50); --_100:var(--utility-gray-100); --_200:var(--utility-gray-200); --_700:var(--utility-gray-700); --_500:var(--utility-gray-500);
+  display:inline-flex; align-items:center; gap:var(--spacing-8); max-width:100%; padding:4px 8px 4px 4px;
+  border-radius:var(--radius-control-sm); background:var(--_50); color:var(--_700);
+  font-family:var(--font-body); font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium);
+  text-decoration:none; transition:background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-badge-group:hover{background:var(--_100)}
+.ds-badge-group:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-badge-group > .ds-badge{background:var(--bg-primary);color:var(--_700)}
+.ds-badge-group__msg{display:inline-flex;align-items:center;gap:var(--spacing-4);min-width:0}
+.ds-badge-group__msg > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-badge-group svg{width:16px;height:16px;flex:none;color:var(--_500)}
+.ds-badge-group--lg{font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-badge-group--brand{--_50:var(--utility-brand-50);--_100:var(--utility-brand-100);--_200:var(--utility-brand-200);--_700:var(--utility-brand-700);--_500:var(--utility-brand-500)}
+.ds-badge-group--error{--_50:var(--utility-error-50);--_100:var(--utility-error-100);--_200:var(--utility-error-200);--_700:var(--utility-error-700);--_500:var(--utility-error-500)}
+.ds-badge-group--warning{--_50:var(--utility-warning-50);--_100:var(--utility-warning-100);--_200:var(--utility-warning-200);--_700:var(--utility-warning-700);--_500:var(--utility-warning-500)}
+.ds-badge-group--success{--_50:var(--utility-success-50);--_100:var(--utility-success-100);--_200:var(--utility-success-200);--_700:var(--utility-success-700);--_500:var(--utility-success-500)}
+
+/* ==========================================================================
+   Tag  (+ _Tag close X, _Tag count, _Tag checkbox)
+   Size: --sm(default) --md --lg. Parts: .ds-tag__dot, .ds-tag__avatar, .ds-tag__check,
+   .ds-tag__count, .ds-tag__close. A tag is a label or filter chip: a hairline and no fill.
+   Skipped: Country flag (use .ds-tag__avatar with a flag image).
+   ========================================================================== */
+.ds-tag{
+  display:inline-flex; align-items:center; gap:3px; padding:3px 8px; flex:none;
+  border-radius:var(--radius-sm); background:transparent; color:var(--text-secondary);
+  box-shadow:inset 0 0 0 1px var(--border-primary);
+  font-family:var(--font-body); font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium); white-space:nowrap;
+}
+.ds-tag > .ds-tag__label{display:inline-flex;align-items:center;gap:var(--spacing-4)}
+.ds-tag--md{padding:2px 9px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-tag--lg{padding:4px 10px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-tag__dot{width:6px;height:6px;border-radius:var(--radius-full);background:var(--fg-success-secondary);flex:none;margin:0 1px}
+.ds-tag:has(.ds-tag__dot){padding-left:6px}
+.ds-tag__avatar{width:16px;height:16px;border-radius:var(--radius-full);flex:none;object-fit:cover;background:var(--bg-tertiary)}
+.ds-tag:has(.ds-tag__avatar){padding-left:4px}
+.ds-tag:has(.ds-tag__close),.ds-tag:has(.ds-tag__count){padding-right:4px}
+.ds-tag__close{
+  display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; padding:2px; margin:0;
+  border:0; border-radius:3px; background:transparent; color:var(--fg-quinary); cursor:pointer;
+}
+.ds-tag__close svg{width:10px;height:10px}
+.ds-tag--md .ds-tag__close{width:16px;height:16px}
+.ds-tag--md .ds-tag__close svg{width:12px;height:12px}
+.ds-tag--lg .ds-tag__close{width:20px;height:20px;padding:3px}
+.ds-tag--lg .ds-tag__close svg{width:14px;height:14px}
+.ds-tag__close:hover{background:var(--bg-tertiary);color:var(--fg-primary)}
+.ds-tag__close:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-tag__count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:3px;background:var(--bg-tertiary);color:var(--text-secondary);font-size:var(--text-xs);line-height:16px;font-weight:var(--font-medium)}
+.ds-tag--md .ds-tag__count{height:18px;padding:0 5px;line-height:18px}
+.ds-tag--lg .ds-tag__count{height:20px;padding:0 6px;line-height:20px;font-size:var(--text-sm)}
+/* tag checkbox: <label class="ds-tag"><input class="ds-tag__input" type="checkbox"><span class="ds-tag__check"></span>Label</label> */
+.ds-tag:has(.ds-tag__check){padding-left:5px;cursor:pointer}
+.ds-tag__input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.ds-tag__check{position:relative;width:14px;height:14px;border-radius:var(--radius-4);background:transparent;box-shadow:inset 0 0 0 1px var(--border-primary);flex:none}
+.ds-tag--md .ds-tag__check{width:16px;height:16px}
+.ds-tag--lg .ds-tag__check{width:18px;height:18px}
+.ds-tag__check::after{
+  content:""; position:absolute; inset:2px; background:var(--fg-on-brand); opacity:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.67 3.5 5.25 9.92 2.33 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.67 3.5 5.25 9.92 2.33 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.ds-tag__input:checked + .ds-tag__check{background:var(--bg-brand-solid);box-shadow:inset 0 0 0 1px var(--bg-brand-solid)}
+.ds-tag__input:checked + .ds-tag__check::after{opacity:1}
+.ds-tag__input:focus-visible + .ds-tag__check{box-shadow:inset 0 0 0 1px var(--border-primary),var(--ring)}
+.ds-tag__input:disabled + .ds-tag__check{background:var(--bg-disabled_subtle);box-shadow:inset 0 0 0 1px var(--border-disabled)}
+
+/* ==========================================================================
+   Avatar  (+ _Avatar online indicator, _Avatar add button, Avatar group, Avatar label group)
+   Size: --xs 24, --sm 32, md 40 (default), --lg 48, --xl 56, --2xl 64.
+   Shape: a true circle (default; people in messages and rows), or --square, a rounded
+   square with the control corners. The top bar's profile is the 32px square (rule 20).
+   A fill and no border (rule 18).
+   Content: <img>, initials text, or a placeholder <svg>. Status: .ds-avatar__status(.is-online).
+   Skipped: Company icon and Verified tick badges, Avatar profile photo (72-160px).
+   ========================================================================== */
+.ds-avatar{
+  --_size:40px; --_dot:10px;
+  position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:var(--_size); height:var(--_size); aspect-ratio:1; border-radius:var(--radius-full);
+  background:var(--bg-tertiary); color:var(--text-quaternary);
+  font-family:var(--font-body); font-size:var(--text-md); line-height:1; font-weight:var(--font-medium);
+}
+.ds-avatar::after{content:none} /* fill or border, never both (rule 18): avatars are fill */
+/* rounded square: the same roundness as a control of its height */
+.ds-avatar--square{border-radius:var(--radius-tile)}
+.ds-avatar--square.ds-avatar--xs{border-radius:var(--radius-md)}
+.ds-avatar--square.ds-avatar--sm{border-radius:var(--radius-control-sm)}
+.ds-avatar--square.ds-avatar--lg{border-radius:var(--radius-card)}
+.ds-avatar--square.ds-avatar--xl{border-radius:var(--radius-banner)}
+.ds-avatar--square.ds-avatar--2xl{border-radius:var(--radius-4xl)}
+.ds-avatar > img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.ds-avatar > svg{width:24px;height:24px;color:var(--fg-quaternary)}
+.ds-avatar--xs{--_size:24px;--_dot:6px;font-size:var(--text-xs)}
+.ds-avatar--xs > svg{width:16px;height:16px}
+.ds-avatar--sm{--_size:32px;--_dot:8px;font-size:var(--text-sm)}
+.ds-avatar--sm > svg{width:20px;height:20px}
+.ds-avatar--lg{--_size:48px;--_dot:12px;font-size:var(--text-lg)}
+.ds-avatar--lg > svg{width:28px;height:28px}
+.ds-avatar--xl{--_size:56px;--_dot:14px;font-size:var(--text-xl)}
+.ds-avatar--xl > svg{width:32px;height:32px}
+.ds-avatar--2xl{--_size:64px;--_dot:16px;font-size:var(--display-xs)}
+.ds-avatar--2xl > svg{width:32px;height:32px}
+.ds-avatar__status{
+  position:absolute; right:0; bottom:0; z-index:1; width:var(--_dot); height:var(--_dot); border-radius:var(--radius-full);
+  background:var(--fg-disabled_subtle); box-shadow:0 0 0 1.5px var(--bg-primary);
+}
+.ds-avatar__status.is-online{background:var(--fg-success-secondary)}
+/* group: overlapping, each cut out with a ring of the page colour (a gap, not a border) */
+.ds-avatar-group{display:inline-flex;align-items:center;gap:var(--spacing-8)}
+.ds-avatar-group__stack{display:inline-flex;align-items:center}
+.ds-avatar-group__stack > .ds-avatar{box-shadow:0 0 0 1.5px var(--bg-primary)}
+.ds-avatar-group__stack > .ds-avatar + .ds-avatar{margin-left:-8px}
+.ds-avatar-group--xs .ds-avatar-group__stack > .ds-avatar + .ds-avatar{margin-left:-4px}
+.ds-avatar-group--md .ds-avatar-group__stack > .ds-avatar + .ds-avatar{margin-left:-12px}
+.ds-avatar-group__more{color:var(--text-quaternary)}
+/* add button: a true circle beside the stack; a hairline, no fill */
+.ds-avatar-add{
+  display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; padding:0; flex:none;
+  border:0; border-radius:var(--radius-full); background:transparent; color:var(--fg-tertiary);
+  box-shadow:inset 0 0 0 1px var(--border-primary); cursor:pointer; transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-avatar-add svg{width:16px;height:16px}
+.ds-avatar-add--xs{width:24px;height:24px}
+.ds-avatar-add--md{width:40px;height:40px}
+.ds-avatar-add--md svg{width:20px;height:20px}
+.ds-avatar-add:hover:not(:disabled){background:var(--bg-tertiary);color:var(--fg-primary)}
+.ds-avatar-add:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--border-primary),var(--ring)}
+.ds-avatar-add:disabled{background:var(--bg-disabled_subtle);box-shadow:inset 0 0 0 1px var(--border-disabled);color:var(--fg-disabled_subtle);cursor:not-allowed}
+/* label group: avatar + name + supporting text. Size --sm, md (default), --lg, --xl */
+.ds-avatar-label{display:inline-flex;align-items:center;gap:var(--spacing-8);min-width:0;font-family:var(--font-body)}
+.ds-avatar-label__text{display:flex;flex-direction:column;min-width:0}
+.ds-avatar-label__name{color:var(--text-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-avatar-label__sub{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-avatar-label--sm .ds-avatar-label__sub{font-size:var(--text-xs);line-height:var(--text-xs--lh)}
+.ds-avatar-label--lg{gap:var(--spacing-12)}
+.ds-avatar-label--lg .ds-avatar-label__name{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-avatar-label--lg .ds-avatar-label__sub{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-avatar-label--xl{gap:var(--spacing-16)}
+.ds-avatar-label--xl .ds-avatar-label__name{font-size:var(--text-lg);line-height:var(--text-lg--lh)}
+.ds-avatar-label--xl .ds-avatar-label__sub{font-size:var(--text-md);line-height:var(--text-md--lh)}
+
+/* ==========================================================================
+   Tooltip  (+ Help icon)
+   Arrow: --arrow-bottom (default, tooltip sits above), --arrow-top, --arrow-left,
+   --arrow-right, --no-arrow. Supporting text: .ds-tooltip__sub.
+   Hover pattern: .ds-tooltip-wrap > trigger + .ds-tooltip (shown on hover / focus-within).
+   Skipped: Bottom-left / bottom-right arrow offsets (nudge with style="--_arrow-x:20%").
+   ========================================================================== */
+.ds-tooltip{
+  --_arrow-x:50%;
+  position:relative; display:inline-flex; flex-direction:column; gap:var(--spacing-4);
+  max-width:320px; padding:8px 12px; border-radius:var(--radius-control-sm);
+  background:var(--bg-primary-solid); color:var(--text-white); box-shadow:var(--shadow-elevation-2);
+  font-family:var(--font-body); font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium);
+}
+.ds-tooltip__sub{color:var(--tooltip-supporting-text);font-weight:var(--font-regular)}
+.ds-tooltip::after{
+  content:""; position:absolute; width:10px; height:10px; border-radius:1px; background:inherit;
+  left:var(--_arrow-x); bottom:-4px; transform:translateX(-50%) rotate(45deg);
+}
+.ds-tooltip--arrow-top::after{bottom:auto;top:-4px}
+.ds-tooltip--arrow-left::after{left:-4px;top:50%;bottom:auto;transform:translateY(-50%) rotate(45deg)}
+.ds-tooltip--arrow-right::after{left:auto;right:-4px;top:50%;bottom:auto;transform:translateY(-50%) rotate(45deg)}
+.ds-tooltip--no-arrow::after{display:none}
+.ds-tooltip-wrap{position:relative;display:inline-flex}
+.ds-tooltip-wrap > .ds-tooltip{
+  position:absolute; z-index:50; left:50%; bottom:calc(100% + 8px); width:max-content;
+  opacity:0; visibility:hidden; transform:translate(-50%,4px); pointer-events:none;
+  transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),transform var(--motion-duration-fast) var(--motion-ease-standard),visibility var(--motion-duration-fast);
+}
+.ds-tooltip-wrap:hover > .ds-tooltip,.ds-tooltip-wrap:focus-within > .ds-tooltip{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.ds-help{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;padding:0;border:0;background:transparent;color:var(--fg-quinary);cursor:help;border-radius:var(--radius-full)}
+.ds-help svg{width:16px;height:16px}
+.ds-help:hover{color:var(--fg-primary)}
+.ds-help:focus-visible{outline:none;box-shadow:var(--ring)}
+
+/* ==========================================================================
+   Toggle  (_Toggle base)
+   <label class="ds-toggle"><input class="ds-toggle__input" type="checkbox" role="switch">
+     <span class="ds-toggle__track"></span><span class="ds-toggle__text">...</span></label>
+   Size: md (default 44x24), --sm (36x20). Type: default, --slim. A switch stays fully round;
+   the knob's edge is --shadow-elevation-1.
+   ========================================================================== */
+.ds-toggle{position:relative;display:inline-flex;align-items:flex-start;gap:var(--spacing-12);cursor:pointer;font-family:var(--font-body)}
+.ds-toggle__input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.ds-toggle__track{
+  --_w:44px; --_h:24px; --_knob:20px; --_pad:2px;
+  position:relative; flex:none; width:var(--_w); height:var(--_h); border-radius:var(--radius-full);
+  background:var(--bg-tertiary); transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-toggle__track::after{
+  content:""; position:absolute; top:var(--_pad); left:var(--_pad); width:var(--_knob); height:var(--_knob);
+  border-radius:var(--radius-full); background:var(--fg-white); box-shadow:var(--shadow-elevation-1);
+  transition:transform var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-toggle:hover .ds-toggle__input:not(:disabled) + .ds-toggle__track{background:var(--bg-quaternary)}
+.ds-toggle__input:checked + .ds-toggle__track{background:var(--bg-brand-solid)}
+.ds-toggle__input:checked + .ds-toggle__track::after{background:var(--fg-on-brand)}
+.ds-toggle:hover .ds-toggle__input:checked:not(:disabled) + .ds-toggle__track{background:var(--bg-brand-solid_hover)}
+.ds-toggle__input:checked + .ds-toggle__track::after{transform:translateX(calc(var(--_w) - var(--_knob) - var(--_pad) * 2))}
+.ds-toggle__input:focus-visible + .ds-toggle__track{box-shadow:var(--ring)}
+.ds-toggle__input:disabled + .ds-toggle__track{background:var(--bg-disabled)}
+.ds-toggle__input:disabled + .ds-toggle__track::after{background:var(--toggle-button-fg_disabled);box-shadow:none}
+.ds-toggle:has(.ds-toggle__input:disabled){cursor:not-allowed}
+.ds-toggle--sm{gap:var(--spacing-8)}
+.ds-toggle--sm .ds-toggle__track{--_w:36px;--_h:20px;--_knob:16px}
+.ds-toggle--slim .ds-toggle__track{--_w:40px;--_h:16px;--_knob:20px;--_pad:-2px;margin-top:2px;margin-inline:2px}
+.ds-toggle--slim .ds-toggle__track::after{left:-2px}
+.ds-toggle--slim .ds-toggle__input:checked + .ds-toggle__track::after{transform:translateX(calc(var(--_w) - var(--_knob) + 4px))}
+.ds-toggle--slim.ds-toggle--sm .ds-toggle__track{--_w:32px;--_h:12px;--_knob:16px}
+.ds-toggle__text{display:flex;flex-direction:column}
+.ds-toggle__label{color:var(--text-secondary);font-size:var(--text-md);line-height:var(--text-md--lh);font-weight:var(--font-medium)}
+.ds-toggle__hint{color:var(--text-tertiary);font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-toggle--sm .ds-toggle__label,.ds-toggle--sm .ds-toggle__hint{font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-toggle:has(.ds-toggle__input:disabled) .ds-toggle__label{color:var(--text-disabled)}
+
+/* ==========================================================================
+   Checkbox and Radio  (Checkbox, _Checkbox base)
+   <label class="ds-check"><input class="ds-check__input" type="checkbox">
+     <span class="ds-check__box"></span><span class="ds-check__text">
+     <span class="ds-check__label">..</span><span class="ds-check__hint">..</span></span></label>
+   Radio: add --radio and use type="radio". Size: sm (default 16), --md (20).
+   Indeterminate: set input.indeterminate = true in JS.
+   ========================================================================== */
+.ds-check{position:relative;display:inline-flex;align-items:flex-start;gap:var(--spacing-8);cursor:pointer;font-family:var(--font-body)}
+.ds-check__input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.ds-check__box{
+  position:relative; flex:none; width:16px; height:16px; margin-top:2px; border-radius:var(--radius-4);
+  background:transparent; box-shadow:inset 0 0 0 1px var(--border-primary);
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-check__box::after{
+  content:""; position:absolute; inset:2px; background:var(--fg-on-brand); opacity:0;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.67 3.5 5.25 9.92 2.33 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.67 3.5 5.25 9.92 2.33 7' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.ds-check__input:indeterminate + .ds-check__box::after{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.92 7h8.16' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.92 7h8.16' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.ds-check__input:is(:checked,:indeterminate) + .ds-check__box{background:var(--bg-brand-solid);box-shadow:inset 0 0 0 1px var(--bg-brand-solid)}
+.ds-check__input:is(:checked,:indeterminate) + .ds-check__box::after{opacity:1}
+.ds-check:hover .ds-check__input:is(:checked,:indeterminate):not(:disabled) + .ds-check__box{background:var(--bg-brand-solid_hover);box-shadow:inset 0 0 0 1px var(--bg-brand-solid_hover)}
+.ds-check:hover .ds-check__input:not(:checked,:indeterminate,:disabled) + .ds-check__box{box-shadow:inset 0 0 0 1px var(--border-brand)}
+.ds-check__input:focus-visible + .ds-check__box{box-shadow:inset 0 0 0 1px var(--border-primary),var(--ring)}
+.ds-check__input:is(:checked,:indeterminate):focus-visible + .ds-check__box{box-shadow:inset 0 0 0 1px var(--bg-brand-solid),var(--ring)}
+.ds-check__input:disabled + .ds-check__box{background:var(--bg-disabled_subtle);box-shadow:inset 0 0 0 1px var(--border-disabled)}
+.ds-check__input:disabled + .ds-check__box::after{background:var(--fg-disabled_subtle)}
+.ds-check:has(.ds-check__input:disabled){cursor:not-allowed}
+.ds-check--md{gap:var(--spacing-12)}
+.ds-check--md .ds-check__box{width:20px;height:20px;border-radius:var(--radius-sm)}
+.ds-check--md .ds-check__box::after{inset:3px}
+/* radio */
+.ds-check--radio .ds-check__box{border-radius:var(--radius-full)}
+.ds-check--radio .ds-check__box::after{-webkit-mask:none;mask:none;inset:5px;border-radius:var(--radius-full)}
+.ds-check--radio.ds-check--md .ds-check__box::after{inset:6px}
+.ds-check__text{display:flex;flex-direction:column}
+.ds-check__label{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-check__hint{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-check--md .ds-check__box{margin-top:2px}
+.ds-check--md .ds-check__label,.ds-check--md .ds-check__hint{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-check:has(.ds-check__input:disabled) .ds-check__label{color:var(--text-disabled)}
+
+/* ==========================================================================
+   Input field  (Input field, Textarea input field, Select)
+   .ds-field > .ds-label (+ .ds-label__req, .ds-help) + .ds-input / .ds-textarea / .ds-select + .ds-hint
+   .ds-input is the bordered row; put the <input> inside. A field is a hairline on the page
+   colour with no shadow (rule 18); focus adds --ring. Size: --sm 32px, md 36px (default),
+   --lg 40px, with the control corners.
+   Parts: leading <svg> (16px), .ds-input__addon (leading text like https://), trailing
+   .ds-help or error icon. Error: .ds-field.is-error or aria-invalid="true" on the control.
+   Skipped: Leading/trailing dropdown, Payment input, Tags input, Trailing button
+   (compose them from .ds-input + .ds-btn), verification code inputs.
+   ========================================================================== */
+.ds-field{display:flex;flex-direction:column;gap:var(--spacing-sm);min-width:0;font-family:var(--font-body)}
+.ds-label{display:inline-flex;align-items:center;gap:var(--spacing-xxs);color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-label__req{color:var(--text-brand-tertiary)}
+.ds-label .ds-help{margin-left:var(--spacing-xxs)}
+.ds-hint{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-field.is-error .ds-hint{color:var(--text-error-primary)}
+.ds-input{
+  --_border:var(--border-primary);
+  display:flex; align-items:center; gap:var(--spacing-8); width:100%; min-width:0;
+  min-height:var(--size-control); padding:8px 12px; border-radius:var(--radius-control); background:var(--bg-primary);
+  box-shadow:inset 0 0 0 1px var(--_border);
+  color:var(--text-primary); font-size:var(--text-sm); line-height:var(--text-sm--lh);
+  transition:box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-input--sm{min-height:var(--size-control-sm);padding:6px 10px;border-radius:var(--radius-control-sm)}
+.ds-input--lg{min-height:var(--size-control-lg);padding:10px 14px;border-radius:var(--radius-tile)}
+.ds-input > svg{width:16px;height:16px;flex:none;color:var(--fg-quinary)}
+.ds-input input{
+  flex:1; min-width:0; width:100%; padding:0; margin:0; border:0; outline:0; background:transparent;
+  color:inherit; font:inherit; font-family:var(--font-body);
+}
+.ds-input input::placeholder,.ds-textarea::placeholder{color:var(--text-placeholder);opacity:1}
+.ds-input:hover{--_border:var(--border-brand)}
+.ds-input:focus-within{--_border:var(--border-brand);box-shadow:inset 0 0 0 1px var(--_border),var(--ring)}
+.ds-input__addon{
+  align-self:stretch; display:flex; align-items:center; margin:-8px 0 -8px -12px; padding:0 10px 0 12px;
+  color:var(--text-tertiary); box-shadow:inset -1px 0 0 var(--border-primary); white-space:nowrap;
+}
+.ds-input--sm .ds-input__addon{margin:-6px 0 -6px -10px;padding:0 8px 0 10px}
+.ds-input--lg .ds-input__addon{margin:-10px 0 -10px -14px;padding:0 12px 0 14px}
+.ds-input__error-icon{display:none;width:16px;height:16px;flex:none;color:var(--fg-error-secondary)}
+.ds-field.is-error .ds-input,.ds-input:has([aria-invalid="true"]){--_border:var(--border-error_subtle)}
+.ds-field.is-error .ds-input:focus-within,.ds-input:has([aria-invalid="true"]):focus-within{--_border:var(--border-error);box-shadow:inset 0 0 0 1px var(--_border),var(--ring-error)}
+.ds-field.is-error .ds-input__error-icon{display:block}
+.ds-field.is-error .ds-input .ds-help{display:none}
+.ds-input:has(input:disabled){--_border:var(--border-disabled);background:var(--bg-disabled_subtle);color:var(--text-disabled);cursor:not-allowed}
+.ds-input:has(input:disabled) > svg{color:var(--fg-disabled_subtle)}
+/* textarea */
+.ds-textarea{
+  display:block; width:100%; min-height:128px; padding:8px 12px; margin:0; border:0; resize:vertical;
+  border-radius:var(--radius-control); background:var(--bg-primary); color:var(--text-primary);
+  box-shadow:inset 0 0 0 1px var(--border-primary);
+  font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh);
+  transition:box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-textarea:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--border-brand)}
+.ds-textarea:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--border-brand),var(--ring)}
+.ds-field.is-error .ds-textarea,.ds-textarea[aria-invalid="true"]{box-shadow:inset 0 0 0 1px var(--border-error_subtle)}
+.ds-field.is-error .ds-textarea:focus-visible,.ds-textarea[aria-invalid="true"]:focus-visible{box-shadow:inset 0 0 0 1px var(--border-error),var(--ring-error)}
+.ds-textarea:disabled{background:var(--bg-disabled_subtle);color:var(--text-disabled);box-shadow:inset 0 0 0 1px var(--border-disabled);cursor:not-allowed}
+/* native select styled as the Select field: <div class="ds-select">[<svg>]<select>..</select><svg class="ds-select__chevron"></div> */
+.ds-select{position:relative;display:flex;align-items:center;width:100%;min-width:0}
+.ds-select select{
+  appearance:none; -webkit-appearance:none; width:100%; min-width:0; margin:0; border:0; cursor:pointer;
+  min-height:var(--size-control); padding:8px 36px 8px 12px; border-radius:var(--radius-control); background:var(--bg-primary); color:var(--text-primary);
+  box-shadow:inset 0 0 0 1px var(--border-primary);
+  font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  text-overflow:ellipsis; transition:box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-select select:invalid,.ds-select.is-placeholder select{color:var(--text-placeholder);font-weight:var(--font-regular)}
+.ds-select select:hover:not(:disabled){box-shadow:inset 0 0 0 1px var(--border-brand)}
+.ds-select select:focus-visible{outline:none;box-shadow:inset 0 0 0 1px var(--border-brand),var(--ring)}
+.ds-select select:disabled{background:var(--bg-disabled_subtle);color:var(--text-disabled);box-shadow:inset 0 0 0 1px var(--border-disabled);cursor:not-allowed}
+.ds-select > svg{position:absolute;width:16px;height:16px;pointer-events:none;color:var(--fg-quinary)}
+.ds-select > svg:first-child:not(.ds-select__chevron){left:12px}
+.ds-select > svg:first-child:not(.ds-select__chevron) ~ select{padding-left:36px}
+.ds-select__chevron{right:12px}
+.ds-select--sm select{min-height:var(--size-control-sm);padding-top:6px;padding-bottom:6px;padding-left:10px;border-radius:var(--radius-control-sm)}
+.ds-field.is-error .ds-select select{box-shadow:inset 0 0 0 1px var(--border-error_subtle)}
+
+/* ==========================================================================
+   Dropdown menu  (Dropdown, _Dropdown list item, _Dropdown list header, _Select menu item)
+   .ds-menu > .ds-menu__header | .ds-menu__item | .ds-menu__divider
+   The panel floats: card corners, and --shadow-elevation-2 is its only edge (rule 13).
+   Item (36px) parts: leading <svg> 16px, .ds-menu__shortcut, .ds-menu__sub (supporting text).
+   States: :hover / .is-active (grey fill, primary text), :disabled / [aria-disabled],
+   .is-selected (adds a check). Select listbox: add --select to the panel; its selected
+   row is --bg-quaternary.
+   ========================================================================== */
+.ds-menu{
+  display:flex; flex-direction:column; min-width:240px; max-width:100%; padding:4px 0; overflow:hidden;
+  border-radius:var(--radius-card); background:var(--bg-primary);
+  box-shadow:var(--shadow-elevation-2);
+  font-family:var(--font-body); list-style:none; margin:0;
+}
+.ds-menu__header{display:flex;align-items:center;gap:var(--spacing-8);padding:12px 16px;margin-top:-4px;margin-bottom:4px;box-shadow:inset 0 -1px 0 var(--border-secondary);color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-menu__header:has(.ds-avatar-label){padding:12px}
+.ds-menu__item{
+  display:flex; align-items:center; gap:var(--spacing-8); width:calc(100% - 12px); min-height:var(--size-control); margin:1px 6px; padding:8px 10px;
+  border:0; border-radius:var(--radius-control); background:transparent; text-align:left; text-decoration:none; cursor:pointer;
+  color:var(--text-secondary); font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-menu__item > svg{width:16px;height:16px;flex:none;color:var(--fg-quinary)}
+.ds-menu__item > span:first-of-type{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-menu__item:hover:not(:disabled,[aria-disabled="true"]),.ds-menu__item.is-active{background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-menu__item:hover:not(:disabled,[aria-disabled="true"]) > svg,.ds-menu__item.is-active > svg{color:var(--fg-primary)}
+.ds-menu__item:focus-visible{outline:none;background:var(--bg-tertiary);color:var(--text-primary);box-shadow:var(--ring)}
+.ds-menu__item:is(:disabled,[aria-disabled="true"]){color:var(--text-disabled);cursor:not-allowed}
+.ds-menu__item:is(:disabled,[aria-disabled="true"]) > svg{color:var(--fg-disabled_subtle)}
+.ds-menu__shortcut{flex:none;padding:1px 4px;border-radius:var(--radius-4);box-shadow:inset 0 0 0 1px var(--border-secondary);color:var(--text-quaternary);font-size:var(--text-xs);line-height:var(--text-xs--lh);font-weight:var(--font-medium)}
+.ds-menu__sub{color:var(--text-tertiary);font-weight:var(--font-regular)}
+.ds-menu__divider{height:9px;margin:0;border:0;padding:4px 0;flex:none}
+.ds-menu__divider::before{content:"";display:block;height:1px;background:var(--border-secondary)}
+.ds-menu__check{display:none;width:16px;height:16px;flex:none;color:var(--fg-brand-primary)}
+.ds-menu__item.is-selected .ds-menu__check{display:block}
+.ds-menu--select .ds-menu__item{color:var(--text-primary)}
+.ds-menu--select .ds-menu__item > span:first-of-type{flex:0 1 auto}
+.ds-menu--select .ds-menu__sub{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-menu--select .ds-menu__item.is-selected{background:var(--bg-quaternary)}
+.ds-menu--select .ds-menu__item:is(:disabled,[aria-disabled="true"]){color:var(--text-disabled);cursor:not-allowed}
+.ds-menu--select .ds-menu__item:is(:disabled,[aria-disabled="true"]) .ds-menu__sub{color:var(--text-disabled)}
+
+/* ==========================================================================
+   Slider  (Slider, _Control handle)
+   <input type="range" class="ds-slider" style="--val:40%">  (JS keeps --val in sync).
+   Label below: wrap in .ds-slider-field with .ds-slider-field__labels.
+   The handle floats on the track: no border, --shadow-elevation-1 as its edge.
+   Skipped: two-handle range and floating tooltip labels (native range has one handle).
+   ========================================================================== */
+.ds-slider{
+  --val:50%;
+  -webkit-appearance:none; appearance:none; display:block; width:100%; height:24px; margin:0; padding:0;
+  background:transparent; cursor:pointer;
+}
+.ds-slider:focus{outline:none}
+.ds-slider::-webkit-slider-runnable-track{height:8px;border-radius:var(--radius-full);background:linear-gradient(to right,var(--fg-brand-primary) var(--val),var(--bg-quaternary) var(--val))}
+.ds-slider::-moz-range-track{height:8px;border-radius:var(--radius-full);background:var(--bg-quaternary)}
+.ds-slider::-moz-range-progress{height:8px;border-radius:var(--radius-full);background:var(--fg-brand-primary)}
+.ds-slider::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border:0;border-radius:var(--radius-full);background:var(--slider-handle-bg);box-shadow:var(--shadow-elevation-1);transition:box-shadow var(--motion-duration-fast) var(--motion-ease-standard)}
+.ds-slider::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:var(--radius-full);background:var(--slider-handle-bg);box-shadow:var(--shadow-elevation-1)}
+.ds-slider:focus-visible::-webkit-slider-thumb{box-shadow:var(--ring)}
+.ds-slider:focus-visible::-moz-range-thumb{box-shadow:var(--ring)}
+.ds-slider:disabled{cursor:not-allowed;opacity:.5}
+.ds-slider-field{display:flex;flex-direction:column;gap:var(--spacing-8);font-family:var(--font-body)}
+.ds-slider-field__labels{display:flex;justify-content:space-between;color:var(--text-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+
+/* ==========================================================================
+   Progress bar
+   .ds-progress > .ds-progress__track > .ds-progress__fill(style="width:40%") + .ds-progress__label
+   Label: right (default when present), --label-bottom.
+   Skipped: Top/bottom floating labels, Progress circle.
+   ========================================================================== */
+.ds-progress{display:flex;align-items:center;gap:var(--spacing-12);width:100%;font-family:var(--font-body)}
+.ds-progress__track{position:relative;flex:1;height:8px;border-radius:var(--radius-full);background:var(--bg-quaternary);overflow:hidden}
+.ds-progress__fill{height:100%;border-radius:var(--radius-full);background:var(--fg-brand-primary);transition:width var(--motion-duration-base) var(--motion-ease-standard)}
+.ds-progress__label{flex:none;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);font-variant-numeric:tabular-nums}
+.ds-progress--label-bottom{flex-direction:column;align-items:stretch;gap:var(--spacing-8)}
+.ds-progress--label-bottom .ds-progress__track{flex:none}
+.ds-progress--label-bottom .ds-progress__label{align-self:flex-end}
+
+/* ==========================================================================
+   Loading indicator  (Loading indicator, Buttons/Button loading icon)
+   .ds-loading > .ds-spinner + text. Size: --sm 32, md 48 (default), --lg 56, --xl 64.
+   Style: Line simple (default, track + arc), --line (Line spinner: tapered arc, no track).
+   Skipped: Dot circle style.
+   ========================================================================== */
+.ds-spinner{
+  --_s:48px; --_w:6px;
+  display:inline-block; flex:none; width:var(--_s); height:var(--_s); border-radius:var(--radius-full);
+  border:var(--_w) solid var(--bg-tertiary); border-top-color:var(--fg-brand-primary);
+  animation:ds-spin .9s linear infinite;
+}
+.ds-spinner--xs{--_s:20px;--_w:2.5px}
+.ds-spinner--sm{--_s:32px;--_w:4px}
+.ds-spinner--lg{--_s:56px;--_w:7px}
+.ds-spinner--xl{--_s:64px;--_w:8px}
+.ds-spinner--line{
+  border:0; background:conic-gradient(from 90deg,transparent 0deg,var(--fg-brand-primary) 300deg,transparent 300deg);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - var(--_w)),var(--alpha-black-100) calc(100% - var(--_w) + 1px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - var(--_w)),var(--alpha-black-100) calc(100% - var(--_w) + 1px));
+}
+.ds-loading{display:inline-flex;flex-direction:column;align-items:center;gap:var(--spacing-16);color:var(--text-secondary);font-family:var(--font-body);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-loading--sm{gap:var(--spacing-12)}
+.ds-loading--lg,.ds-loading--xl{font-size:var(--text-lg);line-height:var(--text-lg--lh)}
+
+/* ==========================================================================
+   Featured icon
+   Type: --light (circle on a tinted fill), --modern (a rounded square with a hairline,
+   no fill and no shadow; control corners for its size),
+   --outline (bare 20px icon with two fading rings, used by Alert and Notification).
+   Colour: --brand (default) --gray --error --warning --success.
+   Size: --sm 32, --md 40 (default), --lg 48, --xl 56.
+   Skipped: Dark and Gradient types.
+   ========================================================================== */
+.ds-featured-icon{
+  --_fg:var(--featured-icon-light-fg-brand); --_bg:var(--bg-brand-secondary); --_solid:var(--fg-brand-primary);
+  --_s:40px; --_i:20px; --_r:var(--radius-tile);
+  position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:var(--_s); height:var(--_s); color:var(--_fg);
+}
+.ds-featured-icon > svg{width:var(--_i);height:var(--_i);position:relative}
+.ds-featured-icon--sm{--_s:32px;--_i:16px;--_r:var(--radius-control-sm)}
+.ds-featured-icon--lg{--_s:48px;--_i:24px;--_r:var(--radius-card)}
+.ds-featured-icon--xl{--_s:56px;--_i:28px;--_r:var(--radius-banner)}
+.ds-featured-icon--gray{--_fg:var(--featured-icon-light-fg-gray);--_bg:var(--bg-tertiary);--_solid:var(--fg-tertiary)}
+.ds-featured-icon--error{--_fg:var(--featured-icon-light-fg-error);--_bg:var(--bg-error-secondary);--_solid:var(--fg-error-primary)}
+.ds-featured-icon--warning{--_fg:var(--featured-icon-light-fg-warning);--_bg:var(--bg-warning-secondary);--_solid:var(--fg-warning-primary)}
+.ds-featured-icon--success{--_fg:var(--featured-icon-light-fg-success);--_bg:var(--bg-success-secondary);--_solid:var(--fg-success-primary)}
+.ds-featured-icon--light{border-radius:var(--radius-full);background:var(--_bg)}
+.ds-featured-icon--modern{border-radius:var(--_r);color:var(--fg-secondary);box-shadow:inset 0 0 0 1px var(--border-primary)}
+.ds-featured-icon--modern:is(.ds-featured-icon--brand,.ds-featured-icon--error,.ds-featured-icon--warning,.ds-featured-icon--success){color:var(--_solid)}
+.ds-featured-icon--outline{--_s:20px;--_i:20px;color:var(--_solid);margin:8px}
+.ds-featured-icon--outline::before,.ds-featured-icon--outline::after{content:"";position:absolute;left:50%;top:50%;border-radius:var(--radius-full);border:2px solid currentColor;transform:translate(-50%,-50%);pointer-events:none}
+.ds-featured-icon--outline::before{width:28px;height:28px;opacity:.3}
+.ds-featured-icon--outline::after{width:38px;height:38px;opacity:.1}
+
+/* ==========================================================================
+   Tabs  (Horizontal tabs, Vertical tabs, _Tab button base)
+   .ds-tabs[role=tablist] > .ds-tab[role=tab][aria-selected=true] (+ .ds-tab__badge)
+   Rule 19. One level of tabs is buttons, and that is the default: 32px, 12px corners, plain
+   text that fills on hover, the selected one filled with --bg-quaternary (--brand and
+   --gray are kept as aliases of the default). Two levels: --underline outside, buttons
+   inside; never two rows of the same style.
+   Segmented switch (Week / Month, a period): --border (--minimal is an alias): a tinted
+   track with the selected segment lifted to the page colour, as the app's .seg.
+   Orientation: --vertical (buttons), --line (vertical line tabs).
+   Size: 32px (default), --md 36px. Full width: --full.
+   ========================================================================== */
+.ds-tabs{display:flex;gap:var(--spacing-4);max-width:100%;overflow-x:auto;scrollbar-width:none;font-family:var(--font-body)}
+.ds-tabs::-webkit-scrollbar{display:none}
+.ds-tab{
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--spacing-8); flex:none;
+  min-height:var(--size-control-sm); padding:6px 12px; margin:0; border:0; border-radius:var(--radius-control-sm); background:transparent; cursor:pointer;
+  color:var(--text-tertiary); font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  white-space:nowrap; text-decoration:none; transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-tab:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-tab:is([aria-selected="true"],.is-current){background:var(--bg-quaternary);color:var(--text-primary)}
+.ds-tab:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-tab > svg{width:16px;height:16px;flex:none}
+.ds-tabs--md .ds-tab{min-height:var(--size-control);padding:8px 14px;border-radius:var(--radius-control)}
+.ds-tabs--full .ds-tab{flex:1}
+/* segmented switch: a tinted track, the selected segment lifted (32px; --md 36px) */
+.ds-tabs--border,.ds-tabs--minimal{gap:var(--spacing-xxs);padding:2px;border-radius:var(--radius-control);background:var(--bg-tertiary)}
+.ds-tabs--border .ds-tab,.ds-tabs--minimal .ds-tab{min-height:var(--size-control-xs);padding:4px 12px;border-radius:var(--radius-control-sm)}
+.ds-tabs--border.ds-tabs--md .ds-tab,.ds-tabs--minimal.ds-tabs--md .ds-tab{min-height:var(--size-control-sm);padding:6px 14px}
+.ds-tabs--border .ds-tab:hover,.ds-tabs--minimal .ds-tab:hover{background:transparent;color:var(--text-primary)}
+.ds-tabs--border .ds-tab:is([aria-selected="true"],.is-current),.ds-tabs--minimal .ds-tab:is([aria-selected="true"],.is-current){background:var(--bg-primary);color:var(--text-primary);box-shadow:var(--shadow-elevation-1)}
+.ds-tabs--border .ds-tab:focus-visible,.ds-tabs--minimal .ds-tab:focus-visible{box-shadow:var(--ring)}
+/* underline: the outer level when tabs nest */
+.ds-tabs--underline{gap:var(--spacing-16);box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-tabs--underline .ds-tab,.ds-tabs--underline.ds-tabs--md .ds-tab{min-height:0;padding:0 2px 10px;border-radius:0;background:transparent;box-shadow:inset 0 -2px 0 transparent}
+.ds-tabs--underline .ds-tab:hover{background:transparent;color:var(--text-primary)}
+.ds-tabs--underline .ds-tab:is([aria-selected="true"],.is-current){background:transparent;color:var(--text-primary);box-shadow:inset 0 -2px 0 var(--fg-primary)}
+.ds-tabs--underline .ds-tab:focus-visible{border-radius:var(--radius-4);box-shadow:var(--ring)}
+/* vertical */
+.ds-tabs--vertical{flex-direction:column;align-items:stretch;overflow:visible}
+.ds-tabs--vertical .ds-tab{justify-content:flex-start}
+.ds-tabs--line{flex-direction:column;align-items:stretch;gap:var(--spacing-8);overflow:visible;box-shadow:inset 2px 0 0 var(--border-secondary)}
+.ds-tabs--line .ds-tab{justify-content:flex-start;min-height:0;padding:2px 12px 2px 14px;border-radius:0;background:transparent;box-shadow:inset 2px 0 0 transparent}
+.ds-tabs--line .ds-tab:hover{background:transparent;color:var(--text-primary)}
+.ds-tabs--line .ds-tab:is([aria-selected="true"],.is-current){background:transparent;color:var(--text-primary);box-shadow:inset 2px 0 0 var(--fg-primary)}
+.ds-tabs--line .ds-tab:focus-visible{border-radius:var(--radius-4);box-shadow:var(--ring)}
+/* count badge inside a tab: a fill, no border ("Marketing 6", rule 22) */
+.ds-tab__badge{
+  display:inline-flex; align-items:center; padding:2px 8px; border-radius:var(--radius-full);
+  background:var(--bg-tertiary); color:var(--text-secondary);
+  font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium); font-variant-numeric:tabular-nums;
+}
+.ds-tab:is([aria-selected="true"],.is-current) .ds-tab__badge{background:var(--bg-primary)}
+.ds-tabs:is(.ds-tabs--underline,.ds-tabs--line,.ds-tabs--border,.ds-tabs--minimal) .ds-tab:is([aria-selected="true"],.is-current) .ds-tab__badge{background:var(--bg-tertiary)}
+
+/* ==========================================================================
+   Breadcrumbs  (Breadcrumbs, _Breadcrumb button base)
+   <nav class="ds-breadcrumbs"><ol> li > a.ds-breadcrumbs__link | .ds-breadcrumbs__sep </ol></nav>
+   Divider: slash (default svg) or chevron (pass that svg). Type: text (default), --button
+   (28px, 12px corners, the current page filled), --line (Text with line).
+   Current: aria-current="page". Home: a link holding only an svg.
+   ========================================================================== */
+.ds-breadcrumbs{font-family:var(--font-body)}
+.ds-breadcrumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-8);margin:0;padding:0;list-style:none}
+.ds-breadcrumbs li{display:inline-flex;align-items:center;gap:var(--spacing-8);min-width:0}
+.ds-breadcrumbs__link{
+  display:inline-flex; align-items:center; gap:var(--spacing-8); border-radius:var(--radius-4);
+  color:var(--text-tertiary); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  text-decoration:none; white-space:nowrap; transition:color var(--motion-duration-fast) var(--motion-ease-standard),background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-breadcrumbs__link > svg{width:16px;height:16px;color:var(--fg-tertiary)}
+.ds-breadcrumbs__link:hover{color:var(--text-primary)}
+.ds-breadcrumbs__link:hover > svg{color:var(--fg-primary)}
+.ds-breadcrumbs__link:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-breadcrumbs__link[aria-current="page"]{color:var(--text-primary)}
+.ds-breadcrumbs__sep{width:16px;height:16px;flex:none;color:var(--fg-disabled_subtle)}
+.ds-breadcrumbs--button ol{gap:var(--spacing-4)}
+.ds-breadcrumbs--button li{gap:var(--spacing-4)}
+.ds-breadcrumbs--button .ds-breadcrumbs__link{min-height:var(--size-control-xs);padding:4px 8px;border-radius:var(--radius-control-sm)}
+.ds-breadcrumbs--button .ds-breadcrumbs__link:has(> svg:only-child){width:var(--size-control-xs);padding:0;justify-content:center}
+.ds-breadcrumbs--button .ds-breadcrumbs__link:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-breadcrumbs--button .ds-breadcrumbs__link[aria-current="page"]{background:var(--bg-quaternary);color:var(--text-primary)}
+.ds-breadcrumbs--line{padding:8px 0;box-shadow:inset 0 1px 0 var(--border-secondary),inset 0 -1px 0 var(--border-secondary)}
+@media (max-width:640px){.ds-breadcrumbs ol,.ds-breadcrumbs li{gap:var(--spacing-sm)}}
+
+/* ==========================================================================
+   Progress steps
+   Step icon: .ds-step-icon (.is-complete | .is-current | default incomplete), size --md.
+   Horizontal: "Progress icons centered"  .ds-steps-h > li.ds-steps-h__step(.is-complete|.is-current)
+               > .ds-step-icon + .ds-steps-h__title + .ds-steps-h__sub
+   Vertical:   "Progress icons with text" .ds-steps-v > li.ds-steps-v__step(...) > .ds-steps-v__rail
+               (icon + connector) + .ds-steps-v__body (title + sub)
+   Skipped: Number and Featured-icon step variants, minimal and text-with-line styles.
+   ========================================================================== */
+.ds-step-icon{
+  --_s:24px; --_dot:8px;
+  position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none;
+  width:var(--_s); height:var(--_s); border-radius:var(--radius-full);
+  background:transparent; box-shadow:inset 0 0 0 1.5px var(--border-disabled_subtle); color:var(--fg-on-brand);
+}
+.ds-step-icon::before{content:"";width:var(--_dot);height:var(--_dot);border-radius:var(--radius-full);background:var(--fg-disabled_subtle)}
+.ds-step-icon--md{--_s:32px;--_dot:10px}
+.ds-step-icon > svg{display:none;width:12px;height:12px}
+.ds-step-icon--md > svg{width:14px;height:14px}
+.is-current > .ds-step-icon,.ds-step-icon.is-current,.is-current > .ds-steps-v__rail > .ds-step-icon{background:var(--bg-brand-solid);box-shadow:var(--ring)}
+.is-current > .ds-step-icon::before,.ds-step-icon.is-current::before,.is-current > .ds-steps-v__rail > .ds-step-icon::before{background:var(--fg-on-brand)}
+.is-complete > .ds-step-icon,.ds-step-icon.is-complete,.is-complete > .ds-steps-v__rail > .ds-step-icon{background:var(--bg-brand-solid);box-shadow:none}
+.is-complete > .ds-step-icon::before,.ds-step-icon.is-complete::before,.is-complete > .ds-steps-v__rail > .ds-step-icon::before{display:none}
+.is-complete > .ds-step-icon > svg,.ds-step-icon.is-complete > svg,.is-complete > .ds-steps-v__rail > .ds-step-icon > svg{display:block}
+/* horizontal */
+.ds-steps-h{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--spacing-16);margin:0;padding:0;list-style:none;font-family:var(--font-body)}
+.ds-steps-h__step{position:relative;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-12);text-align:center;min-width:0}
+.ds-steps-h__step + .ds-steps-h__step::before{
+  content:""; position:absolute; top:11px; height:2px; border-radius:2px; background:var(--border-secondary);
+  right:calc(50% + 20px); left:calc(-50% + 12px);
+}
+.ds-steps-h__step:is(.is-complete,.is-current) + .ds-steps-h__step:is(.is-complete,.is-current)::before{background:var(--fg-brand-primary)}
+.ds-steps-h__text{display:flex;flex-direction:column}
+.ds-steps-h__title{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-steps-h__sub{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-steps-h__step.is-current .ds-steps-h__title{color:var(--text-primary)}
+.ds-steps-h__step.is-current .ds-steps-h__sub{color:var(--text-brand-tertiary)}
+@media (max-width:640px){.ds-steps-h__sub{display:none}.ds-steps-h__title{font-size:var(--text-xs);line-height:var(--text-xs--lh)}.ds-steps-h{gap:var(--spacing-8)}}
+/* vertical */
+.ds-steps-v{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;font-family:var(--font-body)}
+.ds-steps-v__step{display:flex;gap:var(--spacing-12)}
+.ds-steps-v__rail{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4);padding-bottom:var(--spacing-4)}
+.ds-steps-v__rail::after{content:"";flex:1;width:2px;min-height:18px;border-radius:2px;background:var(--border-secondary)}
+.ds-steps-v__step.is-complete .ds-steps-v__rail::after{background:var(--fg-brand-primary)}
+.ds-steps-v__step:last-child .ds-steps-v__rail::after{display:none}
+.ds-steps-v__body{display:flex;flex-direction:column;padding:2px 0 24px;min-width:0}
+.ds-steps-v__step:last-child .ds-steps-v__body{padding-bottom:0}
+.ds-steps-v__title{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-steps-v__sub{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-steps-v__step.is-current .ds-steps-v__title{color:var(--text-primary)}
+.ds-steps-v__step.is-current .ds-steps-v__sub{color:var(--text-brand-tertiary)}
+
+/* ==========================================================================
+   Pagination  (Pagination, _Pagination number base, Pagination dot group)
+   .ds-pagination > prev .ds-btn + .ds-pagination__pages (.ds-pagination__num, aria-current="page",
+   .ds-pagination__gap "...") + .ds-pagination__info (mobile "Page 1 of 10") + next .ds-btn
+   Type: page (default, link-gray buttons and a top divider), --card (24px sides).
+   Page numbers are 32px controls with 12px corners; the current page is --bg-quaternary.
+   (The old --circle shape is gone: controls share one roundness.)
+   Dots: .ds-dots > .ds-dot(.is-current).
+   Skipped: Card button-group layouts (use .ds-btn-group), carousel arrows.
+   ========================================================================== */
+.ds-pagination{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-12);padding:20px 0 0;box-shadow:inset 0 1px 0 var(--border-secondary);font-family:var(--font-body)}
+.ds-pagination--card{padding:12px 24px 16px}
+.ds-pagination > .ds-btn{flex:none}
+.ds-pagination__pages{display:flex;align-items:center;gap:var(--spacing-xxs)}
+.ds-pagination__num,.ds-pagination__gap{
+  display:inline-flex; align-items:center; justify-content:center; min-width:var(--size-control-sm); height:var(--size-control-sm); padding:0 6px; border:0;
+  border-radius:var(--radius-control-sm); background:transparent; color:var(--text-tertiary); text-decoration:none;
+  font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium); font-variant-numeric:tabular-nums;
+}
+.ds-pagination__num{cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard)}
+.ds-pagination__num:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-pagination__num[aria-current="page"]{background:var(--bg-quaternary);color:var(--text-primary)}
+.ds-pagination__num:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-pagination__info{display:none;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+@media (max-width:640px){
+  .ds-pagination{padding-top:16px}
+  .ds-pagination--card{padding:12px 16px 16px}
+  .ds-pagination__pages{display:none}
+  .ds-pagination__info{display:block}
+  .ds-pagination > .ds-btn > span{display:none}
+  .ds-pagination > .ds-btn--link-gray,.ds-pagination > .ds-btn--link-color{padding:0}
+}
+.ds-dots{display:inline-flex;align-items:center;gap:var(--spacing-12)}
+.ds-dot{width:8px;height:8px;padding:0;border:0;border-radius:var(--radius-full);background:var(--bg-quaternary);cursor:pointer}
+.ds-dot.is-current,.ds-dot[aria-current="true"]{background:var(--fg-brand-primary_alt)}
+.ds-dot:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-dots--framed{padding:8px;border-radius:var(--radius-control-sm);background:var(--alpha-white-90);backdrop-filter:var(--backdrop-blur-sm);-webkit-backdrop-filter:var(--backdrop-blur-sm)}
+
+/* ==========================================================================
+   Page header, Card header, Section header, Section label, Section footer
+   Shared layout: __content row (text block + __actions), wraps on narrow screens.
+   Page header: breadcrumbs, display-xs title, optional --divider. Its actions are
+   secondary buttons only: New request in the top bar is the app's one primary (rule 21),
+   and no counting subtext goes over the title (rule 22).
+   Card header: 20/24 padding, lg title + optional badge, divider below (default on).
+   Section header: lg title, divider (--divider). Section footer: divider + actions.
+   Skipped: Banner page headers (cover image + overlapping avatar), section header tabs.
+   ========================================================================== */
+.ds-page-header,.ds-section-header{display:flex;flex-direction:column;gap:var(--spacing-16);font-family:var(--font-body)}
+.ds-section-header{gap:var(--spacing-20)}
+.ds-page-header__content,.ds-card-header__content,.ds-section-header__content{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--spacing-16)}
+.ds-page-header__text,.ds-card-header__text,.ds-section-header__text{display:flex;flex-direction:column;gap:var(--spacing-4);flex:1 1 280px;min-width:0}
+.ds-card-header__text,.ds-section-header__text{gap:var(--spacing-xxs)}
+.ds-page-header__title{margin:0;color:var(--text-primary);font-family:var(--font-display);font-size:var(--display-xs);line-height:var(--display-xs--lh);font-weight:var(--font-medium)}
+.ds-page-header__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-page-header__actions,.ds-card-header__actions,.ds-section-header__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-8)}
+.ds-page-header--divider,.ds-section-header--divider{padding-bottom:var(--spacing-20);box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-card-header{display:flex;flex-direction:column;font-family:var(--font-body);box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-card-header__content{padding:20px 24px}
+.ds-card-header__content > .ds-avatar{flex:none}
+.ds-card-header__title,.ds-section-header__title{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-8);margin:0;color:var(--text-primary);font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-medium)}
+.ds-card-header__sub,.ds-section-header__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-card-header--plain{box-shadow:none}
+@media (max-width:640px){.ds-card-header__content{padding:16px}}
+.ds-section-label{display:flex;flex-direction:column;font-family:var(--font-body)}
+.ds-section-label__title{display:inline-flex;align-items:center;gap:var(--spacing-xxs);color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-section-label__sub{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-section-label--md .ds-section-label__title,.ds-section-label--md .ds-section-label__sub{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-section-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--spacing-16);padding-top:var(--spacing-20);box-shadow:inset 0 1px 0 var(--border-secondary);font-family:var(--font-body)}
+.ds-section-footer__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-12);margin-left:auto}
+.ds-section-footer--card{padding:16px 24px}
+@media (max-width:640px){.ds-section-footer--card{padding:12px 16px}}
+
+/* ==========================================================================
+   Table  (Table, Table header cell, Table header, Table cell)
+   .ds-table-card (a card: hairline, 16px corners, no shadow) > (.ds-card-header)
+   + .ds-table-scroll > table.ds-table + (.ds-pagination--card)
+   th: 44px gray header (sortable: <button class="ds-table__sort">). td: 72px, text-sm tertiary.
+   Cell helpers: .ds-table__lead (primary text), .ds-table__check (checkbox column),
+   .ds-table__actions. Rows: hover and .is-selected tint. Dividers: lines (default) or --striped.
+   ========================================================================== */
+.ds-table-card{position:relative;overflow:hidden;border-radius:var(--radius-card);font-family:var(--font-body)}
+.ds-table-card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--border-secondary);pointer-events:none} /* the hairline, above the header fill and row tints */
+.ds-table-card > .ds-pagination{box-shadow:none}
+.ds-table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ds-table{width:100%;border-collapse:separate;border-spacing:0;font-family:var(--font-body)}
+.ds-table th{
+  height:44px; padding:12px 24px; text-align:left; white-space:nowrap; vertical-align:middle;
+  background:var(--bg-secondary); box-shadow:inset 0 -1px 0 var(--border-secondary);
+  color:var(--text-quaternary); font-size:var(--text-xs); line-height:var(--text-xs--lh); font-weight:var(--font-medium);
+}
+.ds-table td{
+  height:72px; padding:16px 24px; vertical-align:middle; box-shadow:inset 0 -1px 0 var(--border-secondary);
+  color:var(--text-tertiary); font-size:var(--text-sm); line-height:var(--text-sm--lh);
+}
+.ds-table tbody tr:last-child td{box-shadow:none}
+.ds-table tbody tr{transition:background-color var(--motion-duration-fast) var(--motion-ease-standard)}
+.ds-table tbody tr:hover,.ds-table tbody tr.is-selected{background:var(--bg-secondary)}
+.ds-table__sort{display:inline-flex;align-items:center;gap:var(--spacing-4);padding:0;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;border-radius:var(--radius-4)}
+.ds-table__sort svg{width:12px;height:12px}
+.ds-table__sort:hover{color:var(--text-primary)}
+.ds-table__sort:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-table th.ds-table__check,.ds-table td.ds-table__check{width:1%;padding-right:0}
+.ds-table__check .ds-check{vertical-align:middle}
+.ds-table__check .ds-check__box{margin-top:0}
+.ds-table__lead{display:flex;align-items:center;gap:var(--spacing-12);min-width:0}
+.ds-table__lead-text{display:flex;flex-direction:column;min-width:0}
+.ds-table__primary{color:var(--text-primary);font-weight:var(--font-medium);white-space:nowrap}
+.ds-table__secondary{color:var(--text-tertiary);white-space:nowrap}
+.ds-table__actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--spacing-xxs)}
+.ds-table td.ds-table__actions-cell{width:1%;padding:16px}
+.ds-table--striped td{box-shadow:none}
+.ds-table--striped tbody tr:nth-child(even){background:var(--bg-secondary)}
+.ds-table--striped tbody tr:hover{background:var(--bg-secondary_hover)}
+@media (max-width:640px){.ds-table th,.ds-table td{padding-left:16px;padding-right:16px}}
+
+/* ==========================================================================
+   Modal  (Modal, _Modal header, _Modal actions)
+   .ds-overlay (fixed, --bg-overlay at 70% + backdrop blur md) > .ds-modal
+   The panel floats: card corners, --shadow-elevation-high as its only edge.
+   .ds-modal > .ds-modal__close + .ds-modal__header (featured icon + __title + __sub)
+             + .ds-modal__body + .ds-modal__footer
+   Header layout: stacked left aligned (default), --center, --horizontal.
+   Footer: --fill (buttons share the row, default), --stack, --end (right aligned, with
+   an optional leading checkbox), --divider. Width: --sm 400 (default), --md 544, --lg 640.
+   Inline preview (no fixed positioning): .ds-overlay--inline.
+   Skipped: decorative background pattern and the ~40 content-specific modal types.
+   ========================================================================== */
+.ds-overlay{
+  position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:32px;
+  background:color-mix(in srgb,var(--bg-overlay) 70%,transparent);
+  backdrop-filter:var(--backdrop-blur-md); -webkit-backdrop-filter:var(--backdrop-blur-md); overflow-y:auto;
+}
+.ds-overlay[hidden]{display:none}
+.ds-overlay--inline{position:relative;inset:auto;z-index:auto;min-height:100%}
+.ds-overlay--end{justify-content:flex-end;align-items:stretch;padding:0}
+@media (max-width:640px){.ds-overlay{align-items:flex-end;padding:16px 16px 32px}.ds-overlay--end{padding:0 0 0 24px}}
+.ds-modal{
+  position:relative; display:flex; flex-direction:column; width:100%; max-width:400px; max-height:100%;
+  border-radius:var(--radius-card); background:var(--bg-primary); box-shadow:var(--shadow-elevation-high);
+  font-family:var(--font-body); overflow:hidden;
+}
+.ds-modal--md{max-width:544px}
+.ds-modal--lg{max-width:640px}
+.ds-modal__close{position:absolute;top:12px;right:12px;z-index:1}
+.ds-modal__header{display:flex;flex-direction:column;gap:var(--spacing-16);padding:24px 24px 0}
+.ds-modal__header--horizontal{flex-direction:row;align-items:flex-start;padding-right:56px}
+.ds-modal__header--center{align-items:center;text-align:center}
+.ds-modal__header--divider{padding-bottom:20px;box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-modal__text{display:flex;flex-direction:column;gap:var(--spacing-4);min-width:0}
+.ds-modal__title{margin:0;color:var(--text-primary);font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-medium)}
+.ds-modal__header--horizontal .ds-modal__title{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-modal__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-modal__body{display:flex;flex-direction:column;gap:var(--spacing-16);padding:20px 24px 0;overflow-y:auto}
+.ds-modal__footer{display:flex;gap:var(--spacing-8);padding:32px 24px 24px}
+.ds-modal__footer > .ds-btn{flex:1}
+.ds-modal__footer--stack{flex-direction:column-reverse}
+.ds-modal__footer--end{align-items:center}
+.ds-modal__footer--end > .ds-btn{flex:none}
+.ds-modal__footer--end > :first-child:not(.ds-btn){margin-right:auto}
+.ds-modal__footer--end > .ds-btn:first-of-type{margin-left:auto}
+.ds-modal__footer--divider{margin-top:24px;padding-top:24px;box-shadow:inset 0 1px 0 var(--border-secondary)}
+@media (max-width:640px){
+  .ds-modal__header{padding:20px 16px 0}
+  .ds-modal__body{padding:20px 16px 0}
+  .ds-modal__footer{flex-direction:column-reverse;padding:24px 16px 16px}
+  .ds-modal__footer--end{flex-direction:column;align-items:stretch}
+  .ds-modal__footer--end > .ds-btn{flex:none;margin:0!important}
+  .ds-modal__footer--end > .ds-btn:last-child{order:1}
+  .ds-modal__footer--end > .ds-btn:not(:last-child){order:2}
+  .ds-modal__footer--end > :first-child:not(.ds-btn){margin:0 0 4px}
+}
+
+/* ==========================================================================
+   Slideout menu  (Slide out menu, _Slide out menu header)
+   .ds-overlay.ds-overlay--end > .ds-slideout > __header (featured icon, __title, __sub, close)
+   + __body (scrolls, sections split by .ds-divider--plain) + __footer (actions, right aligned).
+   Width 400 desktop, full width minus 24px on phones. It floats over the overlay
+   (--shadow-elevation-3). For a surface that stays open beside the page, dock a panel
+   instead (rule 16).
+   Skipped: the 20 content-specific slideout types.
+   ========================================================================== */
+.ds-slideout{
+  display:flex; flex-direction:column; width:100%; max-width:400px; height:100%; min-height:0;
+  background:var(--bg-primary); box-shadow:var(--shadow-elevation-3); font-family:var(--font-body);
+}
+.ds-slideout__header{position:relative;display:flex;align-items:flex-start;gap:var(--spacing-16);padding:24px 56px 24px 24px}
+.ds-slideout__header .ds-close{position:absolute;top:12px;right:12px}
+.ds-slideout__text{display:flex;flex-direction:column;gap:var(--spacing-xxs);min-width:0}
+.ds-slideout__title{margin:0;color:var(--text-primary);font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-medium)}
+.ds-slideout__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-slideout__body{flex:1;min-height:0;display:flex;flex-direction:column;gap:var(--spacing-24);padding:0 24px 24px;overflow-y:auto}
+.ds-slideout__footer{display:flex;justify-content:flex-end;gap:var(--spacing-8);padding:16px 24px;box-shadow:inset 0 1px 0 var(--border-secondary)}
+@media (max-width:640px){
+  .ds-slideout__header{padding:24px 52px 24px 16px}
+  .ds-slideout__body{padding:0 16px 16px}
+  .ds-slideout__footer{padding:16px}
+  .ds-slideout__footer > .ds-btn{flex:1}
+}
+
+/* ==========================================================================
+   Alert  (Alert: floating and full-width)  and  Notification (the Figma floating card)
+   .ds-alert > .ds-featured-icon--outline.--<colour> + .ds-alert__content
+     (__title, __sub, __actions) + .ds-alert__close
+   Colour lives on the featured icon: brand, gray, error, warning, success.
+   An alert sits in the page, so it is a card: a hairline, no fill, no shadow.
+   Size: floating (default), --full (full-width bar, content inline).
+   .ds-notification: the same parts as a floating card (400px, --shadow-elevation-3 as its
+   edge), with .ds-notification__content / __text / __title / __sub / __actions / __close.
+   Stack: .ds-notifications (fixed bottom right).
+   The app's one-line toast is .ds-toast, at the end of this file.
+   Skipped: Notification image / avatar / progress variants (compose with .ds-avatar,
+   .ds-progress inside the content).
+   ========================================================================== */
+.ds-alert,.ds-notification{
+  position:relative; display:flex; align-items:flex-start; gap:var(--spacing-16); padding:16px;
+  border-radius:var(--radius-card); font-family:var(--font-body);
+}
+.ds-alert{box-shadow:inset 0 0 0 1px var(--border-secondary)}
+.ds-notification{width:400px;max-width:100%;background:var(--bg-primary_alt);box-shadow:var(--shadow-elevation-3)}
+.ds-alert__content,.ds-notification__content{display:flex;flex-direction:column;gap:var(--spacing-12);flex:1;min-width:0;padding-right:32px}
+.ds-alert__text,.ds-notification__text{display:flex;flex-direction:column;gap:var(--spacing-4)}
+.ds-alert__title,.ds-notification__title{margin:0;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-notification__title{color:var(--text-primary)}
+.ds-alert__sub,.ds-notification__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-alert__actions,.ds-notification__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-12)}
+.ds-alert__close,.ds-notification__close{position:absolute;top:8px;right:8px}
+.ds-alert > .ds-featured-icon--outline,.ds-notification > .ds-featured-icon--outline{margin:0;top:0}
+.ds-notification > .ds-featured-icon--outline{margin-top:2px}
+.ds-alert--full{
+  border-radius:0; padding:12px 32px; align-items:center;
+  box-shadow:inset 0 -1px 0 var(--border-secondary);
+}
+.ds-alert--full .ds-alert__content{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--spacing-8) var(--spacing-12);padding-right:40px}
+.ds-alert--full .ds-alert__text{flex-direction:row;flex-wrap:wrap;gap:var(--spacing-4) var(--spacing-8)}
+.ds-alert--full .ds-alert__actions{margin-left:auto}
+.ds-alert--full .ds-alert__close{top:50%;transform:translateY(-50%);right:24px}
+.ds-notifications{position:fixed;right:16px;bottom:16px;z-index:110;display:flex;flex-direction:column;gap:var(--spacing-12);width:min(400px,calc(100vw - 32px))}
+@media (max-width:640px){
+  .ds-alert{flex-direction:column;gap:var(--spacing-12)}
+  .ds-alert--full{flex-direction:row;padding:12px 16px}
+  .ds-alert--full .ds-alert__close{right:8px}
+  .ds-alert--full .ds-alert__actions{margin-left:0}
+}
+
+/* ==========================================================================
+   Banner
+   .ds-banner > .ds-banner__content (featured icon + __text: __title, __sub) + __actions + close
+   A banner is a fill tile: --bg-secondary, card corners, no border and no shadow.
+   Size: default, --full. Theme: default, --brand (ink). Type: --slim (one centered line).
+   Actions: an email field + button (Text field), one or two secondary buttons (rule 21).
+   ========================================================================== */
+.ds-banner{
+  position:relative; display:flex; flex-wrap:wrap; align-items:center; gap:var(--spacing-12); padding:12px;
+  border-radius:var(--radius-card); background:var(--bg-secondary); font-family:var(--font-body);
+}
+.ds-banner__content{display:flex;align-items:center;gap:var(--spacing-16);flex:1 1 320px;min-width:0}
+.ds-banner__text{display:flex;flex-direction:column;gap:var(--spacing-xxs);min-width:0}
+.ds-banner__title{margin:0;color:var(--text-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-banner__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-banner__actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-8);margin-left:auto}
+.ds-banner__form{display:flex;gap:var(--spacing-8);margin:0}
+.ds-banner__form .ds-input{width:auto;flex:1 1 auto;min-width:220px}
+.ds-banner--full{border-radius:0;padding:12px 32px}
+.ds-banner--slim{justify-content:center;padding:16px 48px;text-align:center}
+.ds-banner--slim .ds-close{position:absolute;right:8px;top:50%;transform:translateY(-50%)}
+.ds-banner--brand{background:var(--bg-brand-section_subtle)}
+.ds-banner--brand .ds-featured-icon--modern{color:var(--fg-white);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg-white) 30%,transparent)}
+.ds-banner--brand .ds-btn--secondary{--_fg:var(--text-primary_on-brand);--_icon:var(--text-primary_on-brand);--_border:color-mix(in srgb,var(--fg-white) 30%,transparent)}
+.ds-banner--brand .ds-btn--secondary:hover:not(:disabled,[aria-disabled="true"]){--_bg:color-mix(in srgb,var(--fg-white) 10%,transparent);--_fg:var(--text-primary_on-brand);--_icon:var(--text-primary_on-brand)}
+.ds-banner--brand .ds-banner__title{color:var(--text-primary_on-brand)}
+.ds-banner--brand .ds-banner__sub{color:var(--text-tertiary_on-brand)}
+.ds-banner--brand .ds-close{color:var(--fg-white)}
+.ds-banner--brand .ds-close:hover{background:color-mix(in srgb,var(--fg-white) 10%,transparent);color:var(--fg-white)}
+@media (max-width:640px){
+  .ds-banner{flex-direction:column;align-items:stretch;padding:16px}
+  .ds-banner__content{flex-direction:column;align-items:flex-start;flex-basis:auto;padding-right:40px}
+  .ds-banner__actions{margin-left:0;flex-direction:column;align-items:stretch}
+  .ds-banner__actions > .ds-btn,.ds-banner__form,.ds-banner__form > .ds-btn{width:100%}
+  .ds-banner__form{flex-direction:column;gap:var(--spacing-12)}
+  .ds-banner__form .ds-input{min-width:0}
+  .ds-banner:not(.ds-banner--slim) > .ds-close,.ds-banner__actions > .ds-close{position:absolute;top:8px;right:8px}
+  .ds-banner--full{padding:16px}
+  .ds-banner--slim{padding:16px 48px 16px 16px;text-align:left}
+}
+
+/* ==========================================================================
+   Empty state
+   .ds-empty > (.ds-empty__pattern) + featured icon + .ds-empty__text (__title, __sub) + __actions
+   Size: sm (default), --md, --lg (bigger type). Actions are secondary buttons (rule 21).
+   An "add" card is a soft fill, never a dashed border (rule 30).
+   Skipped: Illustration, File type icon and Folder icon artwork (use a featured icon).
+   ========================================================================== */
+.ds-empty{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:var(--spacing-24);max-width:512px;margin:0 auto;padding:24px 0;text-align:center;font-family:var(--font-body)}
+.ds-empty__head{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-16)}
+.ds-empty__text{display:flex;flex-direction:column;gap:var(--spacing-4);max-width:352px}
+.ds-empty__title{margin:0;color:var(--text-primary);font-size:var(--text-md);line-height:var(--text-md--lh);font-weight:var(--font-medium)}
+.ds-empty__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-empty__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--spacing-8)}
+.ds-empty--md .ds-empty__title{font-size:var(--text-lg);line-height:var(--text-lg--lh)}
+.ds-empty--lg .ds-empty__title{font-size:var(--text-xl);line-height:var(--text-xl--lh)}
+.ds-empty--lg .ds-empty__sub{font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-empty__pattern{
+  position:absolute; z-index:-1; left:50%; top:48px; width:480px; height:480px; max-width:none; transform:translate(-50%,-50%);
+  background:repeating-radial-gradient(circle,transparent 0 47px,var(--border-secondary) 47px 48px);
+  -webkit-mask:radial-gradient(circle,var(--alpha-black-100) 0,transparent 70%); mask:radial-gradient(circle,var(--alpha-black-100) 0,transparent 70%);
+  pointer-events:none;
+}
+
+/* ==========================================================================
+   Metric item  (Metric item, _Change)
+   A number card has a hairline all round, 16px corners, no shadow, and no dividers between
+   cards (rule 31). The figure is the one place weight 600 is used.
+   .ds-metric > .ds-metric__head (heading + menu) + .ds-metric__row (__number + change)
+   Change: .ds-change.--up/--down (plain, Type 01) or .ds-change--badge (Type 03).
+   Optional: featured icon at top (Icon 01), .ds-metric__chart (sparkline svg), .ds-metric__footer.
+   Skipped: Chart 02-04 and Icon 02-04 layouts.
+   ========================================================================== */
+.ds-metric{display:flex;flex-direction:column;border-radius:var(--radius-card);box-shadow:inset 0 0 0 1px var(--border-secondary);font-family:var(--font-body);min-width:0}
+.ds-metric__main{display:flex;flex-direction:column;gap:var(--spacing-8);padding:20px}
+.ds-metric__main:has(> .ds-featured-icon){gap:var(--spacing-20)}
+.ds-metric__head{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--spacing-8)}
+.ds-metric__label{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-metric__row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--spacing-16)}
+.ds-metric__number{margin:0;color:var(--text-primary);font-family:var(--font-display);font-size:var(--display-sm);line-height:var(--display-sm--lh);font-weight:var(--font-semibold);font-variant-numeric:tabular-nums}
+.ds-metric__stack{display:flex;flex-direction:column;gap:var(--spacing-8)}
+.ds-metric__chart{width:112px;height:56px;flex:none;color:var(--fg-success-secondary)}
+.ds-metric__chart.is-down{color:var(--fg-error-secondary)}
+.ds-metric__footer{display:flex;justify-content:flex-end;padding:12px 24px;box-shadow:inset 0 1px 0 var(--border-secondary)}
+@media (max-width:640px){.ds-metric__main{padding:20px 16px}.ds-metric__footer{padding:12px 16px}}
+.ds-change{display:inline-flex;align-items:center;gap:var(--spacing-xxs);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);color:var(--text-success-primary);font-family:var(--font-body)}
+.ds-change svg{width:16px;height:16px;flex:none;color:var(--fg-success-secondary)}
+.ds-change--down{color:var(--text-error-primary)}
+.ds-change--down svg{color:var(--fg-error-secondary)}
+.ds-change--badge{gap:var(--spacing-4);padding:2px 8px 2px 6px;border-radius:var(--radius-sm);color:var(--text-secondary);box-shadow:inset 0 0 0 1px var(--border-primary)}
+.ds-change--badge svg{width:12px;height:12px}
+
+/* ==========================================================================
+   Activity feed item  (_Feed item base, Activity feed)
+   .ds-feed > .ds-feed-item > avatar + .ds-feed-item__body (__head: __name + __time; __text;
+   optional attachment .ds-feed-item__file, .ds-feed-item__labels, .ds-feed-item__quote)
+   + .ds-feed-item__new (unread dot).
+   Divider: gaps (default), --connector (line under each avatar), --line (rules between).
+   Size: md (default, 48px avatars), --sm (40px).
+   ========================================================================== */
+.ds-feed{display:flex;flex-direction:column;gap:var(--spacing-32);margin:0;padding:0;list-style:none;font-family:var(--font-body)}
+.ds-feed-item{position:relative;display:flex;gap:var(--spacing-12);min-width:0}
+.ds-feed-item__lead{display:flex;flex-direction:column;align-items:center;gap:var(--spacing-4)}
+.ds-feed-item__body{display:flex;flex-direction:column;gap:var(--spacing-12);flex:1;min-width:0;padding-right:20px}
+.ds-feed-item__head{display:flex;flex-direction:column}
+.ds-feed-item__meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--spacing-8)}
+.ds-feed-item__name{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-feed-item__time{color:var(--text-tertiary);font-size:var(--text-xs);line-height:var(--text-xs--lh)}
+.ds-feed-item__text{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-feed-item__text a,.ds-feed-item__text strong{color:var(--text-primary);font-weight:var(--font-medium);text-decoration:none}
+.ds-feed-item__text a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ds-feed-item__new{position:absolute;top:0;right:0;width:10px;height:10px;border-radius:var(--radius-full);background:var(--fg-success-secondary);box-shadow:0 0 0 3px color-mix(in srgb,var(--fg-success-secondary) 20%,transparent)}
+.ds-feed-item__file{display:flex;align-items:center;gap:var(--spacing-12)}
+.ds-feed-item__file-text{display:flex;flex-direction:column;min-width:0}
+.ds-feed-item__file-name{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-feed-item__file-size{color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-feed-item__labels{display:flex;flex-wrap:wrap;gap:var(--spacing-4)}
+.ds-feed-item__quote{margin:0;padding:10px 14px;border-radius:0 var(--radius-control) var(--radius-control) var(--radius-control);background:var(--bg-secondary);color:var(--text-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-feed--connector{gap:0}
+.ds-feed--connector .ds-feed-item__lead::after{content:"";flex:1;width:2px;min-height:8px;border-radius:2px;background:var(--border-secondary)}
+.ds-feed--connector .ds-feed-item:last-child .ds-feed-item__lead::after{display:none}
+.ds-feed--connector .ds-feed-item__body{padding-bottom:24px}
+.ds-feed--connector .ds-feed-item:last-child .ds-feed-item__body{padding-bottom:0}
+.ds-feed--line{gap:var(--spacing-16)}
+.ds-feed--line .ds-feed-item + .ds-feed-item{padding-top:var(--spacing-16);box-shadow:inset 0 1px 0 var(--border-secondary)}
+.ds-feed--line .ds-feed-item + .ds-feed-item .ds-feed-item__new{top:16px}
+.ds-feed--sm .ds-feed-item__head{flex-direction:column}
+
+/* ==========================================================================
+   Content divider
+   .ds-divider > (text | heading | .ds-btn | .ds-btn-group): lines grow on both sides.
+   Style: single line (default), --dual (rules above and below), --fill (gray band).
+   Plain rule: .ds-divider--plain (an <hr>). Type: --heading for an lg title.
+   ========================================================================== */
+.ds-divider{display:flex;align-items:center;gap:var(--spacing-8);width:100%;color:var(--text-tertiary);font-family:var(--font-body);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-divider::before,.ds-divider::after{content:"";flex:1;height:1px;background:var(--border-secondary)}
+.ds-divider--start::before{display:none}
+.ds-divider--heading{color:var(--text-primary);font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-medium)}
+.ds-divider--fill{padding:8px 0;border-radius:var(--radius-md);background:var(--bg-secondary)}
+.ds-divider--fill::before,.ds-divider--fill::after{background:transparent}
+.ds-divider--dual{padding:12px 0;box-shadow:inset 0 1px 0 var(--border-secondary),inset 0 -1px 0 var(--border-secondary)}
+.ds-divider--dual::before,.ds-divider--dual::after{background:transparent}
+.ds-divider--plain{display:block;height:1px;margin:0;border:0;background:var(--border-secondary)}
+.ds-divider--plain::before,.ds-divider--plain::after{display:none}
+
+/* ==========================================================================
+   File upload  (File upload, _File upload base, _File upload item base)
+   Drop zone: <label class="ds-dropzone"><input type="file" class="ds-sr-only"> featured icon
+     + .ds-dropzone__action (link text + "or drag and drop") + .ds-dropzone__hint</label>
+   A drop zone and a file row are hairlines with no fill (rule 18): solid, never dashed.
+   States: :hover / .is-dragover (ink border, a grey fill), :focus-within ring, .is-disabled.
+   File row: .ds-file-item (+ .is-error) > .ds-file-icon + .ds-file-item__body
+     (__name, __meta with status, .ds-progress) + .ds-btn-utility (remove).
+   Skipped: Progress fill type (background-fill progress row).
+   ========================================================================== */
+.ds-dropzone{
+  position:relative; display:flex; flex-direction:column; align-items:center; gap:var(--spacing-12); width:100%;
+  padding:16px 24px; border-radius:var(--radius-card); text-align:center; cursor:pointer;
+  box-shadow:inset 0 0 0 1px var(--border-primary); font-family:var(--font-body); transition:box-shadow var(--motion-duration-fast) var(--motion-ease-standard),background-color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-dropzone:hover,.ds-dropzone.is-dragover{background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-brand)}
+.ds-dropzone.is-dragover{box-shadow:inset 0 0 0 2px var(--border-brand)}
+.ds-dropzone:focus-within{box-shadow:inset 0 0 0 1px var(--border-brand),var(--ring)}
+.ds-dropzone__text{display:flex;flex-direction:column;gap:var(--spacing-4)}
+.ds-dropzone__action{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--spacing-4);color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-dropzone__link{color:var(--text-primary);font-weight:var(--font-medium);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ds-dropzone__hint{margin:0;color:var(--text-tertiary);font-size:var(--text-xs);line-height:var(--text-xs--lh)}
+.ds-dropzone.is-disabled{background:var(--bg-disabled_subtle);box-shadow:inset 0 0 0 1px var(--border-disabled_subtle);cursor:not-allowed}
+.ds-dropzone.is-disabled .ds-dropzone__link{color:var(--text-disabled)}
+.ds-file-icon{
+  position:relative; display:inline-flex; align-items:flex-end; flex:none; width:40px; height:40px; color:var(--border-primary);
+}
+.ds-file-icon > svg{position:absolute;left:4px;top:0;width:32px;height:40px}
+.ds-file-icon__label{
+  position:relative; padding:2px 3px; border-radius:2px; background:var(--_c,var(--utility-error-600)); color:var(--text-white);
+  font-family:var(--font-body); font-size:var(--text-xs); line-height:1; font-weight:var(--font-medium);
+}
+.ds-file-icon--img{--_c:var(--utility-brand-600)}
+.ds-file-icon--doc{--_c:var(--utility-indigo-600)}
+.ds-file-icon--zip{--_c:var(--utility-gray-600)}
+.ds-file-icon--vid{--_c:var(--utility-pink-600)}
+.ds-file-item{position:relative;display:flex;gap:var(--spacing-12);padding:16px;border-radius:var(--radius-card);box-shadow:inset 0 0 0 1px var(--border-secondary);font-family:var(--font-body)}
+.ds-file-item__body{display:flex;flex-direction:column;gap:var(--spacing-4);flex:1;min-width:0;padding-right:28px}
+.ds-file-item__text{display:flex;flex-direction:column;gap:var(--spacing-xxs)}
+.ds-file-item__name{color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-file-item__meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-8);color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-file-item__sep{width:1px;height:12px;background:var(--border-primary)}
+.ds-file-item__status{display:inline-flex;align-items:center;gap:var(--spacing-4);font-weight:var(--font-medium)}
+.ds-file-item__status svg{width:16px;height:16px}
+.ds-file-item__status.is-done{color:var(--text-success-primary)}
+.ds-file-item__status.is-done svg{color:var(--fg-success-primary)}
+.ds-file-item__spin{width:14px;height:14px;border-radius:var(--radius-full);border:2px solid var(--bg-tertiary);border-top-color:var(--fg-brand-primary);animation:ds-spin .9s linear infinite}
+.ds-file-item > .ds-btn-utility{position:absolute;top:8px;right:8px}
+.ds-file-item.is-error{box-shadow:inset 0 0 0 1px var(--border-error)}
+.ds-file-item.is-error .ds-file-item__name,.ds-file-item.is-error .ds-file-item__meta{color:var(--text-error-primary)}
+.ds-file-item.is-error > .ds-btn-utility{color:var(--fg-error-secondary)}
+.ds-upload{display:flex;flex-direction:column;gap:var(--spacing-16)}
+.ds-upload__list{display:flex;flex-direction:column;gap:var(--spacing-12);margin:0;padding:0;list-style:none}
+
+/* ==========================================================================
+   Application navigation  (Sidebar navigation, Header navigation, _Nav item base,
+   _Nav item button, _Nav featured card, _Nav account card, _Application nav menu button)
+   Sidebar: .ds-sidebar > __header (logo, search) + __nav (.ds-nav-label, .ds-nav-item...)
+            + __footer (.ds-nav-item..., .ds-nav-card, .ds-nav-account)
+            It sits on the frame colour behind the page, split from it by a hairline.
+   Nav item (32px, 12px corners, no fill at rest): icon 16px + label + optional
+            .ds-badge / chevron; current: aria-current="page" (--bg-quaternary).
+   Header: .ds-header-nav (48px, a bottom hairline) > __inner > __left (logo + __links of
+           .ds-nav-item) + __right (.ds-btn, .ds-nav-btn icon buttons, the profile,
+           .ds-nav-btn--menu on phones). Icon buttons: 36px, --lg 40px.
+           The profile in a top bar is a rounded square (.ds-avatar--square, rule 20).
+   Skipped: Dual-tier and Slim sidebars, open dropdown items, the 13 featured card types
+   (one progress card is provided).
+   ========================================================================== */
+.ds-nav-item{
+  display:flex; align-items:center; gap:var(--spacing-8); width:100%; min-height:var(--size-control-sm); padding:6px 8px; margin:1px 0;
+  border:0; border-radius:var(--radius-control-sm); background:transparent; text-decoration:none; text-align:left; cursor:pointer;
+  color:var(--text-secondary); font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-nav-item > svg{width:16px;height:16px;flex:none;color:var(--fg-tertiary)}
+.ds-nav-item__label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-nav-item > .ds-nav-item__chevron{color:var(--fg-quinary)}
+.ds-nav-item__dot{width:8px;height:8px;margin:0 1px;border-radius:var(--radius-full);background:var(--fg-success-secondary);flex:none}
+.ds-nav-item:hover{background:var(--bg-tertiary);color:var(--text-primary)}
+.ds-nav-item:hover > svg{color:var(--fg-primary)}
+.ds-nav-item:is([aria-current="page"],.is-current){background:var(--bg-quaternary);color:var(--text-primary)}
+.ds-nav-item:is([aria-current="page"],.is-current) > svg{color:var(--fg-primary)}
+.ds-nav-item:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-nav-label{display:block;padding:0 8px;margin:16px 0 4px;color:var(--text-tertiary);font-family:var(--font-body);font-size:var(--text-xs);line-height:var(--text-xs--lh);font-weight:var(--font-medium)}
+.ds-nav-label:first-child{margin-top:0}
+.ds-sidebar{display:flex;flex-direction:column;justify-content:space-between;width:296px;max-width:100%;background:var(--bg-frame);box-shadow:inset -1px 0 0 var(--border-secondary);font-family:var(--font-body)}
+.ds-sidebar__top{display:flex;flex-direction:column;gap:var(--spacing-16);padding-top:24px}
+.ds-sidebar__header{display:flex;flex-direction:column;gap:var(--spacing-20);padding:0 20px}
+.ds-sidebar__nav{display:flex;flex-direction:column;padding:0 16px}
+.ds-sidebar__footer{display:flex;flex-direction:column;gap:var(--spacing-16);padding:24px 16px}
+.ds-nav-card{position:relative;display:flex;flex-direction:column;gap:var(--spacing-16);padding:16px;border-radius:var(--radius-card);background:var(--bg-tertiary)}
+.ds-nav-card__text{display:flex;flex-direction:column;gap:var(--spacing-4);padding-right:24px}
+.ds-nav-card__title{margin:0;color:var(--text-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-nav-card__sub{margin:0;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-nav-card__actions{display:flex;gap:var(--spacing-12)}
+.ds-nav-card > .ds-close{position:absolute;top:8px;right:8px}
+.ds-nav-account{position:relative;display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-16);padding:12px;border-radius:var(--radius-card);box-shadow:inset 0 0 0 1px var(--border-secondary)}
+.ds-nav-account .ds-avatar-label{flex:1}
+.ds-nav-btn{
+  display:inline-flex; align-items:center; justify-content:center; width:var(--size-control); height:var(--size-control); padding:0; flex:none;
+  border:0; border-radius:var(--radius-control); background:transparent; color:var(--fg-tertiary); cursor:pointer;
+  transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard);
+}
+.ds-nav-btn svg{width:16px;height:16px}
+.ds-nav-btn--lg{width:var(--size-control-lg);height:var(--size-control-lg);border-radius:var(--radius-tile)}
+.ds-nav-btn--lg svg{width:20px;height:20px}
+.ds-nav-btn:hover{background:var(--bg-tertiary);color:var(--fg-primary)}
+.ds-nav-btn:is([aria-current],[aria-expanded="true"],.is-current){background:var(--bg-quaternary);color:var(--fg-primary)}
+.ds-nav-btn:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-nav-btn--menu{display:none}
+.ds-nav-btn--menu svg{width:20px;height:20px}
+.ds-header-nav{width:100%;background:var(--bg-primary);box-shadow:inset 0 -1px 0 var(--border-secondary);font-family:var(--font-body)}
+.ds-header-nav__inner{display:flex;align-items:center;justify-content:space-between;gap:var(--spacing-16);max-width:var(--container-max-width);min-height:var(--size-topbar);margin:0 auto;padding:0 var(--container-padding-desktop)}
+.ds-header-nav__left{display:flex;align-items:center;gap:var(--spacing-16);min-width:0}
+.ds-header-nav__links{display:flex;align-items:center;gap:var(--spacing-xxs)}
+.ds-header-nav__links .ds-nav-item{width:auto;margin:0;padding:6px 12px}
+.ds-header-nav__right{display:flex;align-items:center;gap:var(--spacing-8)}
+.ds-header-nav__icons{display:flex;gap:var(--spacing-xxs)}
+@media (max-width:1023px){
+  .ds-header-nav__links,.ds-header-nav__right > .ds-btn,.ds-header-nav__icons{display:none}
+  .ds-header-nav__inner{padding:0 var(--container-padding-mobile)}
+  .ds-nav-btn--menu{display:inline-flex}
+}
+
+/* ==========================================================================
+   Command menu  (Command bar, _Command input, _Command bar menu section,
+   _Command dropdown menu item, _Command shortcut, _Command menu header)
+   The panel floats: card corners, --shadow-elevation-3 as its only edge. The search
+   input draws no focus box of its own (rule 27). Rows are 36px; the active row
+   (.is-active or [aria-selected="true"]) is --bg-quaternary. Keys are a fill (rule 18).
+   .ds-command > .ds-command__search (svg + input + .ds-kbd) + .ds-command__section
+     (__heading + .ds-command__item...) + .ds-command__footer (key hints)
+   Item: leading svg 20 / avatar xs / dot, text + .ds-command__sub, trailing .ds-kbd;
+   hover is a grey fill.
+   Keys: .ds-kbd (text-sm), --sm (text-xs), --icon (28px square with an arrow svg).
+   Skipped: stacked two-line items and the empty-state variant.
+   ========================================================================== */
+.ds-command{display:flex;flex-direction:column;width:100%;max-width:640px;border-radius:var(--radius-card);background:var(--bg-primary);box-shadow:var(--shadow-elevation-3);overflow:hidden;font-family:var(--font-body)}
+.ds-command__search{display:flex;align-items:center;gap:var(--spacing-8);padding:16px;box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-command__search > svg{width:16px;height:16px;flex:none;color:var(--fg-quinary)}
+.ds-command__search input{flex:1;min-width:0;padding:0;margin:0;border:0;outline:0;background:transparent;color:var(--text-primary);font-family:var(--font-body);font-size:var(--text-md);line-height:var(--text-md--lh)}
+.ds-command__search input::placeholder{color:var(--text-placeholder);opacity:1}
+.ds-command__list{max-height:360px;overflow-y:auto}
+.ds-command__section{display:flex;flex-direction:column;gap:var(--spacing-xxs);padding:8px 0;box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.ds-command__section:last-child{box-shadow:none}
+.ds-command__heading{margin:0;padding:8px 18px 4px;color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-command__item{
+  display:flex; align-items:center; gap:var(--spacing-8); width:calc(100% - 16px); min-height:var(--size-control); margin:0 8px; padding:8px 8px 8px 10px;
+  border:0; border-radius:var(--radius-control); background:transparent; text-align:left; cursor:pointer; transition:background-color var(--motion-duration-fast) var(--motion-ease-standard);
+  color:var(--text-primary); font-family:var(--font-body); font-size:var(--text-sm); line-height:var(--text-sm--lh); font-weight:var(--font-medium);
+}
+.ds-command__item > svg{width:16px;height:16px;flex:none;color:var(--fg-quinary)}
+.ds-command__item-text{display:flex;align-items:baseline;gap:var(--spacing-8);flex:1;min-width:0;overflow:hidden;white-space:nowrap}
+.ds-command__sub{color:var(--text-tertiary);font-weight:var(--font-regular);overflow:hidden;text-overflow:ellipsis}
+.ds-command__item:hover{background:var(--bg-tertiary)}
+.ds-command__item.is-active,.ds-command__item[aria-selected="true"]{background:var(--bg-quaternary)}
+.ds-command__item:focus-visible{outline:none;box-shadow:var(--ring)}
+.ds-command__dot{width:8px;height:8px;margin:0 6px;border-radius:var(--radius-full);background:var(--fg-success-secondary);flex:none}
+.ds-command__footer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--spacing-16);padding:12px 16px;box-shadow:inset 0 1px 0 var(--border-secondary);color:var(--text-tertiary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.ds-command__hint{display:inline-flex;align-items:center;gap:var(--spacing-8)}
+.ds-kbd{display:inline-flex;align-items:center;justify-content:center;gap:var(--spacing-4);flex:none;min-width:24px;padding:2px 4px;border-radius:var(--radius-sm);background:var(--bg-tertiary);color:var(--text-tertiary);font-family:var(--font-body);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium)}
+.ds-kbd--sm{padding:1px 4px;font-size:var(--text-xs);line-height:var(--text-xs--lh)}
+.ds-kbd--icon{width:var(--size-control-xs);height:var(--size-control-xs);padding:6px;border-radius:var(--radius-control-sm);color:var(--fg-tertiary)}
+.ds-kbd--icon svg{width:16px;height:16px}
+
+/* ==========================================================================
+   Motion (rules 11, 12 and 14)
+   - .ds-appear: one element fades in and rises --motion-appear-distance.
+   - .ds-appear-stagger: its direct children do, one after another (--motion-stagger).
+     Play both when content arrives (a page opens, a list loads), never on an in-place
+     update (a filter, a toggle, typing).
+   - Icons (.ds-icon, generated from Lucide with data-motion and per-shape --i): the
+     strokes redraw once inside an element marked .ds-icons-appear (set it for the first
+     paint only, never on every re-render). Icons never move on hover or focus (rule 12).
+     The family keyframes (ds-loop-*: draw, bob, hop, pulse, tilt, ring, spin, rock,
+     nudge, nudge-up, shuffle) are kept for a future, deliberate use; no rule plays them.
+   - Overlays (ds-modal, ds-menu, ds-command, ds-slideout, ds-toast, ds-tooltip) ease in.
+   - prefers-reduced-motion: none of it plays; everything is simply there (rule 14).
+   Every keyframe starts and ends at rest, so stopping never jumps.
+   ========================================================================== */
+@keyframes ds-appear{from{opacity:0;transform:translateY(var(--motion-appear-distance))}to{opacity:1;transform:none}}
+@keyframes ds-fade{from{opacity:0}to{opacity:1}}
+@keyframes ds-pop{from{opacity:0;transform:scale(.97) translateY(4px)}to{opacity:1;transform:none}}
+.ds-appear{animation:ds-appear var(--motion-duration-appear) var(--motion-ease-out) both}
+/* --appear-base: when this group's own block starts, so nested groups stagger after it */
+.ds-appear-stagger > *{animation:ds-appear var(--motion-duration-appear) var(--motion-ease-out) var(--appear-base,0ms) both}
+.ds-appear-stagger > :nth-child(2){animation-delay:calc(var(--appear-base,0ms) + 1 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(3){animation-delay:calc(var(--appear-base,0ms) + 2 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(4){animation-delay:calc(var(--appear-base,0ms) + 3 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(5){animation-delay:calc(var(--appear-base,0ms) + 4 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(6){animation-delay:calc(var(--appear-base,0ms) + 5 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(7){animation-delay:calc(var(--appear-base,0ms) + 6 * var(--motion-stagger))}
+.ds-appear-stagger > :nth-child(n+8){animation-delay:calc(var(--appear-base,0ms) + 7 * var(--motion-stagger))}
+
+/* overlays */
+.ds-overlay{animation:ds-fade var(--motion-duration-base) var(--motion-ease-out) both}
+.ds-modal,.ds-command{animation:ds-pop var(--motion-duration-base) var(--motion-ease-out) both}
+.ds-menu{animation:ds-pop var(--motion-duration-base) var(--motion-ease-out) both;transform-origin:top}
+@keyframes ds-slide-in{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.ds-slideout{animation:ds-slide-in var(--motion-duration-appear) var(--motion-ease-out) both}
+
+/* icons */
+.ds-icon{overflow:visible;flex:none}
+.ds-icon__a,.ds-icon__a > *{transform-box:view-box;transform-origin:12px 12px}
+@keyframes ds-icon-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ds-icons-appear .ds-icon [pathLength]{stroke-dasharray:1;animation:ds-icon-draw var(--motion-duration-icon) var(--motion-ease-in-out) calc(var(--n,0) * var(--motion-stagger) + var(--i,0) * 60ms) both}
+
+/* motion families: the move fills the first ~45% of --motion-icon-loop, then the icon rests.
+   Kept for a future, deliberate use: nothing plays them, and never on hover (rule 12). */
+@keyframes ds-loop-draw{0%{stroke-dashoffset:1}40%,100%{stroke-dashoffset:0}}
+@keyframes ds-loop-bob{0%,50%,100%{transform:none}18%{transform:translateY(-2px)}34%{transform:translateY(.5px)}}
+@keyframes ds-loop-hop{0%,50%,100%{transform:none}16%{transform:translateY(-2.5px) scale(1.04)}30%{transform:translateY(0) scale(.97,1.03)}40%{transform:none}}
+@keyframes ds-loop-pulse{0%,48%,100%{transform:none}14%{transform:scale(1.12)}26%{transform:scale(.96)}38%{transform:scale(1.04)}}
+@keyframes ds-loop-tilt{0%,50%,100%{transform:none}12%{transform:rotate(-12deg)}26%{transform:rotate(8deg)}38%{transform:rotate(-3deg)}}
+@keyframes ds-loop-ring{0%,50%,100%{transform:none}8%{transform:rotate(14deg)}18%{transform:rotate(-12deg)}28%{transform:rotate(8deg)}38%{transform:rotate(-4deg)}}
+@keyframes ds-loop-spin{0%{transform:none}45%,100%{transform:rotate(180deg)}}
+@keyframes ds-loop-rock{0%,50%,100%{transform:none}15%{transform:rotate(-14deg)}32%{transform:rotate(8deg)}}
+@keyframes ds-loop-nudge{0%,50%,100%{transform:none}20%{transform:translateX(2.5px)}36%{transform:translateX(-.5px)}}
+@keyframes ds-loop-nudge-up{0%,50%,100%{transform:none}20%{transform:translateY(-2.5px)}36%{transform:translateY(.5px)}}
+@keyframes ds-loop-shuffle{0%,50%,100%{transform:none}18%{transform:translate(-1.5px,1.5px)}34%{transform:translate(.5px,-.5px)}}
+.ds-icon[data-motion="ring"] .ds-icon__a{transform-origin:12px 3px}
+
+@media (prefers-reduced-motion:reduce){
+  .ds-appear,.ds-appear-stagger > *,.ds-overlay,.ds-modal,.ds-command,.ds-menu,.ds-slideout,
+  .ds-icon .ds-icon__a,.ds-icon [pathLength]{animation:none!important}
+}
+
+/* ==========================================================================
+   Toast (app pattern; not a Figma set). A white card in both themes, bottom centre
+   (above the tab bar on phones): optional icon, message, optional action.
+   .ds-toast > svg + .ds-toast__text (+ .ds-toast__action). It floats, so its only edge
+   is --shadow-elevation-3 (rule 18). Enters with a short rise, leaves with .is-leaving.
+   One at a time is enough for this app. (The Figma Notification card is .ds-notification.)
+   ========================================================================== */
+@keyframes ds-toast-in{from{opacity:0;transform:translate(-50%,10px) scale(.98)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes ds-toast-out{to{opacity:0;transform:translate(-50%,6px)}}
+.ds-toast{
+  position:fixed;left:50%;bottom:calc(32px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:flex;align-items:center;gap:var(--spacing-12);
+  width:max-content;max-width:min(440px, calc(100vw - 32px));
+  padding:14px 20px 14px 16px;border-radius:var(--radius-card);
+  background:var(--toast-bg);color:var(--toast-fg);box-shadow:var(--shadow-elevation-3);
+  font-family:var(--font-body);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);
+  transform:translateX(-50%);
+  animation:ds-toast-in var(--motion-duration-base) var(--motion-ease-out) both;
+}
+.ds-toast.is-leaving{animation:ds-toast-out var(--motion-duration-fast) var(--motion-ease-in-out) both}
+.ds-toast > svg{width:16px;height:16px;flex:none;color:var(--toast-icon)}
+.ds-toast__text{min-width:0}
+/* the action is a link in the toast's own ink: underlined, never coloured */
+.ds-toast__action{margin-left:var(--spacing-8);padding:0;border:0;border-radius:var(--radius-4);background:none;color:var(--toast-fg);font:inherit;font-weight:var(--font-medium);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;cursor:pointer}
+.ds-toast__action:hover{text-decoration-thickness:2px}
+.ds-toast__action:focus-visible{outline:none;box-shadow:0 0 0 2px var(--toast-bg),0 0 0 3.5px var(--toast-fg)} /* --ring, drawn in the toast's own colours: the card is white in both themes */
+@media (max-width:820px){.ds-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}}
+@media (prefers-reduced-motion:reduce){.ds-toast,.ds-toast.is-leaving{animation:none}}
