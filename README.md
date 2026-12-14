@@ -24,11 +24,10 @@ python3 -m http.server 4317
 | Set-up 1: the brand | The brand's name, then "What should we read?": one row per source (website, Instagram, YouTube, Meta ad library), with no subtext | `#/setup/brand` |
 | Set-up 2: the read | Each source is read in turn on one quiet line (no progress strip: each line says how it is going), sleeves drop into their places on a small shelf, and the two objects in the background change with the source being read and fill in cell by cell. A source can fail: Skip, or Try again (the filled button, on the right) | `#/setup/read` |
 | Set-up 3: connect | Line tabs for Claude and ChatGPT, three steps, then a connection check. Can be skipped | `#/setup/connect` |
-| Overview | A centred greeting, a large search field and pills under it (add files, paste a link, read the brand again, and one Connect pill for Claude and ChatGPT). The search field opens the search pop-up (also `/` or Cmd/Ctrl+K): kinds to narrow by, results on the left, the chosen one's details on the right. The wall behind is Shopify Editions' grey, lit around the shelves, with each shelf's shadow on it. Then the wall: eight folders as sleeves leaning on two shelves. A sleeve under the pointer stands up, lifts and shows Open | `#/` |
+| Overview | A centred greeting, a large search field and four pills under it: add files, paste a link, read the brand again, and **Check your dashboard** (the brand's own dashboard). Connecting Claude and ChatGPT is in the top bar. The search field opens search (also `/` or Cmd/Ctrl+K): one search across every folder and file, results grouped by folder, the chosen one's details on the right. At the bottom right, a small yellow **Sloosh** button with two eyes (they follow the pointer; on hover it says Sloosh) opens the **ShopOS panel** at the side, the way a file opens (a sheet on a phone). It has three tabs: **New brief**, **Tickets** (every brief sent, newest first, with its status) and **Set up for you** ("Your Warehouse is set up", links to Skills, Routines and Workflows, and Open your dashboard). A dot on the button and the tab says Set up for you has not been seen yet. The wall behind is Shopify Editions' grey, lit around the shelves, with each shelf's shadow on it. Then the wall: the brand's seven folders as sleeves leaning on two shelves, with **Customer reviews and Competitors as one card, Reviews and competitors**, and last a **Toolkit** card for what ShopOS set up. A card that holds more than one folder opens one page with a tab for each (Toolkit: Skills, Routines, Dashboards, Workflows). A sleeve under the pointer stands up, lifts and shows Open | `#/` |
 | A folder | Its files as tiles. No filters in view: a folder with more than ten files gets one filter icon that holds the sort. Each tile has a "more" button with everything you can do to that file. Brand kit has tabs: Files, Colours, Type, Logo. An empty folder shows a glitter of cells | `#/f/images` |
 | A file | Opens in a panel docked on the right: preview or text, details, and four labelled actions | `#/f/images/f14` |
-| ~~Needs attention~~ (switched off, see Later) | What waits for an owner: approvals, proposals, problems, recent changes | `#/attention` |
-| A proposal | Accept, edit then accept, or reject | `#/attention/p1` |
+| A ShopOS folder | Skills, Routines, Dashboards or Workflows: a table with the columns its kind needs, a panel per item, Add and Edit in a dialog, and an empty state | `#/f/routines` |
 | ~~What the AI sees~~ (switched off) | Now and History | `#/ai/now` |
 | ~~Trash~~ (switched off) | Restore anything deleted or rejected | `#/trash` |
 | Settings | Opened from the account menu. Four tabs: People (invite by email as "Can edit" or "Can view", change a role, remove someone, resend or cancel an invite), Warehouse (brand name, Warehouse ID, what was read, read again, delete), Apps (connect or disconnect Claude and ChatGPT), Account (your name, email, light/dark/system, sign out) | `#/settings/people` |
@@ -107,10 +106,15 @@ states; Alt + arrow keys step through one.
 
 ## Folders
 
-Seven: Brand kit, Media (images, videos and voice, with a tab each), Ads, Competitors, Customer reviews, Moodboards
+Eleven. Seven are the brand's own: Brand kit, Media (images, videos and voice, with a tab each), Ads, Competitors, Customer reviews, Moodboards
 (boards and references) and Rules (rules and notes, shown as a table: rule, applies to, version, status). Competitors takes competitors only: Add a competitor asks for a name, a website and an optional Instagram, and dropping files there opens that dialog. A folder with nothing in it shows no README. The folder ids stay as they were (`images`,
 `inspiration`, `playbook`) so links and covers keep working; only the names changed. The home page sits in the
 same panel as a folder, under the same top bar.
+
+Four are **set up by ShopOS**: Skills (name, what it does, last updated), Routines (name, when it runs, last run, next run),
+Dashboards (name, what it tracks, where it lives, Open) and Workflows (name and steps). Their sleeves are ink with a
+white mosaic, and they carry a black **ShopOS** tag wherever they appear (label, folder header, panel, search, README).
+They can be edited and added to; an item someone adds says "Added by you".
 
 - Every folder opens with its **README** (a pinned row above the files): what goes in it and how Claude and
   ChatGPT use it. It opens in the drawer like any file, and can't be moved or deleted.
@@ -126,11 +130,10 @@ The "Brand + Warehouse in ShopOS" prototype is the floor: what it has, this has,
 
 | There | Here |
 |---|---|
-| Home: needs attention, recent changes | Needs attention page (`#/attention`), a count in the top bar and a pill on the overview |
+| Home: needs attention, recent changes | Removed on 2026-12-14. Approvals live in the brand's dashboard: a **Check your dashboard** pill on the overview and a link wherever something waits |
 | Brand kit: identity, colours, fonts, characters, poses, backgrounds, scrape again | Brand kit tabs: Files, Identity, Colours, Type, Logo, Characters, Poses, Backgrounds; "Read the brand again" |
-| Rules and Notes: status, versions, drafts, applies to | Rules tabs Rules, Notes (Voice moved to Media). A rule shows its version and what it applies to (whole brand or a folder, changeable in the drawer). A draft waits with See changes, Discard and Approve vN; a rule added via Claude waits with Reject and Approve |
-| References: waiting or approved, roles, rights | Good and bad example badges; pictures added via Claude wait for approval; a licensed photo is marked "No AI use" |
-| Proposals | In Needs attention, filtered by who proposed them (ShopOS QA, ShopOS, Claude). One opens as a page: stats, the proposed text, applies to, why (the pictures and comments), rules like it; Accept, Edit then accept, Reject |
+| Rules and Notes: status, versions, drafts, applies to | Rules tabs Rules, Notes (Voice moved to Media). A rule shows its version and what it applies to (whole brand or a folder, changeable in the drawer). A draft says which version Claude and ChatGPT still read, with Check your dashboard |
+| References: waiting or approved, roles, rights | Good and bad example badges; pictures added via Claude say "Not in use yet", with Check your dashboard; a licensed photo is marked "No AI use" |
 | What the AI sees: now and history | `#/ai/now`: what it reads in order (full text or listed), what it skips and why, the text budget, a scope (whole brand or one folder) and the exact input. `#/ai/history`: each run, and a run's snapshot and items |
 | Warehouse: README files, search-only folders, processed folders | READMEs, Search only, Customer reviews (above) |
 | Trash | `#/trash`: filter by kind, Restore. Rejecting or deleting sends things here |
@@ -144,7 +147,7 @@ the prototype's Flows bar, so it never covers a button.
 
 | File | What it holds |
 |---|---|
-| `js/data.js` | The demo brand, the seven folders, their files and READMEs, proposals, AI runs, recent changes and the Trash |
+| `js/data.js` | The demo brand, the eleven folders, their files and READMEs, the ShopOS studios, AI runs and the Trash |
 | `js/covers.js` | The mosaic grid for each sleeve, generated by `scripts/build-covers.py` (needs Pillow) |
 | `js/backdrop.js` | The background of sign-in and set-up, drawn on a canvas from the same grids |
 | `js/app.js` | Routes, the screens, the live read, adding files, and the `FLOWS` catalogue |
@@ -159,8 +162,8 @@ The button in the top bar switches between light and dark in one click.
 
 ## Later
 
-Switched off on 2026-12-13 until the folders are signed off: **Needs attention** (and proposals), **What the AI sees**
-and **Trash**. Their views, routes and flow steps are still in `js/app.js`, commented with `LATER`; search for it to
+Switched off on 2026-12-13 until the folders are signed off: **What the AI sees** and **Trash**. (Needs attention and
+proposals were removed on 2026-12-14.) Their views, routes and flow steps are still in `js/app.js`, commented with `LATER`; search for it to
 bring them back. Deleting a file still offers Undo.
 
 ## Round of 2026-12-13 (late)
@@ -170,7 +173,7 @@ bring them back. Deleting a file still offers Undo.
 - (Replaced below) README cards per folder.
 - Rules: **Add a rule** (name, the rule, applies to) instead of Add files.
 - Phone: menus open as sheets from the bottom over a dimmed page; the Flows control floats over everything in the page's opposite colours and pushes nothing up.
-- One README for the whole Warehouse (2026-12-13): a **README** button in the top bar on every page opens it, with the Warehouse's MCP link (`https://mcp.shopos.ai/warehouse/<warehouse id>`) to share and a section per folder. Folders no longer carry their own README.
+- One README for the whole Warehouse (2026-12-13): a **README** button in the top bar on every page opens it, with the Warehouse's plugin link (`https://mcp.shopos.ai/warehouse/<warehouse id>`) to share and a section per folder. Folders no longer carry their own README.
 
 ## Round of 2026-12-14 (branch `updates`)
 
@@ -178,3 +181,17 @@ bring them back. Deleting a file still offers Undo.
 - **Onboarding** has an Import step between reading and connecting: AI assistants (copy a prompt, paste the answer back; ChatGPT, Claude, Muse, Instinct or another), Google Drive and Gmail, Notion, Figma, and files from the computer. The same list is in Settings › Warehouse.
 - **Connect** and **Import** dialogs share one width and step spacing.
 - **Brand kit** always has the website, in its own **Website** tab beside Identity: a scroll recording (`assets/olio/site-recording.mp4`), the phone screenshot beside it, and a screenshot of each page under them (`assets/olio/site-*.jpg`), because Claude works well from video and screenshots. It also has a `DESIGN.md` in [Google's DESIGN.md format](https://github.com/google-labs-code/design.md): tokens in YAML front matter, then the prose sections in the spec's order. Olio's site is a mock made from Olio's own pictures, recorded with headless Chrome and ffmpeg.
+
+## Round of 2026-12-14 (check-in with Sai)
+
+- **Four folders set up by ShopOS**: Skills, Routines, Dashboards and Workflows, on their own shelf, with an ink cover and a ShopOS tag. Each has a table, a panel, Add and Edit, and an empty state. Mock data is Olio Pizza's.
+- **Seven cards on the wall**: Customer reviews and Competitors share one card, **Reviews and competitors** (both are read in from outside the brand), and the four ShopOS folders are one card, **Toolkit**, with no ShopOS tag. Each opens one page with a tab per folder.
+- **The ShopOS panel** (later the same day; then the button became Sloosh's eyes, and the four ShopOS folders became one card with tabs): the next-step card and the brief box left the overview, and so did the Connect pill under the search. A **Brief a studio** button at the bottom right opens a side panel with three tabs:
+  - **New brief**: what you need in one line, a studio, more detail if you like, optional files from the Warehouse, and **Send the brief**, fixed at the bottom of the panel.
+  - **Tickets**: every brief sent, newest first, with the studio, when, how many files and its status (Sent or Replied). A brief just sent lands here with a note saying who replies and how.
+  - **Set up for you**: the Warehouse is set up, links to the skills, routines and workflows, and **Open your dashboard**. A dot marks it until it has been seen.
+  - Mocked: nothing is sent, the two older tickets are made up, and tickets are not kept after a reload.
+- **Needs attention is gone**, with proposals and the "to review" states. Drafts and pictures not in use yet point to **Check your dashboard**.
+- **Search**: one search across every folder and file, the ShopOS folders included. Results are grouped by folder with the file's name and type. Cmd/Ctrl+K opens it, the arrows move, Enter opens. Nothing typed lists the folders; no match says so, with Clear the search.
+- Mocked: opening a dashboard shows a toast instead of leaving the page; the studio send is a short timer; the studios are a fixed copy of the list on shopos.ai.
+- QC notes from the design, accessibility and engineering reviews are in `qc/`.

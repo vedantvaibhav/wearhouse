@@ -7,6 +7,7 @@
    and Linear's purple accent is not used. */
 
 :root{
+  --text-placeholder:var(--text-tertiary);   /* placeholders at 5:1, not 3.7:1: readable for people with low vision */
   /* text and icons: Linear's four cool greys */
   --tone-1:#282a30; --tone-2:#3c4149; --tone-3:#6f6e77; --tone-4:#86848d;
   /* fills: white page; the frame and cards one step darker than Linear's */
@@ -105,3 +106,7 @@
   --radius-card:18px;        /* cards, menus, dialogs */
   --radius-banner:26px;      /* the sign-in and set-up cards */
 }
+
+/* type: the design system's own sizes again (12px and 14px), not the 11px and 13px of its section 11. The people
+   who use the Warehouse read it on laptops, often zoomed, and the smaller pair was hard to read. */
+:root{--text-xs:12px; --text-xs--lh:18px; --text-sm:14px; --text-sm--lh:20px}
