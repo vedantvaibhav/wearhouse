@@ -1121,8 +1121,8 @@ a.arow__n:hover{text-decoration:underline}
 }
 
 /* ================= Brand kit: the website, recorded and screenshotted, always at the top ================= */
-/* Brand kit › Website: a short text column on the left; on the right the recording and the phone shot share a row (the video's shape sets its height), the desktop pages under them */
-.kit--web{display:grid;grid-template-columns:220px minmax(0,1fr);gap:40px;align-items:start;max-width:1120px}
+/* Brand kit › Website: the visuals first, a short text column on the right; the recording and the phone shot share a row (the video's shape sets its height), the desktop pages under them */
+.kit--web{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:40px;align-items:start;max-width:1200px}
 .web__info{display:flex;flex-direction:column;gap:8px;position:sticky;top:24px}
 .web__info h2{font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-medium);color:var(--text-primary)}
 .web__info p{font-size:var(--text-sm);line-height:1.55;color:var(--text-secondary);text-wrap:pretty}

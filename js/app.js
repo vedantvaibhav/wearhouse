@@ -1022,11 +1022,6 @@
     const chip = (t) => `<span class="web__chip">${t}</span>`;   // labels sit on the pictures, not under them
     const shot = (x, cls, label = x.page) => `<button type="button" class="web__shot ${cls}" data-act="open-file" data-id="${x.id}" aria-label="Open the ${h(label)} screenshot"><img src="${h(small(x.img))}" alt="" loading="lazy" decoding="async">${chip(h(label))}</button>`;
     return `<div class="kit kit--web${A('grid', ' ds-appear')}">
-      <div class="web__info">
-        <h2>The website</h2>
-        <p>Recorded and screenshotted on every read, so Claude and ChatGPT watch the real site before they design anything.</p>
-        <dl><div><dt>Site</dt><dd>${url}</dd></div><div><dt>Recorded</dt><dd>Dec 8</dd></div><div><dt>Length</dt><dd class="num">${h(rec.duration)}</dd></div><div><dt>Screenshots</dt><dd class="num">${pages.length}</dd></div></dl>
-      </div>
       <div class="web">
         <button type="button" class="web__rec" data-act="open-file" data-id="${rec.id}" aria-label="Open the recording of ${url}">
           <video src="${h(rec.src)}" poster="${h(rec.img)}" muted loop playsinline ${REDUCED.matches ? '' : 'autoplay'} preload="metadata" aria-hidden="true" tabindex="-1"></video>
@@ -1034,6 +1029,11 @@
         </button>
         ${phone ? shot(phone, 'web__phone', 'Phone') : ''}
         <div class="web__pages">${desk.map((x) => shot(x, '')).join('')}</div>
+      </div>
+      <div class="web__info">
+        <h2>The website</h2>
+        <p>Recorded and screenshotted on every read, so Claude and ChatGPT watch the real site before they design anything.</p>
+        <dl><div><dt>Site</dt><dd>${url}</dd></div><div><dt>Recorded</dt><dd>Dec 8</dd></div><div><dt>Length</dt><dd class="num">${h(rec.duration)}</dd></div><div><dt>Screenshots</dt><dd class="num">${pages.length}</dd></div></dl>
       </div>
     </div>`;
   }
