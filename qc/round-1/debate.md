@@ -19,10 +19,19 @@ Inputs: `design.md`, `accessibility.md` and `engineering.md`. Ranked by harm to 
 | 13 | Two green ticks after sending. Fix: the sent state has no tick; it keeps its heading and "Write another brief". | Design | Done |
 | 14 | The empty Skills folder still says ShopOS set skills up. Fix: the empty state now gives the folder's own line plus "Add a skill to start." | Design | Done |
 | 15 | With no results, search said its list was open. Fix: `aria-expanded` is false when there is no list. | Accessibility | Done |
+| 16 | The sent brief pulled focus behind an open search when search was opened within 1.2 s of Send, so typing was lost. Fix: the "Brief sent" heading takes focus only if focus is still in the brief or nowhere, and no dialog is open. | Engineering | Done |
+| 17 | Send could be pressed again while sending. Fix: disabled while sending. | Engineering | Done |
+| 18 | A file deleted after it was attached stayed in the brief ("Attach more", "1 file picked"). Fix: deleted files drop out of the brief. | Engineering | Done |
+| 19 | "Seen" for the next-step card was lost in every new tab. Fix: it is kept in localStorage, like the theme. | Engineering | Done |
+| 20 | The routine dialog's selects were 14px, so iOS zoomed in. Fix: selects are 16px on touch screens. | Engineering | Done |
+| 21 | With an empty folder, the card said "0 skills ready". Fix: it now says "None yet", and the strip says "no skills". Also, Cmd+K inside another dialog no longer throws away what was typed there. | Engineering | Done |
+| 22 | Leftover CSS from Needs attention and proposals. Fix: removed in the simplify pass. | Engineering, Simplify | Done |
 
 ## Not done, and why
 
 - **"Check your dashboard" next to "Open your dashboard".** The pill is the asked-for pointer that replaces Needs attention, and it stays when the card is folded or hidden. Kept.
 - **The ShopOS panel layout differs from the file panel.** It has no picture to lead with, so it leads with the kind and the name. Kept. Delete now sits alone on the last row, below the main actions.
 - **The attach dialog's picked count with the picked file out of view.** Minor; the count is now announced.
+- **Shelves move about 60px when the brief turns to "Sent"** (Engineering). The sent state is shorter; it is a one-time move after the user's own action. Kept.
+- **Some new controls are under 44px on phones** (Engineering). Most are 32px secondary controls (the chip remove buttons, the ⋯ buttons, as elsewhere in the app). Every main action is 44px or more. Kept, in line with the rest of the app.
 - **12px table headers and 8px cover captions.** Table headers match every other table in the app; the cover captions are decoration (the sleeve's own label carries the text).
