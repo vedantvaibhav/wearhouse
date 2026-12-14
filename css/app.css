@@ -1032,7 +1032,7 @@ a.arow__n:hover{text-decoration:underline}
 .tile .filemenu--in-l.pop--up,.tile .filemenu--in-r.pop--up{bottom:calc(100% + 4px)}
 .tile .filemenu--in-r.pop--up{transform-origin:bottom right}
 /* phone overview: only what is not already a tap away in the top bar or the pages menu */
-@media (max-width:640px){.pills .pill--again,.pills .connectpill{display:none}}
+@media (max-width:640px){.pills .pill--again{display:none}}
 
 /* ================= light: panels meet the frame by colour, not by a line ================= */
 /* no outline in either theme, and the same gap below as at the sides */
@@ -1244,20 +1244,57 @@ a.arow__n:hover{text-decoration:underline}
 .dlink{overflow-wrap:anywhere}
 .cform__row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
 
-/* ================= right after set-up: the next step, then a brief to a studio =================
-   Between the search and the shelves. The first time, a panel with the whole story beside the brief box;
-   once seen, a strip over the brief, which lays itself out in one row when it has the room. */
-.next{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:start;max-width:var(--wall-w);margin:clamp(24px,4vh,40px) auto 0}
-.next--strip{grid-template-columns:minmax(0,1fr);gap:12px}
-.nextcard,.nextstrip,.brief{border-radius:var(--radius-card);background:var(--hero-field);box-shadow:var(--hero-shadow)}
-.brief{background:color-mix(in srgb,var(--hero-field) 60%,transparent);box-shadow:inset 0 0 0 1px var(--border-secondary)}   /* lighter than the card above: a quiet next thing, not a second hero */
-.nextcard{display:flex;flex-direction:column;gap:20px;padding:24px}
+/* ================= the ShopOS panel: brief a studio, tickets, what ShopOS set up =================
+   A button at the bottom right of the overview; it opens the side panel, the way a file does. */
+.hubfab{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 18px;border:0;border-radius:var(--radius-full);background:var(--fg-primary);color:var(--bg-primary);font-size:var(--text-md);font-weight:var(--font-semibold);box-shadow:var(--shadow-elevation-3);cursor:pointer;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s,scale 150ms var(--motion-ease-out)}
+.hubfab.is-in{animation:rise 360ms 200ms var(--motion-ease-out) both}
+.hubfab .ds-icon{width:18px;height:18px}
+.hubfab:active{scale:.97}
+.hubfab:focus-visible{outline:none;box-shadow:var(--ring),var(--shadow-elevation-3)}
+@media (hover:hover) and (pointer:fine){.hubfab:hover{background:color-mix(in srgb,var(--fg-primary) 86%,var(--bg-primary))}}
+.hubfab__dot,.hub__dot{flex:none;width:8px;height:8px;border-radius:var(--radius-full);background:var(--fg-brand-primary)}
+.hubfab__dot{position:absolute;top:6px;right:10px;box-shadow:0 0 0 2px var(--fg-primary)}
+body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s var(--motion-duration-fast)}   /* under the panel: out of the way and out of the tab order */
+.hub__bar h2{padding-left:8px}
+.hub__tabs{flex:none;padding:0 20px;gap:20px}
+.hub__tabs .ds-tab{gap:6px}
+.hub__body{padding-top:20px}
+.hub__lede{font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary);text-wrap:pretty}
+.hub h3{font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-semibold);color:var(--text-primary)}
+.hub h3:focus{outline:none}
+/* the brief: what you need, a studio, more if you like, files if you like, Send */
+.brief{display:flex;flex-direction:column;gap:18px}
+.brief .fld .ds-input--lg{font-size:var(--text-md)}
+.brief .ds-select select{min-height:44px;font-size:var(--text-md)}
+.brief__ta{width:100%;min-height:104px;resize:vertical;font-size:var(--text-md)}
+.brief__att{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.brief__opt{color:var(--text-tertiary);font-size:var(--text-sm)}
+.ds-btn.brief__send{width:100%;justify-content:center}
+.attchs{display:flex;flex-wrap:wrap;gap:6px}
+.attch{display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 2px 0 12px;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-primary);font-size:var(--text-sm);max-width:100%}
+.attch__n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attch__x{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-full);background:none;color:var(--fg-secondary);cursor:pointer}
+.attch__x:hover{background:var(--bg-quaternary);color:var(--fg-primary)}
+.attch__x:focus-visible{outline:none;box-shadow:var(--ring)}
+/* tickets: each brief sent, newest first */
+.hub__sent{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:var(--radius-card);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-secondary)}
+.hub__sent p,.nextcard__head p,.hub__empty p{margin-top:4px;font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary);text-wrap:pretty}
+.hub__sent.is-in{animation:rise 360ms var(--motion-ease-out) both}
+.tickets{display:flex;flex-direction:column;gap:8px}
+.ticket{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:var(--radius-tile);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-secondary)}
+.ticket.is-new{animation:rise 380ms 120ms var(--motion-ease-out) both}
+.ticket__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.ticket__t{font-size:var(--text-md);line-height:var(--text-md--lh);font-weight:var(--font-semibold);color:var(--text-primary);overflow-wrap:anywhere}
+.ticket__top .ds-badge{flex:none}
+.ticket__m{font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-secondary)}
+.ticket__r{margin-top:4px;font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-primary)}
+.hub__body > .ds-btn{align-self:flex-start}
+.hub__empty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:8px 0}
+.hub__empty p{margin-top:-8px}
+/* what ShopOS set up */
 .nextcard__head{display:flex;align-items:flex-start;gap:14px}
 .nextcard__ok{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-full);background:var(--fg-success-primary);color:var(--bg-primary)}
 .nextcard__ok .ds-icon{width:18px;height:18px;stroke-width:3}
-.brief__h,.brief__done h2{font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-semibold);color:var(--text-primary)}
-.nextcard h2{font-size:var(--text-xl);line-height:var(--text-xl--lh);font-weight:var(--font-semibold);letter-spacing:-0.01em;color:var(--text-primary)}
-.nextcard__head p{margin-top:4px;font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary);text-wrap:pretty}
 .nextcard__list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .nextitem{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px;border-radius:var(--radius-tile);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-secondary);color:var(--text-primary);text-decoration:none;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),box-shadow var(--motion-duration-fast) var(--motion-ease-standard)}
 .nextitem:focus-visible{outline:none;box-shadow:var(--ring)}
@@ -1268,51 +1305,12 @@ a.arow__n:hover{text-decoration:underline}
 .nextitem__t{flex:1;min-width:0;display:flex;flex-direction:column}
 .nextitem__t b{font-size:var(--text-md);line-height:var(--text-md--lh);font-weight:var(--font-semibold)}
 .nextitem__t span{font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-secondary)}
-.nextcard__foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.nextstrip{display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;flex-wrap:wrap}
-.nextstrip .nextcard__ok{width:28px;height:28px}
-.nextstrip__t{flex:1;min-width:240px;font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary)}
-.nextstrip__t b{color:var(--text-primary);font-weight:var(--font-semibold)}
-.nextstrip__t a{color:var(--text-primary);font-weight:var(--font-medium);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;border-radius:4px}
-.nextstrip__t a:focus-visible{outline:none;box-shadow:var(--ring)}
-.nextstrip__acts{display:flex;align-items:center;gap:8px;margin-left:auto}
-/* the brief: one line, a studio, files if you like, Send */
-.brief{container-type:inline-size;display:flex;flex-direction:column;gap:16px;padding:24px}
-.brief__form{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.brief .fld .ds-input--lg{font-size:var(--text-md)}
-.brief .ds-select select{min-height:44px;font-size:var(--text-md)}
-.brief__att{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-.brief__opt{color:var(--text-tertiary);font-size:var(--text-sm)}
-.brief__send{display:flex;justify-content:flex-end}
-.brief__send .ds-btn{min-width:120px}
-@container (min-width:760px){
-  .brief__form{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;align-items:start;column-gap:12px}
-  .brief__att{grid-column:1 / 3;grid-row:2}
-  .brief__send{grid-column:3;grid-row:1;padding-top:28px}   /* level with the fields, under their labels */
+.ds-btn.hub__dash{width:100%;justify-content:center}
+@media (max-width:820px){
+  .hubfab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .hub .drawer__body{padding-bottom:32px}
 }
-.attchs{display:flex;flex-wrap:wrap;gap:6px}
-.attch{display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 2px 0 12px;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-primary);font-size:var(--text-sm);max-width:100%}
-.attch__n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.attch__x{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:var(--radius-full);background:none;color:var(--fg-secondary);cursor:pointer}
-.attch__x:hover{background:var(--bg-quaternary);color:var(--fg-primary)}
-.attch__x:focus-visible{outline:none;box-shadow:var(--ring)}
-.brief--sent{gap:16px}
-.brief__done{display:flex;align-items:flex-start;gap:14px}
-.brief__done h2:focus{outline:none}
-.brief__done p{margin-top:4px;font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary)}
-.brief--sent > .ds-btn{align-self:flex-start}
-.nextcard.is-in,.nextstrip.is-in,.brief__done.is-in{animation:rise 360ms var(--motion-ease-out) both}
-@media (max-width:900px){.next{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){
-  .nextcard,.brief{padding:18px}
-  .nextcard__list{grid-template-columns:minmax(0,1fr)}
-  .nextitem{min-height:60px}
-  .nextcard__foot{flex-direction:column-reverse;align-items:stretch}
-  .nextcard__foot .ds-btn,.nextstrip__acts .ds-btn{justify-content:center}
-  .nextstrip{padding:14px}
-  .nextstrip__acts{width:100%;display:grid;grid-template-columns:1fr 1fr}
-  .brief__send .ds-btn{width:100%;justify-content:center}
-}
+@media (prefers-reduced-motion:reduce){.hubfab.is-in,.hub__sent.is-in,.ticket.is-new{animation:none}}
 
 /* ================= picking files for a brief ================= */
 .attdlg{display:flex;flex-direction:column;gap:12px}

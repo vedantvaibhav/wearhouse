@@ -112,8 +112,9 @@
     proc: { on: true, text: 'Read each review. Tag how the customer feels, the main problem if there is one, and whether someone should reply. Skip reviews with no text.' },
     procLog: [['v4', 'Aisha Rao changed the instructions', 'Dec 11'], ['v3', 'Vedant added the reply tag', 'Dec 4'], ['v2', 'Vedant set the report for 18:00', 'Nov 28'], ['v1', 'Vedant turned processing on', 'Nov 20']],
     limit: 500,
+    tickets: WH.TICKETS.map((t) => ({ ...t, at: Date.now() - t.days * 864e5 })),   // briefs already sent to a studio
   });
-  const newBrief = () => ({ text: '', studio: '', files: [], state: 'idle' });   // the studio brief, empty
+  const newBrief = () => ({ text: '', more: '', studio: '', files: [], state: 'idle' });   // the studio brief, empty
   const S = {
     user: store.get('wh-user') === '1',
     ready: store.get('wh-ready') === '1',        // set-up finished
@@ -124,9 +125,9 @@
     seen: new Set(),                              // folders already opened this session (they load once)
     read: null,                                   // the live read during set-up
     imp: {},                                      // what was imported, by source: 'run' or 'done'
-    next: localStorage.getItem('wh-next') === 'seen' ? 'strip' : 'open',   // the next step after set-up: a panel the first time, then a strip
+    next: localStorage.getItem('wh-next') === 'seen' ? 'seen' : 'new',   // whether the ShopOS panel's Set up tab has been seen since set-up
     flow: null,
-    ui: { key: null, menu: null, tr: 'all', scope: 'all', procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null, brief: newBrief(), attq: '', se: null },
+    ui: { key: null, menu: null, tr: 'all', scope: 'all', procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null, brief: newBrief(), hub: null, sent: null, attq: '', se: null },
   };
   if (S.apps.length) S.ui.conn = { tab: S.apps[0], state: 'ok' };
   const T = {};
@@ -209,8 +210,8 @@
   const lost = () => !document.activeElement || document.activeElement === document.body;
   const focusOn = (q) => { const n = q && $(q); if (n) n.focus({ preventScroll: !n.closest('#modal') && n.getBoundingClientRect().top > 0 && n.getBoundingClientRect().bottom < innerHeight }); return !!n; };
   const focusHead = (q) => { const n = $(q); if (!n) return false; n.tabIndex = -1; n.focus(); return true; };   // a page's or a panel's heading, so the next Tab starts there
-  let back = null;   // the last control focused outside dialogs and the panel: focus goes back to it when they close
-  document.addEventListener('focusin', (e) => { if (!e.target.closest('#modal, #panel')) back = focusSel(e.target) || back; });
+  let back = null, backM = null;   // the last control focused outside dialogs and the panel (focus goes back to it when they close), and outside dialogs only
+  document.addEventListener('focusin', (e) => { if (e.target.closest('#modal')) return; const q = focusSel(e.target); backM = q || backM; if (!e.target.closest('#panel')) back = q || back; });
   // One polite live region for counts that change as you type or tick (the search, the attach dialog).
   const live = document.createElement('div');
   live.className = 'ds-sr-only'; live.setAttribute('aria-live', 'polite');
@@ -239,7 +240,7 @@
     if (stage && stage !== S.ui.stage) anim.add('block');   // sign-in or set-up just opened: its block is drawn first, then what is in it
     S.ui.stage = stage;
     const f = r.name === 'f' ? folder(r.a) : null;
-    const open = !!(f && r.b);
+    const open = !!(f && r.b) || (r.name === 'home' && !!S.ui.hub);   // a file, or the ShopOS panel on the overview
     const errs = Object.keys(S.ui.errs);
     if (errs.some((k) => !(S.ui.errWas || []).includes(k))) { anim.add('err'); S.ui.focus = S.ui.focus || '#in-' + errs[0]; }   // likewise an error, when it first shows; its field takes focus
     S.ui.errWas = errs;
@@ -286,9 +287,15 @@
         if (fileNow && !S.ui.modal) focusHead('#panel .drawer h2');
         else if (had && !fileNow && lost()) focusOn(back);
       }
+      const hubNow = r.name === 'home' && !!S.ui.hub;   // the ShopOS panel: focus its name; closing it: back to its button
+      if (hubNow !== !!S.ui.wasHub) {
+        const had = S.ui.wasHub; S.ui.wasHub = hubNow;
+        if (hubNow && !S.ui.modal && !S.ui.focus) focusHead('#hub-h');
+        else if (had && !hubNow && lost()) focusOn('[data-act="hub-open"]');
+      }
       if (fresh && lost() && !S.ui.modal) focusHead('#app h1');
       if (S.ui.modal !== S.ui.wasModal) {
-        if (!S.ui.modal && S.ui.wasModal && lost() && !focusOn(back)) focusHead('#app h1');   // a dialog closed: back to what opened it
+        if (!S.ui.modal && S.ui.wasModal && lost() && !focusOn(backM) && !focusOn(back)) focusHead('#app h1');   // a dialog closed: back to what opened it
         S.ui.wasModal = S.ui.modal;
         const ov = $('#modal > .ds-overlay');
         if (ov) ov.classList.add('is-in');     // a dialog eases in when it opens, not each time its contents change
@@ -387,7 +394,7 @@
   // a route was just entered: reset what belongs to the old one and start what the new one loads
   function enter(r) {
     if (!S.ui.keep) Object.assign(S.ui, { menu: null, search: '', drag: false });
-    if (r.name !== 'home' && S.next === 'open' && S.ui.nextSeen) { S.next = 'strip'; localStorage.setItem('wh-next', 'seen'); }   // seen once: a strip from now on
+    if (r.name !== 'home') S.ui.hub = null;   // the ShopOS panel belongs to the overview
     S.ui.keep = false;
     anim.add('view');
     if (r.name === 'f') { S.ui.grp = S.ui.grpNext || 'all'; S.ui.grpNext = null; }
@@ -774,6 +781,7 @@
         </div>
       </header>
       ${main}
+      ${r.name === 'home' && S.ui.boot !== 'loading' ? hubFab() : ''}
       ${S.ui.drag ? `<div class="drop" aria-hidden="true"><div class="drop__card"><span class="ds-featured-icon ds-featured-icon--light ds-featured-icon--gray ds-featured-icon--lg">${ic('upload')}</span><b>${r.name !== 'f' ? 'Drop to file them' : r.a === 'inspiration' ? 'Drop to start a moodboard' : shopOf(r.a) ? `Drop to ${h(shopOf(r.a).add.toLowerCase())}` : `Drop to add to ${h(folder(r.a).name)}`}</b><span class="muted">${r.name !== 'f' ? 'Pictures and clips go to Media, documents to Rules.' : r.a === 'inspiration' ? 'They’ll be its first pictures.' : 'They’ll show up at the top.'}</span></div></div>` : ''}
     </div>`;
   }
@@ -798,46 +806,55 @@
       ${a(ic('link'), 'Paste a link', 'data-act="modal" data-id="link"')}
       ${a(ic('sync'), 'Read the brand again', 'data-act="setup-again"').replace('class="pill"', 'class="pill pill--again"')}
       ${mainDash() ? a(ic('chart'), 'Check your dashboard', 'data-act="dash-open"').replace('class="pill"', 'class="pill pill--dash"') : ''}
-      ${connectPill('pill')}
     </div>`;
   }
-  /* ----- right after set-up: what ShopOS set up too, your dashboard, and a brief to a studio ----- */
-  // The first time, a panel that tells the whole story; once seen, a strip that stays on the overview.
-  function nextUp() {
-    const d = mainDash();
-    const items = ['skills', 'routines', 'workflows'].map((id) => folder(id));
-    const n = (f) => filesIn(f.id).length;
-    const dashBtn = (o = {}) => (d ? btn('Open your dashboard', { kind: o.kind || 'primary', size: o.size ?? 'lg', act: 'dash-open', after: 'out', attrs: `aria-label="Open your dashboard: ${h(d.name)}, in ${h(d.tool)}"` }) : btn('Add your dashboard', { kind: 'primary', size: 'lg', act: 'nav', id: '/f/dashboards', icon: 'plus' }));
-    const card = S.next === 'open' ? `<section class="nextcard${A('next', ' is-in')}" aria-labelledby="next-h">
-        <div class="nextcard__head"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h2 id="next-h">Your Warehouse is set up</h2><p>ShopOS has also set up your skills, routines and workflows. And here is your dashboard.</p></div></div>
-        <ul class="nextcard__list">${items.map((f) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${n(f) ? `${count(f, n(f))} ready` : 'None yet'}</span></span>${ic('right')}</a></li>`).join('')}</ul>
-        <div class="nextcard__foot">${btn('Hide this', { kind: 'tertiary', act: 'next-hide', attrs: 'aria-describedby="next-h"' })}${dashBtn()}</div>
-      </section>`
-      : `<section class="nextstrip${A('next', ' is-in')}" aria-label="Your Warehouse is set up">
-        <span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span>
-        <p class="nextstrip__t"><b>Your Warehouse is set up.</b> <span>ShopOS set up ${items.map((f) => `<a href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}">${n(f) ? count(f, n(f)) : `no ${f.name.toLowerCase()}`}</a>`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span></p>
-        <span class="nextstrip__acts">${btn('Show more', { kind: 'tertiary', act: 'next-show', attrs: 'aria-expanded="false"' })}${dashBtn({ kind: 'secondary', size: '' })}</span>
-      </section>`;
-    if (S.next === 'open') S.ui.nextSeen = true;
-    return `<div class="next next--${S.next}">${card}${briefBox()}</div>`;
+  /* ----- the ShopOS panel: brief a studio, the briefs you sent, and what ShopOS set up for you ----- */
+  // A button at the bottom right of the overview opens it at the side, the way a file opens. A tab for each.
+  const HUB = [['brief', 'New brief'], ['tickets', 'Tickets'], ['setup', 'Set up for you']];
+  const TICKET = { sent: ['Sent', 'ds-badge--indigo'], reply: ['Replied', 'ds-badge--success'] };
+  const hubFab = () => `<button type="button" class="hubfab${A('arrive', ' is-in')}" data-act="hub-open" aria-expanded="${!!S.ui.hub}" aria-controls="hub">${ic('send')}<span>Brief a studio</span>${S.next === 'new' ? '<span class="hubfab__dot" aria-hidden="true"></span><span class="ds-sr-only">, and see what ShopOS set up for you</span>' : ''}</button>`;
+  function hubPanel() {
+    const t = S.ui.hub, n = S.tickets.length;
+    const body = t === 'tickets' ? ticketsTab() : t === 'setup' ? setupTab() : briefForm();
+    return `<aside class="drawer hub" id="hub" aria-labelledby="hub-h">
+      <div class="drawer__bar hub__bar"><h2 id="hub-h" class="grow">ShopOS studios</h2>${iconbtn('x', 'Close', 'hub-close')}</div>
+      <div class="ds-tabs ds-tabs--underline hub__tabs" role="tablist" aria-label="ShopOS studios">${HUB.map(([id, name]) => `<button type="button" class="ds-tab" role="tab" id="hubtab-${id}" aria-selected="${t === id}" aria-controls="hub-body" data-act="hub-tab" data-id="${id}">${name}${id === 'tickets' && n ? `<span class="tab__n num">${n}</span>` : ''}${id === 'setup' && S.next === 'new' ? '<span class="hub__dot" role="img" aria-label="new"></span>' : ''}</button>`).join('')}</div>
+      <div class="drawer__body hub__body${A('hubtab', ' is-step')}" id="hub-body" role="tabpanel" aria-labelledby="hubtab-${t}">${body}</div>
+    </aside>`;
   }
-  // A small brief to one of the ShopOS studios: what you need, which studio, and files from the Warehouse if you like
-  function briefBox() {
-    const b = S.ui.brief, e = S.ui.errs;
-    if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(studioName(b.studio))}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
-    const busy = b.state === 'sending';
+  // A brief to one of the ShopOS studios: what you need, which studio, more if you like, and files from the Warehouse
+  function briefForm() {
+    const b = S.ui.brief, e = S.ui.errs, busy = b.state === 'sending';
     const err = (k) => (e[k] ? `<p class="ds-hint fld__err${A('err')}" id="note-${k}" role="alert">${h(e[k])}</p>` : '');
+    const bad = (k) => (e[k] ? `aria-invalid="true" aria-describedby="note-${k}"` : '');
     b.files = b.files.filter((id) => fileById(id));   // a file deleted since it was attached drops out
-    const chips = b.files.map((id) => { const x = fileById(id); return x ? `<li class="attch"><span class="attch__n">${h(x.name)}</span><button type="button" class="attch__x" data-act="brief-unattach" data-id="${x.id}" aria-label="Remove ${h(x.name)}">${ic('x')}</button></li>` : ''; }).join('');
-    return `<section class="brief" aria-labelledby="brief-h">
-      <h2 class="brief__h" id="brief-h">Brief a creative studio</h2>
-      <form class="brief__form" novalidate>
-        <div class="ds-field fld brief__need ${e.bneed ? 'is-error' : ''}"><label class="ds-label" for="in-bneed">What do you need?</label><div class="ds-input ds-input--lg"><input id="in-bneed" type="text" value="${h(b.text)}" placeholder="A reel for the Friday offer" data-bind="brief.text" data-err="bneed" data-enter="brief-send" ${e.bneed ? 'aria-invalid="true" aria-describedby="note-bneed"' : ''} ${busy ? 'disabled' : ''} autocomplete="off" maxlength="140"></div>${err('bneed')}</div>
-        <div class="ds-field fld brief__studio ${e.bstudio ? 'is-error' : ''}"><label class="ds-label" for="in-bstudio">Studio</label><div class="ds-select"><select id="in-bstudio" data-bind="brief.studio" data-err="bstudio" ${e.bstudio ? 'aria-invalid="true" aria-describedby="note-bstudio"' : ''} ${busy ? 'disabled' : ''}><option value="" ${b.studio ? '' : 'selected'}>Pick a studio</option>${WH.STUDIOS.map((st) => `<option value="${st.id}" ${b.studio === st.id ? 'selected' : ''}>${h(st.name)}: ${h(st.does)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div>${err('bstudio')}</div>
+    const chips = b.files.map((id) => { const x = fileById(id); return `<li class="attch"><span class="attch__n">${h(x.name)}</span><button type="button" class="attch__x" data-act="brief-unattach" data-id="${x.id}" aria-label="Remove ${h(x.name)}">${ic('x')}</button></li>`; }).join('');
+    return `<p class="hub__lede">Tell a ShopOS studio what you need. They reply by email, usually within a working day.</p>
+      <form class="brief" novalidate aria-label="New brief">
+        <div class="ds-field fld ${e.bneed ? 'is-error' : ''}"><label class="ds-label" for="in-bneed">What do you need?</label><div class="ds-input ds-input--lg"><input id="in-bneed" type="text" value="${h(b.text)}" placeholder="A reel for the Friday offer" data-bind="brief.text" data-err="bneed" data-enter="brief-send" ${bad('bneed')} ${busy ? 'disabled' : ''} autocomplete="off" maxlength="140"></div>${err('bneed')}</div>
+        <div class="ds-field fld ${e.bstudio ? 'is-error' : ''}"><label class="ds-label" for="in-bstudio">Studio</label><div class="ds-select"><select id="in-bstudio" data-bind="brief.studio" data-err="bstudio" ${bad('bstudio')} ${busy ? 'disabled' : ''}><option value="" ${b.studio ? '' : 'selected'}>Pick a studio</option>${WH.STUDIOS.map((st) => `<option value="${st.id}" ${b.studio === st.id ? 'selected' : ''}>${h(st.name)}: ${h(st.does)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div>${err('bstudio')}</div>
+        <div class="tfld"><label class="ds-label" for="in-bmore">Anything else they should know <span class="fld__opt">Optional</span></label><textarea id="in-bmore" class="ds-textarea brief__ta" rows="4" data-bind="brief.more" placeholder="When you need it, where it will run, what to avoid" ${busy ? 'disabled' : ''}>${h(b.more)}</textarea></div>
         <div class="brief__att">${chips ? `<ul class="attchs" aria-label="Attached from the Warehouse">${chips}</ul>` : ''}${btn(b.files.length ? 'Attach more' : 'Attach from the Warehouse', { kind: 'tertiary', icon: 'clip', act: 'brief-attach', disabled: busy, attrs: 'aria-haspopup="dialog"' })}<span class="brief__opt">Optional</span></div>
-        <div class="brief__send">${btn(busy ? 'Sending' : 'Send', { kind: 'secondary', size: 'lg', act: 'brief-send', disabled: busy, icon: busy ? '' : 'send', loading: busy })}</div>
-      </form>
-    </section>`;
+        ${btn(busy ? 'Sending' : 'Send the brief', { kind: 'primary', size: 'lg', act: 'brief-send', disabled: busy, icon: busy ? '' : 'send', loading: busy, cls: 'brief__send' })}
+      </form>`;
+  }
+  // Every brief sent, newest first, with where it is up to
+  function ticketsTab() {
+    const s = S.ui.sent;
+    const note = s ? `<div class="hub__sent${A('brief', ' is-in')}" role="status"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h3 id="sent-h" tabindex="-1">Brief sent to ${h(studioName(s))}</h3><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>` : '';
+    const write = btn(S.tickets.length ? 'Write another brief' : 'Write a brief', { icon: 'plus', act: 'hub-write' });
+    if (!S.tickets.length) return `${note}<div class="hub__empty"><h3>No briefs yet</h3><p>Briefs you send to a studio show up here, with their replies.</p>${write}</div>`;
+    return `${note}<ul class="tickets" aria-label="Briefs you sent">${S.tickets.map((t, i) => `<li class="ticket${i === 0 && s ? A('brief', ' is-new') : ''}">
+        <div class="ticket__top"><b class="ticket__t">${h(t.text)}</b><span class="ds-badge ${TICKET[t.status][1]}">${TICKET[t.status][0]}</span></div>
+        <p class="ticket__m">${h(studioName(t.studio))} · ${ago(t.at)}${t.files ? ` · ${plural(t.files, 'file')}` : ''}</p>
+        ${t.reply ? `<p class="ticket__r">${h(t.reply)}</p>` : ''}</li>`).join('')}</ul>${write}`;
+  }
+  // What ShopOS set up beside the Warehouse: skills, routines, workflows, and the dashboard
+  function setupTab() {
+    const d = mainDash(), n = (f) => filesIn(f.id).length;
+    return `<div class="nextcard__head"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h3>Your Warehouse is set up</h3><p>ShopOS has also set up your skills, routines and workflows. And here is your dashboard.</p></div></div>
+      <ul class="nextcard__list">${['skills', 'routines', 'workflows'].map(folder).map((f) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${n(f) ? `${count(f, n(f))} ready` : 'None yet'}</span></span>${ic('right')}</a></li>`).join('')}</ul>
+      ${d ? btn('Open your dashboard', { kind: 'primary', size: 'lg', act: 'dash-open', after: 'out', cls: 'hub__dash', attrs: `aria-label="Open your dashboard: ${h(d.name)}, in ${h(d.tool)}"` }) : btn('Add your dashboard', { kind: 'primary', size: 'lg', act: 'nav', id: '/f/dashboards', icon: 'plus', cls: 'hub__dash' })}`;
   }
   function viewHome() {
     if (S.ui.boot === 'loading') return `<main class="wall"><div class="boot" role="status">${pixel(WH.FOLDERS.map((x) => x.id))}<span class="boot__t shimmer">Opening ${h(S.brand.name)}’s Warehouse…</span></div></main>`;
@@ -853,7 +870,6 @@
         ${searchBtn('hero__search', 'lg')}
         ${actions()}
       </section>
-      ${nextUp()}
       <div class="shelves" style="--per:${per}">${rows.map((row, ri) => `<section class="shelf${row[0][0].by ? ' shelf--shop' : ''}" style="--r:${ri};--n:${row.length}" aria-label="${row[0][0].by ? 'Set up by ShopOS' : 'Your folders'}">
         <div class="shelf__row">${row.map(([f, i]) => sleeve(f, i)).join('')}</div>
         <span class="plank"></span>
@@ -1252,6 +1268,7 @@
     return out.join('');
   }
   function panel(r) {
+    if (r.name === 'home') return S.ui.hub ? hubPanel() : '';
     const x = r.name === 'f' && r.b ? fileById(r.b) : null;
     if (!x) return '';
     const list = listOf(r.a);
@@ -1477,7 +1494,7 @@
   function at(path, pre, post) {
     stopRead();
     Object.values(T).forEach(clearTimeout);
-    Object.assign(S.ui, { key: null, menu: null, modal: null, fileId: null, rename: '', search: '', sign: null, magic: false, errs: {}, boot: null, loading: null, drag: false, copied: '', morph: null, hold: false, keep: true, failAt: null, email: '', kit: 'files', scope: 'all', tr: 'all', grpNext: null, attq: '', se: null, brief: newBrief() });
+    Object.assign(S.ui, { key: null, menu: null, modal: null, fileId: null, rename: '', search: '', sign: null, magic: false, errs: {}, boot: null, loading: null, drag: false, copied: '', morph: null, hold: false, keep: true, failAt: null, email: '', kit: 'files', scope: 'all', tr: 'all', grpNext: null, attq: '', se: null, brief: newBrief(), hub: null, sent: null });
     S.ui.conn = { tab: S.apps[0] || 'claude', state: S.apps.length ? 'ok' : 'idle' };
     $('#toasts').innerHTML = '';
     if (pre) pre();
@@ -1485,6 +1502,7 @@
     go(path);
     if (post) setTimeout(() => { post(); render(); }, 80);
   }
+  const BRIEF_DEMO = () => ({ text: 'A reel for the Friday offer', studio: 'herd-unherd', more: 'For Instagram and Swiggy, by next Thursday.', files: ['cheese-pull-reel.mp4', 'brand-guidelines.pdf'].map((n) => WH.FILES.find((x) => x.name === n).id) });
   const FLOWS = [
     { id: 'signin', name: 'Sign in', icon: 'lock', sub: 'Only people ShopOS has set up', steps: [
       ['Sign in', () => at('/signin', out)],
@@ -1553,14 +1571,16 @@
       // LATER: ['One run', () => at('/ai/history/r1', inn)],
       // LATER: ['Trash', () => at('/trash', inn)],
     ] },
-    { id: 'next', name: 'After set-up', icon: 'tick', sub: 'The next step, your dashboard and a brief to a studio', steps: [
-      ['The next step', () => at('/', () => { inn(); S.next = 'open'; })],
-      ['Seen: a strip', () => at('/', () => { inn(); S.next = 'strip'; })],
-      ['Brief: missing a studio', () => at('/', () => { inn(); S.next = 'strip'; S.ui.brief.text = 'A reel for the Friday offer'; S.ui.errs.bstudio = 'Pick a studio.'; })],
-      ['Attach from the Warehouse', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd' }); Object.assign(S.ui, { modal: 'attach', attq: '', attSel: [WH.FILES.find((x) => x.name === 'cheese-pull-reel.mp4').id] }); })],
-      ['Brief ready', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', files: ['cheese-pull-reel.mp4', 'brand-guidelines.pdf'].map((n) => WH.FILES.find((x) => x.name === n).id) }); })],
-      ['Sending', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', state: 'sending' }); S.ui.hold = true; })],
-      ['Sent', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', state: 'sent' }); })],
+    { id: 'next', name: 'After set-up', icon: 'tick', sub: 'The ShopOS panel: brief a studio, tickets, what ShopOS set up', steps: [
+      ['The button, not seen yet', () => at('/', () => { inn(); S.next = 'new'; })],
+      ['A new brief', () => at('/', () => { inn(); S.ui.hub = 'brief'; })],
+      ['Brief: missing a studio', () => at('/', () => { inn(); S.ui.hub = 'brief'; S.ui.brief.text = 'A reel for the Friday offer'; S.ui.errs.bstudio = 'Pick a studio.'; })],
+      ['Attach from the Warehouse', () => at('/', () => { inn(); S.ui.hub = 'brief'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd' }); Object.assign(S.ui, { modal: 'attach', attq: '', attSel: [WH.FILES.find((x) => x.name === 'cheese-pull-reel.mp4').id] }); })],
+      ['Brief ready', () => at('/', () => { inn(); S.ui.hub = 'brief'; Object.assign(S.ui.brief, BRIEF_DEMO()); })],
+      ['Sending', () => at('/', () => { inn(); S.ui.hub = 'brief'; Object.assign(S.ui.brief, BRIEF_DEMO(), { state: 'sending' }); })],
+      ['Sent: the tickets', () => at('/', () => { inn(); const b = BRIEF_DEMO(); S.tickets.unshift({ id: 'tk-demo', text: b.text, studio: b.studio, files: b.files.length, at: Date.now(), status: 'sent' }); Object.assign(S.ui, { hub: 'tickets', sent: b.studio }); })],
+      ['No tickets yet', () => at('/', () => { inn(); S.tickets = []; S.ui.hub = 'tickets'; })],
+      ['What ShopOS set up', () => at('/', () => { inn(); S.ui.hub = 'setup'; })],
     ] },
     { id: 'shopos', name: 'Set up by ShopOS', icon: 'spark', sub: 'Skills, routines, dashboards and workflows', steps: [
       ['Skills', () => at('/f/skills', () => { inn(); S.seen.add('skills'); })],
@@ -1637,6 +1657,19 @@
     document.body.classList.remove('panel-open');          // the panel slides away and the page widens (css/app.css)
     const ms = glide(before, false) || parseFloat(getComputedStyle(d).transitionDuration) * 1000;
     clearTimeout(T.close); T.close = setTimeout(() => go(`/f/${r.a}`), ms + 20);
+  }
+  // The ShopOS panel slides away the way a file does, then goes
+  function closeHub() {
+    const d = $('#hub');
+    const done = () => { Object.assign(S.ui, { hub: null, sent: null }); render(); };
+    if (!d || REDUCED.matches) return done();
+    document.body.classList.remove('panel-open');
+    clearTimeout(T.close); T.close = setTimeout(done, (glide(null, false) || parseFloat(getComputedStyle(d).transitionDuration) * 1000) + 20);
+  }
+  function hubTab(id) {
+    if (S.ui.hub !== id) anim.add('hubtab');
+    Object.assign(S.ui, { hub: id, sent: null });
+    if (id === 'setup' && S.next === 'new') { S.next = 'seen'; localStorage.setItem('wh-next', 'seen'); }   // seen once: the dots go
   }
   // The page gets narrower when the side panel opens, so the tiles need fewer columns. Left alone they
   // snap to a new row partway through. Instead the grid takes its final column count at once and each
@@ -1771,7 +1804,7 @@
     'setup-finish': () => {
       const gone = S.read ? S.read.src.filter((s) => s.state !== 'done').map((s) => SRC_FILE[s.id]) : [];
       S.files = WH.FILES.map((f) => ({ ...f })).filter((f) => !gone.includes(f.source) && f.source !== 'Added by you');   // a new Warehouse has nothing of the user's yet
-      S.ready = true; S.ui.booted = false; S.seen.clear(); S.next = 'open'; S.ui.nextSeen = false; localStorage.setItem('wh-next', 'new'); save(); go('/'); return false;
+      S.ready = true; S.ui.booted = false; S.seen.clear(); S.next = 'new'; localStorage.setItem('wh-next', 'new'); save(); go('/'); return false;
     },
     // import
     'imp-go': (el) => {
@@ -1879,10 +1912,12 @@
       if (!d) { go('/f/dashboards'); return false; }
       toast(`Opening ${d.name} in ${d.tool}`);
     },
-    // the next step: hide it to a strip, or show it again
-    'next-hide': () => { S.next = 'strip'; localStorage.setItem('wh-next', 'seen'); anim.add('next'); S.ui.focus = '[data-act="next-show"]'; },
-    'next-show': () => { S.next = 'open'; anim.add('next'); S.ui.focus = '[data-act="next-hide"]'; },
-    // the brief: attach, send, and start another
+    // the ShopOS panel: open it, its tabs, close it
+    'hub-open': () => { hubTab('brief'); },
+    'hub-tab': (el) => { hubTab(el.dataset.id); },
+    'hub-write': () => { hubTab('brief'); S.ui.focus = '#in-bneed'; },
+    'hub-close': () => { closeHub(); return false; },
+    // the brief: attach, send
     'brief-attach': () => { Object.assign(S.ui, { modal: 'attach', attq: '', attSel: S.ui.brief.files.slice(), errs: {} }); },
     'att-tog': (el) => { const id = el.dataset.id, l = S.ui.attSel, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); say(l.length ? `${plural(l.length, 'file')} picked` : 'None picked'); },
     'att-save': () => { S.ui.brief.files = S.ui.attSel.slice(); say(S.ui.brief.files.length ? `${plural(S.ui.brief.files.length, 'file')} attached` : 'Nothing attached'); S.ui.modal = null; S.ui.focus = '[data-act="brief-attach"]'; },
@@ -1895,9 +1930,19 @@
       if (S.ui.errs.bneed || S.ui.errs.bstudio) return;
       b.state = 'sending';
       clearTimeout(T.brief);
-      T.brief = setTimeout(() => { b.state = 'sent'; anim.add('brief'); if (!S.ui.modal && (lost() || document.activeElement.closest('.brief'))) S.ui.focus = '#brief-h'; render(); }, 1200);   // not if someone moved on, say into search
+      // sent: it becomes a ticket, the form empties, and the panel shows the tickets (a toast if the panel was closed)
+      T.brief = setTimeout(() => {
+        S.tickets.unshift({ id: 'tk-' + Date.now(), text: b.text.trim(), more: b.more.trim(), studio: b.studio, files: b.files.length, at: Date.now(), status: 'sent' });
+        S.ui.brief = newBrief();
+        if (S.ui.hub && route().name === 'home') {
+          const here = !S.ui.modal && (lost() || document.activeElement.closest('#hub'));   // not if someone moved on, say into search
+          Object.assign(S.ui, { hub: 'tickets', sent: b.studio });
+          anim.add('brief');
+          if (here) S.ui.focus = '#sent-h';
+        } else toast(`Brief sent to ${studioName(b.studio)}`);
+        render();
+      }, 1200);
     },
-    'brief-again': () => { S.ui.brief = newBrief(); S.ui.focus = '#in-bneed'; },
     'rule-new': () => { Object.assign(S.ui, { modal: 'rule', menu: null, errs: {}, rname: '', rtext: '', rapp: 'all' }); },
     'rule-save': () => {
       const name = S.ui.rname.trim(), text = S.ui.rtext.trim();
@@ -2074,10 +2119,18 @@
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && S.user && S.ready) { e.preventDefault(); if (!S.ui.modal) { ACT['search-open'](); render(); } return; }
     if (e.key === 'Enter' && e.target.dataset && e.target.dataset.enter) { e.preventDefault(); if (ACT[e.target.dataset.enter](e.target, e) !== false) render(); return; }
+    // tabs: the arrow keys, Home and End move along them
+    const tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (tab && ['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
+      const ts = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')], i = ts.indexOf(tab);
+      const to = ts[e.key === 'Home' ? 0 : e.key === 'End' ? ts.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + ts.length) % ts.length];
+      e.preventDefault(); to.focus(); to.click(); return;
+    }
     if (e.key === 'Escape') {
       if (S.ui.modal) return closeModal();
       if (S.ui.menu) { S.ui.menu = null; return render(); }
       if (r.name === 'f' && r.b) return closeFile();
+      if (r.name === 'home' && S.ui.hub) return closeHub();
       return;
     }
     if (typing || S.ui.modal) return;

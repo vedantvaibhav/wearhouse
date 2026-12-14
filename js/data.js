@@ -79,6 +79,12 @@ WH.STUDIOS = [
   { id: 'sloosh', name: 'Sloosh', does: 'AI pictures and video' },
 ];
 
+/* Briefs already sent to a studio: the Tickets tab in the ShopOS panel. `days`: how long ago. */
+WH.TICKETS = [
+  { id: 'tk-2', text: 'Ads for the weekend combo', studio: 'crafeed', files: 1, days: 1, status: 'sent' },
+  { id: 'tk-1', text: 'Photos of the three new summer pizzas', studio: 'ktlg', files: 2, days: 4, status: 'reply', reply: 'KTLG sent a shoot plan for Tuesday.' },
+];
+
 /* What onboarding reads, in order, and which folders each source fills. */
 WH.SOURCES = [
   { id: 'website', name: 'Website', icon: 'globe', field: 'website', fills: { 'brand-kit': 15, images: 14, playbook: 5 } },
