@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warehouse by ShopOS: a home for everything your brand knows</title>
+  <meta name="description" content="Warehouse keeps your brand kit, pictures, ads and rules on nine shelves. Claude reads them before it makes anything.">
+  <meta name="theme-color" content="#f4f2f4">
+  <meta property="og:title" content="Warehouse by ShopOS">
+  <meta property="og:description" content="A home for everything your brand knows.">
+  <meta property="og:image" content="/landing/img/ui-home-1600.webp">
+  <link rel="icon" href="/assets/brand/favicon-light.svg?v=bw" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/assets/brand/favicon-dark.svg?v=bw" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/landing/img/ui-home-1600.webp" imagesrcset="/landing/img/ui-home-800.webp 800w, /landing/img/ui-home-1600.webp 1600w" imagesizes="(min-width: 1100px) 1040px, 100vw">
+  <!-- The Warehouse app's own design system: tokens, components, colours, then the app's shelf and sleeve styles -->
+  <link rel="stylesheet" href="/css/tokens.css?v=132">
+  <link rel="stylesheet" href="/css/components.css?v=132">
+  <link rel="stylesheet" href="/css/linear.css?v=132">
+  <link rel="stylesheet" href="/css/app.css?v=154">
+  <link rel="stylesheet" href="/landing/landing.css?v=1">
+  <script>(function(){var d=document.documentElement;if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if('IntersectionObserver' in window)d.classList.add('lp-motion');try{if(!sessionStorage.getItem('lp-intro'))d.classList.add('lp-intro')}catch(e){}})()</script>
+</head>
+<body>
+<a class="lp-skip" href="#main">Skip to content</a>
+
+<header class="lp-nav" data-nav>
+  <div class="lp-nav__bar">
+    <a class="lp-nav__brand" href="/landing" aria-label="Warehouse by ShopOS, top of the page">
+      <img src="/assets/brand/logo-ink.svg" alt="ShopOS" width="76" height="20">
+      <span class="lp-nav__name">Warehouse</span>
+    </a>
+    <nav class="lp-nav__links" aria-label="Sections">
+      <a href="#shelves">Shelves</a>
+      <a href="#loop">How it works</a>
+      <a href="#day-one">Day one</a>
+    </nav>
+    <a class="ds-btn ds-btn--primary ds-btn--sm" href="/">Open the Warehouse</a>
+  </div>
+</header>
+
+<main id="main" class="lp">
+
+  <!-- 1 · Hero -->
+  <section class="lp-hero" aria-labelledby="hero-h">
+    <div class="lp-col lp-hero__text">
+      <p class="lp-eyebrow lp-in" style="--d:0">Warehouse by ShopOS</p>
+      <h1 id="hero-h" class="lp-h1 lp-in" style="--d:1">A home for everything your brand knows.</h1>
+      <p class="lp-lead lp-in" style="--d:2">Your logos, pictures, ads and rules sit on nine shelves. Claude reads them before it makes anything.</p>
+      <div class="lp-acts lp-in" style="--d:3">
+        <a class="ds-btn ds-btn--primary ds-btn--lg" href="/">Open the Warehouse</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="#loop">See how it works</a>
+      </div>
+    </div>
+    <figure class="lp-col lp-hero__media lp-in" style="--d:4">
+      <div class="lp-frame lp-frame--pearl">
+        <img src="/landing/img/ui-home-1600.webp" srcset="/landing/img/ui-home-800.webp 800w, /landing/img/ui-home-1600.webp 1600w" sizes="(min-width: 1100px) 1040px, 100vw" width="1600" height="911" alt="The Warehouse home screen for Olio Pizza: folders stand on white shelves under a search bar." fetchpriority="high">
+      </div>
+    </figure>
+  </section>
+
+  <!-- 3 · The shelves (brand.ai's scroll stage, as the Warehouse wall) -->
+  <section id="shelves" class="lp-sec lp-shelves" aria-labelledby="shelves-h" data-reveal>
+    <div class="lp-col lp-head lp-head--c">
+      <p class="lp-eyebrow" data-stagger>Nine shelves</p>
+      <h2 id="shelves-h" class="lp-h2" data-stagger>Every brand gets the same nine shelves.</h2>
+      <p class="lp-lead" data-stagger>One home per brand. Each shelf holds one kind of thing, so Claude always knows where to look.</p>
+    </div>
+    <div class="lp-wall" role="img" aria-label="Nine folders on shelves: Brand kit, Images, Videos, Voice, Ads, Category, Inspiration, Learnings and Playbook.">
+      <div class="shelves lp-shelf-set" data-shelves></div>
+    </div>
+  </section>
+
+  <!-- 4 · Thesis -->
+  <section class="lp-sec lp-thesis" aria-label="Why it exists" data-reveal>
+    <p class="lp-col lp-statement" data-stagger><span>AI forgets your brand every time you ask.</span> Warehouse is the memory it reads first.</p>
+  </section>
+
+  <!-- 5 · The loop (media left) -->
+  <section id="loop" class="lp-sec lp-split" aria-labelledby="loop-h" data-reveal>
+    <div class="lp-col">
+      <div class="lp-head">
+        <p class="lp-eyebrow" data-stagger>How it works</p>
+        <h2 id="loop-h" class="lp-h2" data-stagger>Every task starts and ends at the Warehouse.</h2>
+      </div>
+      <div class="lp-split__row" data-tabs>
+        <div class="lp-split__media" data-stagger>
+          <div class="lp-pane is-on" id="loop-p1" role="tabpanel" aria-labelledby="loop-t1">
+            <div class="lp-frame"><img src="/landing/img/ui-kit-1600.webp" srcset="/landing/img/ui-kit-800.webp 800w, /landing/img/ui-kit-1600.webp 1600w" sizes="(min-width: 900px) 520px, 100vw" width="1600" height="911" alt="Olio Pizza's brand kit in the Warehouse: logos, menus and colours." loading="lazy"></div>
+          </div>
+          <div class="lp-pane" id="loop-p2" role="tabpanel" aria-labelledby="loop-t2" hidden>
+            <div class="lp-board lp-board--grid">
+              <img src="/landing/img/ad-weekend-2-for-699.webp" width="480" height="480" alt="Weekend offer ad: two pizzas for 699." loading="lazy">
+              <img src="/landing/img/ad-burrata-special.webp" width="480" height="480" alt="Burrata special ad." loading="lazy">
+              <img src="/landing/img/ad-late-night-delivery.webp" width="480" height="480" alt="Late night delivery ad." loading="lazy">
+              <img src="/landing/img/ad-family-box.webp" width="480" height="480" alt="Family box ad." loading="lazy">
+            </div>
+          </div>
+          <div class="lp-pane" id="loop-p3" role="tabpanel" aria-labelledby="loop-t3" hidden>
+            <div class="lp-board"><div class="lp-card" data-learnings></div></div>
+          </div>
+        </div>
+        <div class="lp-list" role="tablist" aria-orientation="vertical" aria-label="The loop" data-stagger>
+          <button class="lp-item" role="tab" id="loop-t1" aria-controls="loop-p1" aria-selected="true"><span class="lp-item__n">1</span><span class="lp-item__t">Start at Warehouse</span><span class="lp-item__d">Claude reads your brand kit, voice and rules before it writes a word.</span></button>
+          <button class="lp-item" role="tab" id="loop-t2" aria-controls="loop-p2" aria-selected="false" tabindex="-1"><span class="lp-item__n">2</span><span class="lp-item__t">Make with Sloosh</span><span class="lp-item__d">Sloosh makes the images, videos and ads, on brand from the first draft.</span></button>
+          <button class="lp-item" role="tab" id="loop-t3" aria-controls="loop-p3" aria-selected="false" tabindex="-1"><span class="lp-item__n">3</span><span class="lp-item__t">Teach it back</span><span class="lp-item__d">Each night, what your team changed becomes a new rule. Review each one first, or let them save.</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Day one (mirrored: media right) -->
+  <section id="day-one" class="lp-sec lp-split lp-split--flip" aria-labelledby="day-h" data-reveal>
+    <div class="lp-col">
+      <div class="lp-head">
+        <p class="lp-eyebrow" data-stagger>Day one</p>
+        <h2 id="day-h" class="lp-h2" data-stagger>Connect once. It fills itself.</h2>
+      </div>
+      <div class="lp-split__row" data-tabs>
+        <div class="lp-split__media" data-stagger>
+          <div class="lp-pane is-on" id="day-p1" role="tabpanel" aria-labelledby="day-t1">
+            <div class="lp-board"><div class="lp-card" data-sources></div></div>
+          </div>
+          <div class="lp-pane" id="day-p2" role="tabpanel" aria-labelledby="day-t2" hidden>
+            <div class="lp-board"><div class="lp-card lp-card--doc" data-design></div></div>
+          </div>
+          <div class="lp-pane" id="day-p3" role="tabpanel" aria-labelledby="day-t3" hidden>
+            <div class="lp-frame"><video src="/assets/olio/site-recording.mp4" poster="/landing/img/site-recording.webp" muted loop playsinline preload="none" width="960" height="600" aria-label="A screen recording scrolling through Olio Pizza's website."></video></div>
+          </div>
+        </div>
+        <div class="lp-list" role="tablist" aria-orientation="vertical" aria-label="Day one" data-stagger>
+          <button class="lp-item" role="tab" id="day-t1" aria-controls="day-p1" aria-selected="true"><span class="lp-item__n">1</span><span class="lp-item__t">Import your sources</span><span class="lp-item__d">Connect your website, Instagram, Meta ads and YouTube. The Warehouse sorts what it finds onto the shelves.</span></button>
+          <button class="lp-item" role="tab" id="day-t2" aria-controls="day-p2" aria-selected="false" tabindex="-1"><span class="lp-item__n">2</span><span class="lp-item__t">A DESIGN.md, written for you</span><span class="lp-item__d">Your colours, type and rules in one file that any AI can read. Made from your brand kit.</span></button>
+          <button class="lp-item" role="tab" id="day-t3" aria-controls="day-p3" aria-selected="false" tabindex="-1"><span class="lp-item__n">3</span><span class="lp-item__t">Your website, recorded</span><span class="lp-item__d">Screen recordings and screenshots of your site, ready for Claude to look at.</span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · On the shelves (brand.ai's use-case library) -->
+  <section class="lp-sec lp-lib" aria-labelledby="lib-h" data-reveal>
+    <div class="lp-col">
+      <div class="lp-head lp-head--c">
+        <p class="lp-eyebrow" data-stagger>On the shelves</p>
+        <h2 id="lib-h" class="lp-h2" data-stagger>A look inside Olio Pizza's Warehouse.</h2>
+      </div>
+      <div class="lp-lib__body" data-stagger data-lib></div>
+    </div>
+  </section>
+
+  <!-- 8 · Curefoods (brand.ai's testimonials, without invented quotes) -->
+  <section class="lp-sec lp-live" aria-labelledby="live-h" data-reveal>
+    <div class="lp-col">
+      <div class="lp-head lp-head--c">
+        <p class="lp-eyebrow" data-stagger><span class="ds-badge ds-badge--success ds-badge--md"><span class="ds-badge__dot"></span>Live</span></p>
+        <h2 id="live-h" class="lp-h2 lp-h2--xl" data-stagger>Curefoods is our first design partner.</h2>
+        <p class="lp-lead" data-stagger>Olio Pizza, one of their brands, has the first Warehouse. Open it and look around.</p>
+        <div class="lp-acts" data-stagger><a class="ds-btn ds-btn--secondary ds-btn--lg" href="/">Open Olio's Warehouse</a></div>
+      </div>
+      <div class="lp-trio" data-stagger>
+        <img src="/landing/img/img-storefront-night.webp" width="480" height="480" alt="An Olio Pizza store at night." loading="lazy">
+        <img src="/landing/img/img-dough-toss.webp" width="480" height="480" alt="A chef tossing pizza dough." loading="lazy">
+        <img src="/landing/img/img-slice-in-hand.webp" width="480" height="480" alt="A slice of pizza in hand." loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · Three workshops (brand.ai's news grid) -->
+  <section class="lp-sec lp-steps" aria-labelledby="steps-h" data-reveal>
+    <div class="lp-col">
+      <div class="lp-head">
+        <p class="lp-eyebrow" data-stagger>Getting started</p>
+        <h2 id="steps-h" class="lp-h2" data-stagger>Live in three workshops.</h2>
+      </div>
+      <ol class="lp-grid3">
+        <li class="lp-step" data-stagger>
+          <div class="lp-step__img lp-step__img--mark" data-mark="m-claude" aria-hidden="true"></div>
+          <p class="lp-step__n">Workshop 1</p>
+          <h3 class="lp-h3">Install the plugin</h3>
+          <p class="lp-p">Add Sloosh to Claude. It brings the Warehouse with it.</p>
+        </li>
+        <li class="lp-step" data-stagger>
+          <div class="lp-step__img lp-step__img--wide"><img src="/landing/img/site-home.webp" width="960" height="600" alt="" loading="lazy"></div>
+          <p class="lp-step__n">Workshop 2</p>
+          <h3 class="lp-h3">Scrape the brand</h3>
+          <p class="lp-p">Your site and socials land on the shelves, sorted.</p>
+        </li>
+        <li class="lp-step" data-stagger>
+          <div class="lp-step__img"><img src="/landing/img/ad-new-store-launch.webp" width="480" height="480" alt="" loading="lazy"></div>
+          <p class="lp-step__n">Workshop 3</p>
+          <h3 class="lp-h3">Make the first flyer</h3>
+          <p class="lp-p">You leave with a flyer, and a Warehouse that remembers how it was made.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10 · Closing call to action -->
+  <section class="lp-sec lp-end" aria-labelledby="end-h" data-reveal>
+    <div class="lp-col lp-head lp-head--c">
+      <span class="lp-tile" data-stagger aria-hidden="true"><img src="/assets/brand/favicon-dark.svg?v=bw" alt="" width="56" height="56"></span>
+      <h2 id="end-h" class="lp-h2 lp-h2--xl" data-stagger>Give your brand a home.</h2>
+      <p class="lp-lead" data-stagger>Open the Warehouse and look around.</p>
+      <div class="lp-acts" data-stagger><a class="ds-btn ds-btn--primary ds-btn--lg" href="/">Open the Warehouse</a></div>
+    </div>
+  </section>
+</main>
+
+<!-- 11 · Footer, revealed as the page scrolls off it -->
+<footer class="lp-foot">
+  <div class="lp-col lp-foot__in">
+    <img src="/assets/brand/logo-ink.svg" alt="ShopOS" width="92" height="24">
+    <p class="lp-p">Warehouse is made by ShopOS.</p>
+    <nav class="lp-foot__links" aria-label="Footer">
+      <a href="/">Open the Warehouse</a>
+      <a href="https://shopos.ai" rel="noopener">ShopOS</a>
+    </nav>
+    <p class="lp-foot__c">© 2026 ShopOS</p>
+  </div>
+</footer>
+
+<script src="/js/icons.js?v=132" defer></script>
+<script src="/js/data.js?v=137" defer></script>
+<script src="/js/covers.js?v=132" defer></script>
+<script src="/js/marks.js?v=1" defer></script>
+<script src="/js/art.js?v=1" defer></script>
+<script src="/landing/landing.js?v=1" defer></script>
+</body>
+</html>

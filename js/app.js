@@ -14,16 +14,7 @@
   // The logos of the services Warehouse reads from or connects to, in their own colours. Keys start
   // with `m-` and work anywhere an icon does. Meta's and OpenAI's shapes are from Simple Icons 16.40.0
   // (CC0, simpleicons.org); the others are drawn to the brands' published marks.
-  const MARK = {
-    'm-google': '<svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2c-2 1.5-4.5 2.4-7.2 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>',
-    'm-instagram': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="wh-ig" cx="28%" cy="108%" r="140%"><stop offset="0" stop-color="#fdf497"/><stop offset=".08" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".62" stop-color="#d6249f"/><stop offset=".92" stop-color="#285aeb"/></radialGradient></defs><rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#wh-ig)"/><rect x="5.6" y="5.6" width="12.8" height="12.8" rx="3.9" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.05" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.15" cy="7.85" r="1" fill="#fff"/></svg>',
-    'm-youtube': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF0000" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8z"/><path fill="#fff" d="M9.6 15.6 15.8 12 9.6 8.4z"/></svg>',
-    'm-meta': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>',
-    'm-claude': `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.3" stroke-linecap="round">${[10.4, 7.6, 9.4, 8, 10.8, 7.2, 9.8, 8.4, 10.2, 7.4, 9, 8.2].map((r, k) => { const a = (k * 30 - 90) * Math.PI / 180; return `<path d="M12 12L${(12 + Math.cos(a) * r).toFixed(2)} ${(12 + Math.sin(a) * r).toFixed(2)}"/>`; }).join('')}</g></svg>`,
-    'm-chatgpt': '<svg class="mark mark--ink" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>',
-    'm-figma': '<svg class="mark" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>',
-    'm-notion': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="18" height="19" rx="3.2" fill="#fff" stroke="#111" stroke-width="1.7"/><path d="M8.6 16.6V7.6l6.8 8.9V7.4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  };
+  const MARK = window.WH_MARK;   // brand logos: js/marks.js, shared with the landing page
   // icons this app needs that the icon set does not have, built the same way (so they animate the same way)
   const MORE = {
     folder: '<svg class="ds-icon" data-icon="folder" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" pathLength="1"/></g></svg>',
@@ -313,29 +304,7 @@
 
   /* ================= pictures: sleeves and thumbnails ================= */
   // A folder's sleeve. All are built one way: the folder's object as a mosaic of memory cells, in
-  // Airbnb's colours (WH.INK). A full cell is a square, some with a hole punched in them; a cell on the
-  // object's edge is an outline; the empty ones are faint dots with a few stray marks among them.
-  const ART = {};
-  function coverArt(f) {
-    if (ART[f.id]) return ART[f.id];
-    const rows = (window.WH_COVERS || {})[f.art || f.id] || [];   // a newer folder can borrow an older folder's picture (f.art)
-    const N = rows[0] ? rows[0].length : 44, FOOT = 5, top = N - FOOT - rows.length;   // the last rows stay clear for the caption
-    const bg = WH.INK[f.ground], ink = WH.INK[f.ink], faint = f.ground === 'C' ? WH.INK.D : '#fff';
-    const sq = {}, ring = {}, hole = [], stray = [];
-    rows.forEach((row, r) => [...row].forEach((ch, c) => {
-      const x = c, y = top + r, k = ch.toUpperCase(), n = (c * 31 + r * 17 + c * r) % 23;
-      if (ch === '.') { if (n === 0 && r > 2 && (c * 7 + r * 3) % 4 === 0) stray.push(`M${x + .28} ${y + .28}l.44 .44M${x + .72} ${y + .28}l-.44 .44`); return; }
-      if (ch === k) { (sq[k] = sq[k] || []).push(`M${x + .07} ${y + .07}h.86v.86h-.86z`); if (n % 5 < 2) hole.push(`M${x + .5} ${y + .5}h.01`); }
-      else (ring[k] = ring[k] || []).push(`M${x + .17} ${y + .17}h.66v.66h-.66z`);
-    }));
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${N} ${N}"><defs><pattern id="c" width="1" height="1" patternUnits="userSpaceOnUse"><circle cx=".5" cy=".5" r=".07" fill="${faint}" opacity=".4"/></pattern></defs>
-      <rect width="${N}" height="${N}" fill="${bg}"/><rect width="${N}" height="${N - FOOT}" fill="url(#c)"/>
-      <path d="${stray.join('')}" stroke="${ink}" stroke-width=".11" stroke-linecap="round" fill="none" opacity=".8"/>
-      ${Object.keys(sq).map((k) => `<path d="${sq[k].join('')}" fill="${WH.INK[k]}"/>`).join('')}
-      ${Object.keys(ring).map((k) => `<path d="${ring[k].join('')}" fill="${bg}" stroke="${WH.INK[k]}" stroke-width=".14"/>`).join('')}
-      <path d="${hole.join('')}" stroke="${bg}" stroke-width=".3" stroke-linecap="round" fill="none"/></svg>`;
-    return (ART[f.id] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
-  }
+  const coverArt = window.WH_ART;   // the sleeve pictures: js/art.js, shared with the landing page
   function cover(f, vt) {
     const no = String(WH.FOLDERS.indexOf(f) + 1).padStart(2, '0');
     return `<span class="cover" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m"><i>${no}</i><i class="cover__lead"></i><i>${plural(filesIn(f.id).length, 'file')}</i></span></span>`;
