@@ -150,12 +150,12 @@
   // Stacks: folders that share one sleeve on the wall and one page, with a tab for each
   const STACKS = [
     { id: 'outside', of: ['reviews', 'competitors'], ground: 'T', ink: 'W', art: 'voice', name: 'Reviews and competitors', inside: 'What people say and post' },
-    { id: 'toolkit', of: SHOP_FOLDERS.map((x) => x.id), dark: true, ground: 'D', ink: 'W', art: 'skills', name: 'Toolkit', inside: 'Skills, routines and more' },
+    { id: 'toolkit', of: SHOP_FOLDERS.map((x) => x.id), dark: true, one: 'item', ground: 'D', ink: 'W', art: 'skills', name: 'Toolkit', inside: 'Skills, routines and more' },
   ];
   const stackOf = (id) => STACKS.find((st) => st.of.includes(id));
   const filesOf = (f) => (f.of ? f.of.flatMap((id) => filesIn(id)) : filesIn(f.id));
   // The wall: the brand's folders in order, a stack where its first folder was, Toolkit last
-  const WALL = [...BRAND_FOLDERS.map((f) => (stackOf(f.id) ? (stackOf(f.id).of[0] === f.id ? stackOf(f.id) : null) : f)).filter(Boolean), STACKS[1]];
+  const WALL = [...BRAND_FOLDERS.flatMap((f) => { const st = stackOf(f.id); return !st ? [f] : st.of[0] === f.id ? [st] : []; }), STACKS.find((st) => st.id === 'toolkit')];
   const count = (f, n) => (f.one ? plural(n, f.one) : plural(n, 'file'));
   // When a routine runs: its days (0 is Sunday) and hour. Last and next are worked out from now.
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -241,7 +241,7 @@
     const r = route();
     const to = guard(r);
     if (to) { location.replace('#' + to); return; }
-    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : stackOf(r.a) ? stackOf(r.a).id : r.a}`;   // a stack's tabs are one page too   // Settings is one place: its tabs do not re-enter it
+    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : (stackOf(r.a) || { id: r.a }).id}`;   // Settings, and a stack's tabs, are one place: their tabs do not re-enter it
     const fresh = key !== S.ui.key;
     if (fresh) { S.ui.key = key; enter(r); }
     const stage = r.name === 'signin' || r.name === 'setup' ? r.name : '';
@@ -454,7 +454,7 @@
   }
   function cover(f, vt) {
     const no = String(WALL.indexOf(f) + 1 || WH.FOLDERS.indexOf(f) + 1).padStart(2, '0');
-    return `<span class="cover${f.by || f.dark ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${f.of ? plural(filesOf(f).length, f.dark ? 'item' : 'file') : count(f, filesIn(f.id).length)}</i></span></span>`;
+    return `<span class="cover${f.by || f.dark ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${count(f, filesOf(f).length)}</i></span></span>`;
   }
   // Grids and rows use the small copy of a picture (assets/olio/s); the drawer asks for the big one.
   const small = (src) => (src.startsWith('assets/olio/') ? src.replace('assets/olio/', 'assets/olio/s/') : src);
@@ -742,7 +742,7 @@
     let i = 0;
     const row = (it) => {
       const k = i++, on = k === sel, id = `pal-o${k}`;
-      if (it.f) return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${cover(it.f)}</span><span class="pal__text"><span class="pal__n">${hl(it.f.name, q)}</span><span class="pal__m">${it.f.of ? h(it.f.of.map((id) => folder(id).name).join(', ')) : stackOf(it.f.id) ? `Folder in ${h(stackOf(it.f.id).name)}` : 'Folder'}</span></span><span class="pal__end">${it.f.of ? plural(filesOf(it.f).length, it.f.dark ? 'item' : 'file') : count(it.f, filesIn(it.f.id).length)}</span></a>`;
+      if (it.f) return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${cover(it.f)}</span><span class="pal__text"><span class="pal__n">${hl(it.f.name, q)}</span><span class="pal__m">${it.f.of ? h(it.f.of.map((id) => folder(id).name).join(', ')) : stackOf(it.f.id) ? `Folder in ${h(stackOf(it.f.id).name)}` : 'Folder'}</span></span><span class="pal__end">${count(it.f, filesOf(it.f).length)}</span></a>`;
       return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${thumb(it.x)}</span><span class="pal__text"><span class="pal__n">${hl(it.x.name, q)}</span><span class="pal__m">${KIND[it.x.kind]}${it.x.desc ? ' · ' + h(it.x.desc) : ''}</span></span></a>`;
     };
     const groups = res.groups.map((g, gi) => `<div class="pal__grp" role="group" aria-labelledby="pal-g${gi}"><div class="pal__h" id="pal-g${gi}">${g.f ? h(g.f.name) : q ? 'Folders' : 'Jump to a folder'}</div>${g.items.map(row).join('')}${g.more > 0 ? `<p class="pal__more">and ${plural(g.more, 'more')}</p>` : ''}</div>`).join('');
@@ -750,7 +750,7 @@
     let pv;
     if (cur.f) {
       const fs = filesOf(cur.f); const newest = fs.reduce((a, x) => (x.added > a ? x.added : a), 0);
-      pv = `<span class="pal__pic pal__pic--cv">${cover(cur.f)}</span><b class="pal__pvn">${h(cur.f.name)}</b><p class="pal__pvs">${h(cur.f.blurb || cur.f.inside)}</p>${dl([[cur.f.one || cur.f.dark ? 'Items' : 'Files', fs.length], fs.length ? ['Last added', ago(newest)] : null])}`;
+      pv = `<span class="pal__pic pal__pic--cv">${cover(cur.f)}</span><b class="pal__pvn">${h(cur.f.name)}</b><p class="pal__pvs">${h(cur.f.blurb || cur.f.inside)}</p>${dl([[cur.f.one ? 'Items' : 'Files', fs.length], fs.length ? ['Last added', ago(newest)] : null])}`;
     } else {
       const x = cur.x;
       pv = `<span class="pal__pic">${thumb(x, true)}</span><b class="pal__pvn">${h(x.name)}</b>${x.desc ? `<p class="pal__pvs">${h(x.desc)}</p>` : ''}${dl([['Folder', h(folder(x.folder).name)], ['Kind', KIND[x.kind]], shopOf(x.folder) ? null : ['Size', h(x.size)], ['Added', ago(x.added)]])}`;
@@ -798,7 +798,7 @@
   /* ================= overview: the wall ================= */
   function sleeve(f, i) {
     const fs = filesOf(f), to = f.of ? f.of[0] : f.id;   // a stack opens on its first tab
-    return `<a class="sleeve" href="#/f/${to}" data-act="open-folder" data-id="${to}" style="--i:${i}" aria-label="${h(f.name)}: ${f.of ? `${h(f.inside)}, ${plural(fs.length, f.dark ? 'item' : 'file')}` : count(f, fs.length)}">
+    return `<a class="sleeve" href="#/f/${to}" data-act="open-folder" data-id="${to}" style="--i:${i}" aria-label="${h(f.name)}: ${f.of ? `${h(f.inside)}, ` : ''}${count(f, fs.length)}">
       ${cover(f, S.ui.morph === to)}
       <span class="sleeve__pill">${fs.length ? 'Open' : f.add || 'Add the first file'}${ic('right')}</span></a>`;
   }
@@ -856,13 +856,13 @@
     return `${note}<ul class="tickets" aria-label="Briefs you sent">${S.tickets.map((t, i) => `<li class="ticket${i === 0 && s ? A('brief', ' is-new') : ''}">
         <div class="ticket__top"><b class="ticket__t">${h(t.text)}</b><span class="ds-badge ${TICKET[t.status][1]}">${TICKET[t.status][0]}</span></div>
         <p class="ticket__m">${h(studioName(t.studio))} · ${ago(t.at)}${t.files ? ` · ${plural(t.files, 'file')}` : ''}</p>
-        ${t.reply ? `<p class="ticket__r">${h(t.reply)}</p>` : ''}</li>`).join('')}</ul>${write}`;
+        ${t.more ? `<p class="ticket__m">${h(t.more)}</p>` : ''}${t.reply ? `<p class="ticket__r">${h(t.reply)}</p>` : ''}</li>`).join('')}</ul>${write}`;
   }
   // What ShopOS set up beside the Warehouse: skills, routines, workflows, and the dashboard
   function setupTab() {
-    const d = mainDash(), n = (f) => filesIn(f.id).length;
+    const d = mainDash();
     return `<div class="nextcard__head"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h3>Your Warehouse is set up</h3><p>ShopOS has also set up your skills, routines and workflows. And here is your dashboard.</p></div></div>
-      <ul class="nextcard__list">${['skills', 'routines', 'workflows'].map(folder).map((f) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${n(f) ? `${count(f, n(f))} ready` : 'None yet'}</span></span>${ic('right')}</a></li>`).join('')}</ul>
+      <ul class="nextcard__list">${['skills', 'routines', 'workflows'].map(folder).map((f, _, __, n = filesIn(f.id).length) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${n ? `${count(f, n)} ready` : 'None yet'}</span></span>${ic('right')}</a></li>`).join('')}</ul>
       ${d ? btn('Open your dashboard', { kind: 'primary', size: 'lg', act: 'dash-open', after: 'out', cls: 'hub__dash', attrs: `aria-label="Open your dashboard: ${h(d.name)}, in ${h(d.tool)}"` }) : btn('Add your dashboard', { kind: 'primary', size: 'lg', act: 'nav', id: '/f/dashboards', icon: 'plus', cls: 'hub__dash' })}`;
   }
   function viewHome() {
@@ -1380,11 +1380,10 @@
       const tag = (o) => (o.of ? '' : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
       const inGrp = (o, g) => filesIn(o.id).filter((x) => groupOf(x) === g);
       const tree = WALL.map((o) => {
-        const kids = o.of ? o.of.map((id) => [id, folder(id).name, filesIn(id).length]) : GROUPS[o.id] && GROUPS[o.id].map(([g, n]) => [`${o.id}:${g}`, n, inGrp(o, g).length]);
-        const open = S.ui.rdmOpen === o.id && kids;   // one open at a time; its chevron opens and closes it
+        const kids = !!(o.of || GROUPS[o.id]), open = S.ui.rdmOpen === o.id && kids;   // one open at a time; its chevron opens and closes it
         const chev = kids ? `<span class="rdm__chev${open ? ' is-open' : ''}" data-act="rdm-tog" data-id="${o.id}" title="${open ? 'Close' : 'Open'} ${h(o.name)}">${ic('chevl')}</span>` : '<span class="rdm__chev"></span>';
         return row(o.id, '', `${chev}${ic('folder')}<span>${h(o.name)}</span>${tag(o)}<b class="rdm__n num">${filesOf(o).length}</b>`)
-          + (open ? `<div class="rdm__kids${A('rdm-tree', ' is-in')}">${kids.map(([id, n, c]) => row(id, 'rdm__item--sub', `${ic('folder')}<span>${h(n)}</span><b class="rdm__n num">${c}</b>`)).join('')}</div>` : '');
+          + (open ? `<div class="rdm__kids${A('rdm-tree', ' is-in')}">${(o.of ? o.of.map((id) => [id, folder(id).name, filesIn(id).length]) : GROUPS[o.id].map(([g, n]) => [`${o.id}:${g}`, n, inGrp(o, g).length])).map(([id, n, c]) => row(id, 'rdm__item--sub', `${ic('folder')}<span>${h(n)}</span><b class="rdm__n num">${c}</b>`)).join('')}</div>` : '');
       }).join('');
       const nav = `<nav class="rdm__nav" role="tablist" aria-orientation="vertical" aria-label="README sections"><p class="rdm__lbl">Warehouse</p>${row('all', '', `${ic('slash')}<span>Read me first</span>`)}<p class="rdm__lbl">Folders</p>${tree}</nav>`;
       let pane;
@@ -1662,23 +1661,17 @@
     clearTimeout(T['imp-' + id]);
     T['imp-' + id] = setTimeout(() => { S.imp[id] = 'done'; anim.add('imp-' + id); render(); }, 1400);
   }
-  function closeFile() {
-    const r = route();
+  // The side panel (a file, or the ShopOS panel) slides away and the page widens (css/app.css), then it goes
+  function slideAway(done) {
     const d = $('.drawer');
-    if (!d || REDUCED.matches) return go(`/f/${r.a}`);
-    const before = tileRects();
-    document.body.classList.remove('panel-open');          // the panel slides away and the page widens (css/app.css)
-    const ms = glide(before, false) || parseFloat(getComputedStyle(d).transitionDuration) * 1000;
-    clearTimeout(T.close); T.close = setTimeout(() => go(`/f/${r.a}`), ms + 20);
-  }
-  // The ShopOS panel slides away the way a file does, then goes
-  function closeHub() {
-    const d = $('#hub');
-    const done = () => { Object.assign(S.ui, { hub: null, sent: null }); render(); };
     if (!d || REDUCED.matches) return done();
+    const before = tileRects();
     document.body.classList.remove('panel-open');
-    clearTimeout(T.close); T.close = setTimeout(done, (glide(null, false) || parseFloat(getComputedStyle(d).transitionDuration) * 1000) + 20);
+    const ms = glide(before, false) || parseFloat(getComputedStyle(d).transitionDuration) * 1000;
+    clearTimeout(T.close); T.close = setTimeout(done, ms + 20);
   }
+  const closeFile = () => { const r = route(); slideAway(() => go(`/f/${r.a}`)); };
+  const closeHub = () => slideAway(() => { Object.assign(S.ui, { hub: null, sent: null }); render(); });
   function hubTab(id) {
     if (S.ui.hub !== id) anim.add('hubtab');
     Object.assign(S.ui, { hub: id, sent: null });
@@ -2154,12 +2147,13 @@
     if (r.name === 'f' && r.b && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ACT['step-file']({ dataset: { id: e.key === 'ArrowRight' ? 1 : -1 } }); }
   });
   // Sloosh's eyes follow the pointer, the way its logo's do
-  let eyes = 0;
+  let eyes = 0, pt = null;
   document.addEventListener('pointermove', (e) => {
-    if (eyes || REDUCED.matches) return;
+    pt = e;
+    if (eyes || S.ui.hub || e.pointerType !== 'mouse' || REDUCED.matches || route().name !== 'home') return;   // only on the overview, with a mouse, when the button shows
     eyes = requestAnimationFrame(() => {
       eyes = 0; const fab = $('.hubfab'); if (!fab) return;
-      const b = fab.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+      const b = fab.getBoundingClientRect(), dx = pt.clientX - (b.left + b.width / 2), dy = pt.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
       fab.style.setProperty('--lx', (dx / d * k).toFixed(2)); fab.style.setProperty('--ly', (dy / d * k).toFixed(2));
     });
   }, { passive: true });

@@ -410,7 +410,7 @@ body.panel-open .top{margin-right:calc(var(--push) * -1);transition:margin-right
 
 /* Brand kit: line tabs under the header; colours, type and logos each get the page to themselves */
 .kit__tabs{max-width:none;margin:-4px calc(var(--pad) * -1) 28px;padding-inline:var(--pad)}
-.kit__tabs .ds-tab,.conn__tabs .ds-tab,.btabs .ds-tab{gap:6px;padding:0 2px 10px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.kit__tabs .ds-tab,.conn__tabs .ds-tab,.btabs .ds-tab,.hub__tabs .ds-tab{gap:6px;padding:0 2px 10px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
 .grp__tabs{width:max-content;max-width:100%;margin:-12px 0 24px;overflow-x:auto}   /* a folder's own tabs, inside a stack's tabs */
 .grp__tabs .ds-tab{gap:6px;font-size:var(--text-sm)}
 .kit--colours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:920px}
@@ -1211,14 +1211,12 @@ a.arow__n:hover{text-decoration:underline}
    Same sleeves, shelves, tables and drawer as the brand's own folders. What tells them apart: the sleeve is ink
    with white cells (the ShopOS logo is black and white), and a small ShopOS tag wherever they are named. */
 .cover--shop .cover__by{font-weight:var(--font-semibold)}
-.fhead__by{display:flex;align-items:center;margin-top:8px;color:var(--text-secondary)}
 .th--shop{color:var(--fg-secondary)}
 /* a ShopOS folder's table: one row per item, the columns its kind needs */
 .rtable--shop .rt__f{font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-tertiary)}
 .rtable--shop .rt__head{min-height:36px}
 .rt__main{min-width:0}
 .rt__main .rt__open{width:100%}   /* fill the cell, so a long line ends in … */
-@media (max-width:640px){.fhead__text > .fhead__by{grid-column:2 / -1;grid-row:3;margin-top:4px}}   /* on a phone the header is a grid: the ShopOS line gets its own row */
 .rt__row .ds-btn{position:relative;z-index:1}
 .rt__next{font-weight:var(--font-medium)}
 .rtable--skill .rt__row{grid-template-columns:minmax(0,1fr) 150px 36px}
@@ -1261,7 +1259,6 @@ a.arow__n:hover{text-decoration:underline}
 body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s var(--motion-duration-fast)}   /* under the panel: out of the way and out of the tab order */
 .hub__bar h2{padding-left:8px}
 .hub__tabs{flex:none;padding:0 20px;gap:20px}
-.hub__tabs .ds-tab{gap:6px}
 .hub__body{padding-top:20px}
 .hub__lede{font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary);text-wrap:pretty}
 .hub h3{font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-semibold);color:var(--text-primary)}
@@ -1345,7 +1342,7 @@ body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--mot
 .pal__esc .ds-kbd{background:var(--bg-primary)}
 .pal__esc:focus-visible{outline:none;box-shadow:var(--ring)}
 .pal__grp + .pal__grp{margin-top:6px}
-.pal__h{display:flex;align-items:center;gap:0;padding:10px 8px 4px;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-semibold);letter-spacing:0}
+.pal__h{padding:10px 8px 4px;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-semibold);letter-spacing:0}
 .pal__hint{padding:6px 8px 4px;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
 .pal__more{padding:2px 8px 6px 64px;color:var(--text-tertiary);font-size:var(--text-sm)}
 .pal__row .pal__n{font-size:var(--text-md);line-height:var(--text-md--lh)}
