@@ -148,9 +148,15 @@
   // The folders ShopOS sets up (Skills, Routines, Dashboards, Workflows): one kind of item each, added and edited one at a time
   const shopOf = (id) => { const f = folder(id); return f && f.by === 'shopos' ? f : null; };
   const BRAND_FOLDERS = WH.FOLDERS.filter((f) => !f.by), SHOP_FOLDERS = WH.FOLDERS.filter((f) => f.by);
-  // The four ShopOS folders share one sleeve on the wall and one page, with a tab for each
-  const SHOP_CARD = { id: 'shopos', by: 'shopos', ground: 'D', ink: 'W', art: 'skills', name: 'Set up for you', inside: 'Skills, routines and more' };
-  const shopFiles = () => SHOP_FOLDERS.flatMap((x) => filesIn(x.id));
+  // Stacks: folders that share one sleeve on the wall and one page, with a tab for each
+  const STACKS = [
+    { id: 'outside', of: ['reviews', 'competitors'], ground: 'T', ink: 'W', art: 'voice', name: 'Reviews and competitors', inside: 'What people say and post' },
+    { id: 'toolkit', of: SHOP_FOLDERS.map((x) => x.id), dark: true, ground: 'D', ink: 'W', art: 'skills', name: 'Toolkit', inside: 'Skills, routines and more' },
+  ];
+  const stackOf = (id) => STACKS.find((st) => st.of.includes(id));
+  const filesOf = (f) => (f.of ? f.of.flatMap((id) => filesIn(id)) : filesIn(f.id));
+  // The wall: the brand's folders in order, a stack where its first folder was, Toolkit last
+  const WALL = [...BRAND_FOLDERS.map((f) => (stackOf(f.id) ? (stackOf(f.id).of[0] === f.id ? stackOf(f.id) : null) : f)).filter(Boolean), STACKS[1]];
   const count = (f, n) => (f.one ? plural(n, f.one) : plural(n, 'file'));
   // When a routine runs: its days (0 is Sunday) and hour. Last and next are worked out from now.
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -236,7 +242,7 @@
     const r = route();
     const to = guard(r);
     if (to) { location.replace('#' + to); return; }
-    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : shopOf(r.a) ? 'shopos' : r.a}`;   // the ShopOS tabs are one page too   // Settings is one place: its tabs do not re-enter it
+    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : stackOf(r.a) ? stackOf(r.a).id : r.a}`;   // a stack's tabs are one page too   // Settings is one place: its tabs do not re-enter it
     const fresh = key !== S.ui.key;
     if (fresh) { S.ui.key = key; enter(r); }
     const stage = r.name === 'signin' || r.name === 'setup' ? r.name : '';
@@ -410,7 +416,7 @@
     } else S.ui.boot = null;
     if (r.name === 'f' && !S.seen.has(r.a)) {
       S.ui.loading = r.a;
-      if (!S.ui.hold) T.load = setTimeout(() => { (shopOf(r.a) ? SHOP_FOLDERS.map((x) => x.id) : [r.a]).forEach((id) => S.seen.add(id)); S.ui.loading = null; anim.add('grid'); render(); }, 750);
+      if (!S.ui.hold) T.load = setTimeout(() => { (stackOf(r.a) ? stackOf(r.a).of : [r.a]).forEach((id) => S.seen.add(id)); S.ui.loading = null; anim.add('grid'); render(); }, 750);
     } else { S.ui.loading = null; anim.add('grid'); }
     if (r.name === 'setup' && r.a === 'read') startRead(); else stopRead();
     S.ui.hold = false;
@@ -448,8 +454,8 @@
     return (ART[f.id] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
   }
   function cover(f, vt) {
-    const no = String(WH.FOLDERS.indexOf(f) + 1).padStart(2, '0');
-    return `<span class="cover${f.by ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${f === SHOP_CARD ? plural(shopFiles().length, 'item') : count(f, filesIn(f.id).length)}</i></span></span>`;
+    const no = String(WALL.indexOf(f) + 1 || WH.FOLDERS.indexOf(f) + 1).padStart(2, '0');
+    return `<span class="cover${f.by || f.dark ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${f.of ? plural(filesOf(f).length, f.dark ? 'item' : 'file') : count(f, filesIn(f.id).length)}</i></span></span>`;
   }
   // Grids and rows use the small copy of a picture (assets/olio/s); the drawer asks for the big one.
   const small = (src) => (src.startsWith('assets/olio/') ? src.replace('assets/olio/', 'assets/olio/s/') : src);
@@ -791,8 +797,8 @@
 
   /* ================= overview: the wall ================= */
   function sleeve(f, i) {
-    const card = f === SHOP_CARD, fs = card ? shopFiles() : filesIn(f.id), to = card ? SHOP_FOLDERS[0].id : f.id;   // the ShopOS card opens on its first tab
-    return `<a class="sleeve" href="#/f/${to}" data-act="open-folder" data-id="${to}" style="--i:${i}" aria-label="${card ? `Set up for you by ShopOS: skills, routines, dashboards and workflows, ${plural(fs.length, 'item')}` : `${h(f.name)}, ${count(f, fs.length)}`}">
+    const fs = filesOf(f), to = f.of ? f.of[0] : f.id;   // a stack opens on its first tab
+    return `<a class="sleeve" href="#/f/${to}" data-act="open-folder" data-id="${to}" style="--i:${i}" aria-label="${h(f.name)}: ${f.of ? `${h(f.inside)}, ${plural(fs.length, f.dark ? 'item' : 'file')}` : count(f, fs.length)}">
       ${cover(f, S.ui.morph === to)}
       <span class="sleeve__pill">${fs.length ? 'Open' : f.add || 'Add the first file'}${ic('right')}</span></a>`;
   }
@@ -862,9 +868,9 @@
   function viewHome() {
     if (S.ui.boot === 'loading') return `<main class="wall"><div class="boot" role="status">${pixel(WH.FOLDERS.map((x) => x.id))}<span class="boot__t shimmer">Opening ${h(S.brand.name)}’s Warehouse…</span></div></main>`;
     const per = innerWidth > 620 ? 4 : 2; // four to a shelf, two on a phone; a shorter last shelf is centred
-    // the brand's own folders, then one card for what ShopOS set up, beside Rules
-    const all = [...BRAND_FOLDERS, SHOP_CARD], rows = [];
-    for (let k = 0; k < all.length; k += per) rows.push(all.slice(k, k + per).map((f, j) => [f, k + j]));
+    // the wall: the brand's folders, Reviews and competitors as one, and the Toolkit (what ShopOS set up) last
+    const rows = [];
+    for (let k = 0; k < WALL.length; k += per) rows.push(WALL.slice(k, k + per).map((f, j) => [f, k + j]));
     const hr = new Date().getHours();
     const hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
     return `<main class="wall${A('arrive', 'is-arriving')}">
@@ -890,8 +896,8 @@
     reviews: [['review', 'Reviews'], ['report', 'Daily reports']],
   };
   const groupOf = (x) => (x.folder === 'reviews' ? x.kind : x.folder === 'images' ? (x.group === 'voice' ? 'voice' : x.kind === 'video' ? 'video' : 'image') : x.folder === 'playbook' ? x.group || 'rule' : x.kind === 'board' ? 'board' : 'ref');
-  const shopTabs = (fid) => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="Set up for you">${SHOP_FOLDERS.map((x) => `<a class="ds-tab" role="tab" aria-selected="${x.id === fid}" href="#/f/${x.id}" data-act="nav" data-id="/f/${x.id}">${h(x.name)}<span class="tab__n num">${filesIn(x.id).length}</span></a>`).join('')}</div>`;
-  const groupTabs = (fid) => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="What is in ${h(folder(fid).name)}">${[['all', 'All'], ...GROUPS[fid]].map(([id, n]) => { const c = id === 'all' ? filesIn(fid).length : filesIn(fid).filter((x) => groupOf(x) === id).length; return `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === id}" data-act="grp" data-id="${id}">${n}<span class="tab__n num">${c}</span></button>`; }).join('')}${folder(fid).process ? `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === 'proc'}" data-act="grp" data-id="proc">Processing</button>` : ''}</div>`;
+  const stackTabs = (st, fid) => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="${h(st.name)}">${st.of.map(folder).map((x) => `<a class="ds-tab" role="tab" aria-selected="${x.id === fid}" href="#/f/${x.id}" data-act="stack-tab" data-id="${x.id}">${h(x.name)}<span class="tab__n num">${filesIn(x.id).length}</span></a>`).join('')}</div>`;
+  const groupTabs = (fid, inner) => `<div class="ds-tabs ${inner ? 'ds-tabs--minimal grp__tabs' : 'ds-tabs--underline kit__tabs'}" role="tablist" aria-label="What is in ${h(folder(fid).name)}">${[['all', 'All'], ...GROUPS[fid]].map(([id, n]) => { const c = id === 'all' ? filesIn(fid).length : filesIn(fid).filter((x) => groupOf(x) === id).length; return `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === id}" data-act="grp" data-id="${id}">${n}<span class="tab__n num">${c}</span></button>`; }).join('')}${folder(fid).process ? `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === 'proc'}" data-act="grp" data-id="proc">Processing</button>` : ''}</div>`;
   function listOf(id) {
     return filesIn(id).filter((x) => !GROUPS[id] || S.ui.grp === 'all' || groupOf(x) === S.ui.grp).sort((a, b) => (S.ui.sort === 'name' ? a.name.localeCompare(b.name) : (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.added - a.added));   // a pinned file (read this first) stays at the top
   }
@@ -1215,7 +1221,7 @@
     return `<span class="glitter" aria-hidden="true">${Array.from({ length: 22 * 7 }, () => { const on = rnd() < 0.42; return `<i${on ? ` class="is-on" style="${((k) => `--c:${WH.INK[k]};--cd:${WH.INK_DARK[k]}`)(ink[Math.floor(rnd() * ink.length)])};animation-delay:-${Math.round(rnd() * 4200)}ms;animation-duration:${2600 + Math.round(rnd() * 2600)}ms"` : ''}></i>`; }).join('')}</span>`;
   }
   function viewFolder(r) {
-    const f = folder(r.a);
+    const f = folder(r.a), st = stackOf(f.id);   // a folder in a stack: the stack's name and cover, a tab for each of its folders
     const all = filesIn(f.id);
     const list = listOf(f.id);
     const loading = S.ui.loading === f.id;
@@ -1243,13 +1249,13 @@
     return `<main class="page">
       <a class="back" href="#/" data-act="home">${ic('left')}Warehouse</a>
       <div class="fhead${A('view', 'enter')}">
-        ${cover(f.by ? SHOP_CARD : f, true)}
-        <div class="fhead__text"><h1>${h(f.by ? SHOP_CARD.name : f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? `<p class="fhead__by">${shopTag}Skills, routines, dashboards and workflows</p>` : useChip(f)}</div>
+        ${cover(st || f, true)}
+        <div class="fhead__text"><h1>${h(st ? st.name : f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? '' : useChip(f)}</div>
         ${all.length || loading ? `<div class="fhead__tools"><div class="fhead__more">
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
           ${more}</div>${acts}</div>` : ''}
       </div>
-      ${f.by ? shopTabs(f.id) : f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id) : ''}
+      ${st ? stackTabs(st, f.id) : ''}${f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id, !!st) : ''}
       ${f.id === 'brand-kit' && !loading && all.length && S.ui.kit !== 'files' ? kitPanel(list, r.b) : body}
     </main>`;
   }
@@ -1586,7 +1592,7 @@
       ['No tickets yet', () => at('/', () => { inn(); S.tickets = []; S.ui.hub = 'tickets'; })],
       ['What ShopOS set up', () => at('/', () => { inn(); S.ui.hub = 'setup'; })],
     ] },
-    { id: 'shopos', name: 'Set up by ShopOS', icon: 'spark', sub: 'Skills, routines, dashboards and workflows', steps: [
+    { id: 'shopos', name: 'Toolkit', icon: 'spark', sub: 'Skills, routines, dashboards and workflows ShopOS set up', steps: [
       ['Skills', () => at('/f/skills', () => { inn(); S.seen.add('skills'); })],
       ['A skill open', () => at(`/f/skills/${WH.FILES.find((x) => x.kind === 'skill').id}`, () => { inn(); S.seen.add('skills'); })],
       ['Editing a skill', () => at('/f/skills', () => { inn(); S.seen.add('skills'); }, () => ACT['shop-edit']({ dataset: { id: WH.FILES.find((x) => x.kind === 'skill').id } }))],
@@ -1843,6 +1849,7 @@
     'step-file': (el, e) => { const r = route(); const list = listOf(r.a); const x = list[list.findIndex((y) => y.id === r.b) + Number(el.dataset.id)]; if (x) { if (e) anim.add('step'); go(`/f/${r.a}/${x.id}`); } return false; },
     kit: (el) => { S.ui.kit = el.dataset.id; anim.add('grid'); },
     grp: (el) => { S.ui.grp = el.dataset.id; anim.add('grid'); },
+    'stack-tab': (el) => { Object.assign(S.ui, { grp: 'all', menu: null }); anim.add('grid'); go(`/f/${el.dataset.id}`); return false; },
     sort: (el) => { S.ui.sort = el.dataset.id; S.ui.menu = null; anim.add('grid'); },
     'search-open': () => { Object.assign(S.ui, { modal: 'search', menu: null, search: '', sel: 0 }); },
     'pal-clear': () => { S.ui.search = ''; S.ui.sel = 0; S.ui.palKey = true; const inp = $('#pal-in'); if (inp) { inp.value = ''; inp.focus(); } },

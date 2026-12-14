@@ -411,6 +411,8 @@ body.panel-open .top{margin-right:calc(var(--push) * -1);transition:margin-right
 /* Brand kit: line tabs under the header; colours, type and logos each get the page to themselves */
 .kit__tabs{max-width:none;margin:-4px calc(var(--pad) * -1) 28px;padding-inline:var(--pad)}
 .kit__tabs .ds-tab,.conn__tabs .ds-tab,.btabs .ds-tab{gap:6px;padding:0 2px 10px;font-size:var(--text-sm);line-height:var(--text-sm--lh)}
+.grp__tabs{width:max-content;max-width:100%;margin:-12px 0 24px;overflow-x:auto}   /* a folder's own tabs, inside a stack's tabs */
+.grp__tabs .ds-tab{gap:6px;font-size:var(--text-sm)}
 .kit--colours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:920px}
 .kit--colours .swatch i{aspect-ratio:1;border-radius:var(--radius-card)}
 .kit--colours .swatch b{font-size:var(--text-md);line-height:var(--text-md--lh)}
