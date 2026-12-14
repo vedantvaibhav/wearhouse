@@ -1019,15 +1019,20 @@
     const pages = site.filter((x) => x.kind === 'image'), phone = pages.find((x) => x.device === 'phone'), desk = pages.filter((x) => x !== phone);
     const url = h(S.brand.website);
     if (!rec) return '';
-    const shot = (x, cls) => `<button type="button" class="web__shot ${cls}" data-act="open-file" data-id="${x.id}"><img src="${h(small(x.img))}" alt="" loading="lazy" decoding="async"><span>${h(x.page)}</span></button>`;
+    const chip = (t) => `<span class="web__chip">${t}</span>`;   // labels sit on the pictures, not under them
+    const shot = (x, cls, label = x.page) => `<button type="button" class="web__shot ${cls}" data-act="open-file" data-id="${x.id}" aria-label="Open the ${h(label)} screenshot"><img src="${h(small(x.img))}" alt="" loading="lazy" decoding="async">${chip(h(label))}</button>`;
     return `<div class="kit kit--web${A('grid', ' ds-appear')}">
-      <div class="kit--id"><p class="idtext">This is <b>${url}</b> as Claude and ChatGPT see it. Every read records it and screenshots each page, so they <b>watch the real site</b> before they design anything.</p><p class="xs muted">Last recorded on Dec 8 · ${h(rec.duration)} · ${pages.length} screenshots</p></div>
+      <div class="web__info">
+        <h2>The website</h2>
+        <p>Recorded and screenshotted on every read, so Claude and ChatGPT watch the real site before they design anything.</p>
+        <dl><div><dt>Site</dt><dd>${url}</dd></div><div><dt>Recorded</dt><dd>Dec 8</dd></div><div><dt>Length</dt><dd class="num">${h(rec.duration)}</dd></div><div><dt>Screenshots</dt><dd class="num">${pages.length}</dd></div></dl>
+      </div>
       <div class="web">
         <button type="button" class="web__rec" data-act="open-file" data-id="${rec.id}" aria-label="Open the recording of ${url}">
           <video src="${h(rec.src)}" poster="${h(rec.img)}" muted loop playsinline ${REDUCED.matches ? '' : 'autoplay'} preload="metadata" aria-hidden="true" tabindex="-1"></video>
-          <span class="web__bar"><span class="web__url">${ic('lock')}${url}</span><span class="web__dur">${ic('play')}${h(rec.duration)}</span></span>
+          ${chip('Web')}<span class="web__chip web__chip--end">${ic('play')}${h(rec.duration)}</span>
         </button>
-        ${phone ? shot(phone, 'web__phone') : ''}
+        ${phone ? shot(phone, 'web__phone', 'Phone') : ''}
         <div class="web__pages">${desk.map((x) => shot(x, '')).join('')}</div>
       </div>
     </div>`;
