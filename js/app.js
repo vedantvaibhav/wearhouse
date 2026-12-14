@@ -132,7 +132,6 @@
   if (S.apps.length) S.ui.conn = { tab: S.apps[0], state: 'ok' };
   const T = {};
   const studioName = (id) => (WH.STUDIOS.find((x) => x.id === id) || {}).name || '';
-  const shopTag = '<span class="ds-badge shoptag">ShopOS</span>';
   // the add and edit dialog's fields, from an item (or a blank one in a folder)
   const seFrom = (x) => ({ id: x.id || null, was: x.name || '', folder: x.folder, name: x.name || '', desc: x.desc || '', url: x.url || '', tool: x.tool || '', steps: (x.steps || []).join('\n'), day: x.sched ? (x.sched.days.length === 7 ? 'all' : String(x.sched.days[0])) : '1', h: x.sched ? String(x.sched.h) : '9' });                                   // timers
   const anim = new Set();                         // entrances to play on the next paint, then forgotten
@@ -708,12 +707,13 @@
   const hay = (x) => [x.name, KIND[x.kind], folder(x.folder).name, x.desc, x.tool, ...(x.tags || [])].filter(Boolean).join(' ').toLowerCase();
   function found() {
     const q = S.ui.search.trim().toLowerCase();
-    if (!q) return { q, groups: [{ f: null, items: WH.FOLDERS.map((f) => ({ f, href: `/f/${f.id}` })) }] };   // nothing typed: every folder, to jump to
+    const to = (f) => ({ f, href: `/f/${f.of ? f.of[0] : f.id}` });
+    if (!q) return { q, groups: [{ f: null, items: WALL.map(to) }] };   // nothing typed: the wall's cards, to jump to
     const words = q.split(/\s+/);
     const hit = (t) => words.every((w) => t.includes(w));
     const groups = [];
-    const fo = WH.FOLDERS.filter((f) => hit(`${f.name} ${f.blurb}`.toLowerCase()));
-    if (fo.length) groups.push({ f: null, items: fo.map((f) => ({ f, href: `/f/${f.id}` })) });
+    const fo = [...WALL, ...STACKS.flatMap((st) => st.of.map(folder))].filter((f) => hit(`${f.name} ${f.blurb || f.inside}`.toLowerCase()));
+    if (fo.length) groups.push({ f: null, items: fo.map(to) });
     WH.FOLDERS.forEach((f) => {
       const all = filesIn(f.id).filter((x) => hit(hay(x)));
       const items = all.sort((a, b) => b.added - a.added).slice(0, 8).map((x) => ({ x, href: `/f/${x.folder}/${x.id}` }));
@@ -734,7 +734,7 @@
   function palBody() {
     const u = S.ui;
     const res = found(), list = flat(res), q = res.q;
-    const say = q ? (list.length ? `${plural(list.length, 'result')} in ${plural(res.groups.length, 'group')}` : 'No results') : `${WH.FOLDERS.length} folders. Type to search them all.`;
+    const say = q ? (list.length ? `${plural(list.length, 'result')} in ${plural(res.groups.length, 'group')}` : 'No results') : `${WALL.length} places. Type to search every folder and file.`;
     const live = `<p class="ds-sr-only" id="pal-count">${say}</p>`;
     if (!list.length) return `${live}<div class="pal__none" role="status">${ic('search')}<b>Nothing matches “${h(u.search.trim())}”</b><span>Check the spelling, or try a folder name, a kind of file like “logo”, or a word from it.</span>${btn('Clear the search', { size: 'sm', act: 'pal-clear' })}</div>`;
     const sel = Math.max(0, Math.min(u.sel, list.length - 1));
@@ -742,15 +742,15 @@
     let i = 0;
     const row = (it) => {
       const k = i++, on = k === sel, id = `pal-o${k}`;
-      if (it.f) return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${cover(it.f)}</span><span class="pal__text"><span class="pal__n">${hl(it.f.name, q)}</span><span class="pal__m">Folder${it.f.by ? ' · Set up by ShopOS' : ''}</span></span><span class="pal__end">${count(it.f, filesIn(it.f.id).length)}</span></a>`;
+      if (it.f) return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${cover(it.f)}</span><span class="pal__text"><span class="pal__n">${hl(it.f.name, q)}</span><span class="pal__m">${it.f.of ? h(it.f.of.map((id) => folder(id).name).join(', ')) : stackOf(it.f.id) ? `Folder in ${h(stackOf(it.f.id).name)}` : 'Folder'}</span></span><span class="pal__end">${it.f.of ? plural(filesOf(it.f).length, it.f.dark ? 'item' : 'file') : count(it.f, filesIn(it.f.id).length)}</span></a>`;
       return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${thumb(it.x)}</span><span class="pal__text"><span class="pal__n">${hl(it.x.name, q)}</span><span class="pal__m">${KIND[it.x.kind]}${it.x.desc ? ' · ' + h(it.x.desc) : ''}</span></span></a>`;
     };
-    const groups = res.groups.map((g, gi) => `<div class="pal__grp" role="group" aria-labelledby="pal-g${gi}"><div class="pal__h" id="pal-g${gi}">${g.f ? `${h(g.f.name)}${g.f.by ? shopTag : ''}` : q ? 'Folders' : 'Jump to a folder'}</div>${g.items.map(row).join('')}${g.more > 0 ? `<p class="pal__more">and ${plural(g.more, 'more')}</p>` : ''}</div>`).join('');
+    const groups = res.groups.map((g, gi) => `<div class="pal__grp" role="group" aria-labelledby="pal-g${gi}"><div class="pal__h" id="pal-g${gi}">${g.f ? h(g.f.name) : q ? 'Folders' : 'Jump to a folder'}</div>${g.items.map(row).join('')}${g.more > 0 ? `<p class="pal__more">and ${plural(g.more, 'more')}</p>` : ''}</div>`).join('');
     const dl = (rows) => `<dl class="pal__dl">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
     let pv;
     if (cur.f) {
-      const fs = filesIn(cur.f.id); const newest = fs.reduce((a, x) => (x.added > a ? x.added : a), 0);
-      pv = `<span class="pal__pic pal__pic--cv">${cover(cur.f)}</span><b class="pal__pvn">${h(cur.f.name)}</b><p class="pal__pvs">${h(cur.f.blurb)}</p>${dl([[cur.f.one ? 'Items' : 'Files', fs.length], fs.length ? ['Last added', ago(newest)] : null])}`;
+      const fs = filesOf(cur.f); const newest = fs.reduce((a, x) => (x.added > a ? x.added : a), 0);
+      pv = `<span class="pal__pic pal__pic--cv">${cover(cur.f)}</span><b class="pal__pvn">${h(cur.f.name)}</b><p class="pal__pvs">${h(cur.f.blurb || cur.f.inside)}</p>${dl([[cur.f.one || cur.f.dark ? 'Items' : 'Files', fs.length], fs.length ? ['Last added', ago(newest)] : null])}`;
     } else {
       const x = cur.x;
       pv = `<span class="pal__pic">${thumb(x, true)}</span><b class="pal__pvn">${h(x.name)}</b>${x.desc ? `<p class="pal__pvs">${h(x.desc)}</p>` : ''}${dl([['Folder', h(folder(x.folder).name)], ['Kind', KIND[x.kind]], shopOf(x.folder) ? null : ['Size', h(x.size)], ['Added', ago(x.added)]])}`;
@@ -804,7 +804,7 @@
   }
   function label(f, i) {
     const up = filesIn(f.id).filter((x) => x.state === 'up').length;
-    return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? `${shopTag}${h(f.inside)}` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
+    return `<div class="label" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
   }
   // What you can do from the overview: four labelled pills under the search.
   function actions() {
@@ -1316,7 +1316,7 @@
     return `<aside class="drawer" aria-label="${h(KIND[x.kind])} details">
       <div class="drawer__bar">${iconbtn('left', 'Previous', 'step-file', `data-id="-1" ${i <= 0 ? 'disabled' : ''}`)}${iconbtn('right', 'Next', 'step-file', `data-id="1" ${i < 0 || i >= list.length - 1 ? 'disabled' : ''}`)}<span class="xs muted num grow">${i >= 0 ? `${i + 1} of ${list.length}` : ''}</span>${iconbtn('x', 'Close', 'close-file')}</div>
       <div class="drawer__body${A('step', 'is-step')}">
-        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span>${shopTag}</div>
+        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span><span>${h(f.name)}</span></div>
         <div class="drawer__name"><h2>${h(x.name)}</h2></div>
         <p class="drawer__desc">${h(x.desc)}</p>
         ${steps}
@@ -1375,15 +1375,16 @@
     // The README: one page for the whole Warehouse. Its folders sit on the left as a tree (a folder with groups
     // opens to show them); the README of the one picked reads on the right, with what is in it.
     if (m === 'readme') {
-      const sel = S.ui.rdm, [fid, grp] = sel.split(':'), f = sel === 'all' ? null : folder(fid);
+      const sel = S.ui.rdm, [fid, grp] = sel.split(':'), stk = STACKS.find((st) => st.id === fid), f = sel === 'all' || stk ? null : folder(fid);
       const row = (id, cls, inner) => `<button type="button" class="rdm__item ${cls}" role="tab" aria-selected="${sel === id}" aria-controls="rdm-pane" data-act="rdm-pick" data-id="${id}">${inner}</button>`;
-      const tag = (o) => (o.by ? shopTag.replace('shoptag', 'shoptag rdm__tag') : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
+      const tag = (o) => (o.of ? '' : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
       const inGrp = (o, g) => filesIn(o.id).filter((x) => groupOf(x) === g);
-      const tree = WH.FOLDERS.map((o) => {
-        const open = S.ui.rdmOpen === o.id && GROUPS[o.id];   // one folder open at a time; its chevron opens and closes it
-        const chev = GROUPS[o.id] ? `<span class="rdm__chev${open ? ' is-open' : ''}" data-act="rdm-tog" data-id="${o.id}" title="${open ? 'Close' : 'Open'} ${h(o.name)}">${ic('chevl')}</span>` : '<span class="rdm__chev"></span>';
-        return row(o.id, '', `${chev}${ic('folder')}<span>${h(o.name)}</span>${tag(o)}<b class="rdm__n num">${filesIn(o.id).length}</b>`)
-          + (open ? `<div class="rdm__kids${A('rdm-tree', ' is-in')}">${GROUPS[o.id].map(([g, n]) => row(`${o.id}:${g}`, 'rdm__item--sub', `${ic('folder')}<span>${h(n)}</span><b class="rdm__n num">${inGrp(o, g).length}</b>`)).join('')}</div>` : '');
+      const tree = WALL.map((o) => {
+        const kids = o.of ? o.of.map((id) => [id, folder(id).name, filesIn(id).length]) : GROUPS[o.id] && GROUPS[o.id].map(([g, n]) => [`${o.id}:${g}`, n, inGrp(o, g).length]);
+        const open = S.ui.rdmOpen === o.id && kids;   // one open at a time; its chevron opens and closes it
+        const chev = kids ? `<span class="rdm__chev${open ? ' is-open' : ''}" data-act="rdm-tog" data-id="${o.id}" title="${open ? 'Close' : 'Open'} ${h(o.name)}">${ic('chevl')}</span>` : '<span class="rdm__chev"></span>';
+        return row(o.id, '', `${chev}${ic('folder')}<span>${h(o.name)}</span>${tag(o)}<b class="rdm__n num">${filesOf(o).length}</b>`)
+          + (open ? `<div class="rdm__kids${A('rdm-tree', ' is-in')}">${kids.map(([id, n, c]) => row(id, 'rdm__item--sub', `${ic('folder')}<span>${h(n)}</span><b class="rdm__n num">${c}</b>`)).join('')}</div>` : '');
       }).join('');
       const nav = `<nav class="rdm__nav" role="tablist" aria-orientation="vertical" aria-label="README sections"><p class="rdm__lbl">Warehouse</p>${row('all', '', `${ic('slash')}<span>Read me first</span>`)}<p class="rdm__lbl">Folders</p>${tree}</nav>`;
       let pane;
@@ -1392,7 +1393,9 @@
         const gname = grp ? GROUPS[f.id].find(([g]) => g === grp)[1] : '';
         pane = `<div class="doc rdm__doc"><h3>${h(f.name)}${gname ? ` <span class="rdm__crumb">/ ${h(gname)}</span>` : ''}</h3>${md(WH.READMES[f.id].split('\n').slice(1).join('\n'))}</div>
           <div class="rdm__files"><p class="rdm__fh"><b>Files</b><span class="num">${list.length}</span></p>${list.length ? `<ul>${list.slice(0, 30).map((x) => `<li>${ic({ video: 'videos', image: 'image', link: 'link' }[KIND_OF[x.kind]] || 'doc')}<span class="rdm__fn">${h(x.name)}</span><span class="xs muted">${KIND[x.kind] || 'File'}</span></li>`).join('')}</ul>${list.length > 30 ? `<p class="xs muted">and ${list.length - 30} more</p>` : ''}` : '<p class="xs muted">Nothing here yet.</p>'}</div>`;
-      } else pane = `<div class="doc rdm__doc">${md(WH.README_INTRO)}</div><div class="rdm__share"><span class="strong">Plugin link</span><span class="xs muted">Share it so anyone’s Claude or ChatGPT can use the whole Warehouse.</span>${copyRow(pluginLink())}</div>`;
+      } else if (stk) pane = `<div class="doc rdm__doc"><h3>${h(stk.name)}</h3><p>${h(stk.inside)}. One card on the wall, one page with a tab for each folder.</p></div>
+          <div class="rdm__files"><p class="rdm__fh"><b>Folders</b><span class="num">${stk.of.length}</span></p><ul>${stk.of.map(folder).map((x) => `<li>${ic('folder')}<span class="rdm__fn">${h(x.name)}</span><span class="xs muted">${count(x, filesIn(x.id).length)}</span></li>`).join('')}</ul></div>`;
+      else pane = `<div class="doc rdm__doc">${md(WH.README_INTRO)}</div><div class="rdm__share"><span class="strong">Plugin link</span><span class="xs muted">Share it so anyone’s Claude or ChatGPT can use the whole Warehouse.</span>${copyRow(pluginLink())}</div>`;
       return shellOf({ size: 'xl', title: 'README', sub: 'How this Warehouse works. Claude and ChatGPT read it before anything else.',
         body: `<div class="rdm">${nav}<div class="rdm__pane${A('rdm', ' is-step')}" id="rdm-pane" role="tabpanel">${pane}</div></div>`,
         foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
@@ -2036,7 +2039,8 @@
     modal: (el) => { S.ui.modal = el.dataset.id; S.ui.menu = null; S.ui.errs = {}; S.ui.rdm = 'all'; S.ui.rdmOpen = null; },
     'rdm-pick': (el) => {
       const id = el.dataset.id, [fid, grp] = id.split(':');
-      if (!grp && GROUPS[fid] && S.ui.rdmOpen !== fid) { S.ui.rdmOpen = fid; anim.add('rdm-tree'); }   // picking a folder opens it and closes the other
+      const top = WALL.find((o) => o.id === fid);
+      if (!grp && top && (top.of || GROUPS[fid]) && S.ui.rdmOpen !== fid) { S.ui.rdmOpen = fid; anim.add('rdm-tree'); }   // picking a card opens it and closes the other
       if (S.ui.rdm === id) return;
       S.ui.rdm = id; anim.add('rdm');
     },

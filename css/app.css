@@ -1210,9 +1210,7 @@ a.arow__n:hover{text-decoration:underline}
 /* ================= set up by ShopOS: Skills, Routines, Dashboards, Workflows (2026-12-14) =================
    Same sleeves, shelves, tables and drawer as the brand's own folders. What tells them apart: the sleeve is ink
    with white cells (the ShopOS logo is black and white), and a small ShopOS tag wherever they are named. */
-.shoptag{--_50:var(--fg-primary);--_700:var(--bg-primary);margin-right:6px;font-weight:var(--font-semibold)}   /* the design system's badge, in ink: made by ShopOS */
 .cover--shop .cover__by{font-weight:var(--font-semibold)}
-.label--shop .label__s{display:flex;align-items:center}
 .fhead__by{display:flex;align-items:center;margin-top:8px;color:var(--text-secondary)}
 .th--shop{color:var(--fg-secondary)}
 /* a ShopOS folder's table: one row per item, the columns its kind needs */
@@ -1238,8 +1236,7 @@ a.arow__n:hover{text-decoration:underline}
 .wsteps li{display:flex;align-items:flex-start;gap:10px;padding:6px 0;font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-primary)}
 .wsteps__n{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-secondary);font-size:var(--text-xs);font-weight:var(--font-semibold);font-variant-numeric:tabular-nums}
 /* the drawer for one of them */
-.drawer__kind{display:flex;align-items:center;gap:10px}
-.drawer__kind .shoptag{margin:0}
+.drawer__kind{display:flex;align-items:center;gap:10px;color:var(--text-secondary);font-weight:var(--font-medium)}
 .drawer__desc{font-size:var(--text-md);line-height:var(--text-md--lh);color:var(--text-secondary)}
 .dsec{display:flex;flex-direction:column;gap:4px}
 .dsec h3{font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);color:var(--text-tertiary)}
@@ -1349,7 +1346,6 @@ body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--mot
 .pal__esc:focus-visible{outline:none;box-shadow:var(--ring)}
 .pal__grp + .pal__grp{margin-top:6px}
 .pal__h{display:flex;align-items:center;gap:0;padding:10px 8px 4px;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-semibold);letter-spacing:0}
-.pal__h .shoptag{margin-left:8px}
 .pal__hint{padding:6px 8px 4px;color:var(--text-secondary);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
 .pal__more{padding:2px 8px 6px 64px;color:var(--text-tertiary);font-size:var(--text-sm)}
 .pal__row .pal__n{font-size:var(--text-md);line-height:var(--text-md--lh)}
@@ -1371,5 +1367,4 @@ h1[tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}   /* a heading tha
   .rtable--shop .rt__row > [data-l="Open"]{margin-top:6px}
   .rtable--shop .rt__n{white-space:normal}
 }
-@media (max-width:640px){.label--shop .label__s{flex-direction:column;align-items:flex-start;gap:4px;white-space:normal}}   /* a phone: the tag above its line, so neither is cut */
 @media (pointer:coarse){.ds-select select{font-size:16px}}   /* 16px or more, or iOS zooms in on focus */
