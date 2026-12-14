@@ -1120,6 +1120,55 @@ a.arow__n:hover{text-decoration:underline}
   .wall{padding-bottom:40px}
 }
 
+/* ================= Brand kit: the website, recorded and screenshotted, always at the top ================= */
+/* Brand kit › Website: the recording and the phone shot share a row (the video's shape sets its height); the desktop pages sit under them */
+.kit--web{display:flex;flex-direction:column;gap:24px}
+.web{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.32fr);gap:12px;max-width:860px}
+.web__rec{position:relative;display:block;width:100%;aspect-ratio:1.4;padding:0;border:0;border-radius:var(--radius-card);overflow:hidden;background:var(--bg-tertiary);cursor:pointer;box-shadow:0 0 0 1px var(--border-secondary);transition:scale 150ms var(--motion-ease-out)}
+.web__rec video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.web__rec:active{scale:.995}
+.web__rec:focus-visible{outline:none;box-shadow:var(--ring)}
+.web__bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:10px;background:color-mix(in srgb,#0b0b0c 62%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font-size:var(--text-xs)}
+.web__url{flex:1;min-width:0;display:flex;align-items:center;gap:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.web__url .ds-icon,.web__dur .ds-icon{width:13px;height:13px}
+.web__dur{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums;opacity:.85}
+.web__pages{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.web__shot{display:flex;flex-direction:column;gap:8px;min-width:0;padding:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--text-secondary);font-size:var(--text-sm)}
+.web__shot img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;border-radius:12px;box-shadow:0 0 0 1px var(--border-secondary);transition:box-shadow 150ms var(--motion-ease-out)}
+.web__phone img{flex:1 1 0;height:0;min-height:0;aspect-ratio:auto;object-position:center top;border-radius:var(--radius-card)}   /* stretches to the recording's height, never sets it */
+@media (hover:hover) and (pointer:fine){.web__shot:hover img{box-shadow:0 0 0 2px var(--fg-primary)}.web__shot:hover{color:var(--text-primary)}}
+.web__shot:focus-visible{outline:none}
+.web__shot:focus-visible img{box-shadow:var(--ring)}
+@media (max-width:640px){.web__pages{grid-template-columns:repeat(2,minmax(0,1fr))}.web__bar{left:6px;right:6px;bottom:6px;height:28px;padding:0 8px}.web__shot{font-size:var(--text-xs)}}
+.drawer__pic--play{aspect-ratio:16/10;background:#000}
+.drawer__pic--play video{width:100%;height:100%;object-fit:contain;display:block}
+.doc__code{margin:4px 0;padding:12px 14px;border-radius:12px;background:var(--bg-tertiary);color:var(--text-secondary);font:12px/1.6 var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace);white-space:pre;overflow-x:auto;max-height:280px}
+.doc code{padding:1px 5px;border-radius:5px;background:var(--bg-tertiary);font:12px var(--font-mono,ui-monospace,SFMono-Regular,Menlo,monospace)}
+
+/* ================= import: what the brand already keeps elsewhere (set-up and Settings) ================= */
+.imps{display:flex;flex-direction:column;margin-top:20px}
+.mark--letter{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:var(--fg-primary);color:var(--bg-primary);font-size:11px;font-weight:var(--font-semibold);line-height:1}
+.set__sec .imps{margin-top:8px}
+.imp{display:flex;align-items:center;gap:12px;min-height:60px;padding-block:8px}
+.imp + .imp{box-shadow:inset 0 1px 0 var(--border-secondary)}
+.imp__ic{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-control-sm);background:var(--bg-primary);box-shadow:inset 0 0 0 1px var(--border-secondary);color:var(--fg-secondary)}
+.imp__ic .mark,.imp__ic .ds-icon{width:20px;height:20px}
+.imp__t{flex:1;min-width:0;display:flex;flex-direction:column}
+.imp__t .xs{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.imp__end{flex:none;display:flex;align-items:center;gap:8px}
+.imp__got{color:var(--text-tertiary);font-size:var(--text-sm);white-space:nowrap}
+.imp__tick.popin{animation:pop-in 320ms cubic-bezier(.2,1.4,.36,1) both}
+.imp-dlg{display:flex;flex-direction:column}
+.imp-dlg__ta{min-height:112px;font-size:16px}
+/* the two step-by-step dialogs (Connect, Import) share one rhythm: tabs, then roomy numbered steps */
+.ds-modal .conn,.ds-modal .imp-dlg{gap:28px;margin-top:4px}
+.ds-modal .steps{gap:28px}
+.ds-modal .steps li{gap:14px}
+.ds-modal .steps .copyrow,.imp-dlg__ta{margin-top:4px}   /* the field sits a little further from its step title than the hint does */
+.ds-modal .conn__tabs{gap:20px}
+.ds-modal .connstate{margin-top:0;min-height:52px}
+@media (max-width:480px){.imp__got{display:none}}
+
 /* ================= the README: one for the whole Warehouse, in the top bar ================= */
 .topreadme{display:inline-flex;align-items:center;gap:6px;height:var(--size-control);padding:0 12px 0 10px;border:0;border-radius:var(--radius-control-sm);background:var(--bg-quaternary);color:var(--text-secondary);font-weight:var(--font-medium);cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard)}
 .topreadme .ds-icon{width:18px;height:18px;color:var(--fg-secondary)}
@@ -1127,7 +1176,54 @@ a.arow__n:hover{text-decoration:underline}
 .topreadme:active{scale:.97}
 .topreadme:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (max-width:640px){.topreadme{width:var(--size-control);padding:0;justify-content:center}.topreadme span{display:none}}
-.rdm{display:flex;flex-direction:column;gap:20px}
+/* the README: its folders on the left like a file tree, the one picked on the right */
+.ds-modal--xl{max-width:880px}
+/* the README is a tool, not a form: a tighter frame around its tree */
+.ds-modal:has(.rdm) .ds-modal__header{padding:18px 56px 0 24px}
+.ds-modal:has(.rdm) .ds-modal__body{padding-top:14px}
+.ds-modal:has(.rdm) .ds-modal__close{top:10px;right:10px}
+.ds-modal:has(.rdm) .ds-modal__footer{padding:12px 16px}
+.rdm{display:grid;grid-template-columns:272px minmax(0,1fr);height:min(520px,calc(100vh - 280px));min-height:320px;margin:0 calc(var(--pad) * -1);box-shadow:inset 0 1px 0 var(--border-secondary),inset 0 -1px 0 var(--border-secondary)}
+.rdm__nav{display:flex;flex-direction:column;gap:1px;padding:8px 12px 12px;overflow-y:auto;box-shadow:inset -1px 0 0 var(--border-secondary)}
+.rdm__lbl{margin:12px 8px 4px;font-size:var(--text-xs);line-height:var(--text-xs--lh);font-weight:var(--font-medium);color:var(--text-tertiary)}
+.rdm__item{flex:none;display:flex;align-items:center;gap:8px;height:34px;padding:0 8px 0 4px;border:0;border-radius:var(--radius-control-sm);background:none;color:var(--text-secondary);text-align:left;cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard)}
+.rdm__item--sub{padding-left:36px}
+.rdm__item .ds-icon{flex:none;width:17px;height:17px;color:var(--fg-tertiary)}
+.rdm__item > span:not(.rdm__chev){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rdm__chev{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:6px;color:var(--fg-tertiary)}
+.rdm__chev[data-act]:hover{background:var(--bg-quaternary);color:var(--fg-primary)}
+.rdm__kids{display:flex;flex-direction:column;gap:1px}
+.rdm__kids.is-in > *{animation:rdm-kid 220ms var(--motion-ease-out) both}
+.rdm__kids.is-in > :nth-child(2){animation-delay:30ms}
+.rdm__kids.is-in > :nth-child(3){animation-delay:60ms}
+@keyframes rdm-kid{from{opacity:0;transform:translateY(-4px)}}
+.rdm__chev .ds-icon{width:14px;height:14px;transform:rotate(180deg);transition:transform 200ms var(--motion-ease-out)}
+.rdm__chev.is-open .ds-icon{transform:rotate(270deg)}
+.rdm__n{flex:none;font-weight:var(--font-regular,400);font-size:var(--text-xs);color:var(--text-tertiary)}
+@media (hover:hover) and (pointer:fine){.rdm__item:hover{background:var(--bg-tertiary);color:var(--text-primary)}}
+.rdm__item[aria-selected="true"]{background:var(--bg-tertiary);color:var(--text-primary);font-weight:var(--font-medium)}
+.rdm__item[aria-selected="true"] > .ds-icon{color:var(--fg-primary)}
+.rdm__item:focus-visible{outline:none;box-shadow:var(--ring)}
+.rdm__tag{flex:none;padding:0 6px;font-size:11px;line-height:18px}   /* compact ds-badge for the tree */
+.rdm__crumb{color:var(--text-tertiary);font-weight:var(--font-regular,400)}
+.rdm__files{display:flex;flex-direction:column;gap:4px}
+.rdm__fh{display:flex;align-items:center;gap:8px;padding-bottom:8px;font-size:var(--text-sm);color:var(--text-primary);box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.rdm__fh span{color:var(--text-tertiary)}
+.rdm__files ul{display:flex;flex-direction:column}
+.rdm__files li{display:flex;align-items:center;gap:10px;min-height:40px;box-shadow:inset 0 -1px 0 var(--border-secondary)}
+.rdm__files li .ds-icon{flex:none;width:16px;height:16px;color:var(--fg-tertiary)}
+.rdm__fn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-primary);font-size:var(--text-sm)}
+.rdm__pane{min-width:0;overflow-y:auto;padding:20px 24px 24px;display:flex;flex-direction:column;gap:16px}
+.rdm__pane.is-step{animation:fade-in 200ms var(--motion-ease-out) both}
+.rdm .doc{padding:0;background:none}
+@media (max-width:640px){
+  .rdm{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:min(560px,calc(100vh - 240px))}
+  .rdm__nav{flex-direction:row;overflow-x:auto;padding:8px 12px;box-shadow:inset 0 -1px 0 var(--border-secondary)}
+  .rdm__lbl,.rdm__tag,.rdm__n,.rdm__chev{display:none}
+  .rdm__item > span:not(.rdm__chev){flex:none}
+  .rdm__item--sub{padding-left:8px}
+  .rdm__kids{display:contents}   /* sub-folders sit in the same scrolling row */
+  .rdm__pane{padding:16px}
+}
 .rdm__share{display:flex;flex-direction:column;gap:4px;padding:14px;border-radius:var(--radius-card);background:var(--bg-tertiary)}
 .rdm__share .copyrow{margin-top:8px;background:var(--bg-primary)}
-.rdm__doc h2{margin-top:20px;font-size:var(--text-md);font-weight:var(--font-semibold);color:var(--text-primary)}

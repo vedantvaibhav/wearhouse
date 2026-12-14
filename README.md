@@ -171,3 +171,10 @@ bring them back. Deleting a file still offers Undo.
 - Rules: **Add a rule** (name, the rule, applies to) instead of Add files.
 - Phone: menus open as sheets from the bottom over a dimmed page; the Flows control floats over everything in the page's opposite colours and pushes nothing up.
 - One README for the whole Warehouse (2026-12-13): a **README** button in the top bar on every page opens it, with the Warehouse's MCP link (`https://mcp.shopos.ai/warehouse/<warehouse id>`) to share and a section per folder. Folders no longer carry their own README.
+
+## Round of 2026-12-14 (branch `updates`)
+
+- **README** is one dialog: the folders as a tree on the left (one folder open at a time; its chevron opens and closes it), the picked folder's README and its files on the right. On a phone the tree is one scrolling row.
+- **Onboarding** has an Import step between reading and connecting: AI assistants (copy a prompt, paste the answer back; ChatGPT, Claude, Muse, Instinct or another), Google Drive and Gmail, Notion, Figma, and files from the computer. The same list is in Settings › Warehouse.
+- **Connect** and **Import** dialogs share one width and step spacing.
+- **Brand kit** always has the website, in its own **Website** tab beside Identity: a scroll recording (`assets/olio/site-recording.mp4`), the phone screenshot beside it, and a screenshot of each page under them (`assets/olio/site-*.jpg`), because Claude works well from video and screenshots. It also has a `DESIGN.md` in [Google's DESIGN.md format](https://github.com/google-labs-code/design.md): tokens in YAML front matter, then the prose sections in the spec's order. Olio's site is a mock made from Olio's own pictures, recorded with headless Chrome and ffmpeg.
