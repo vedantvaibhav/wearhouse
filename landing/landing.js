@@ -16,10 +16,6 @@
   $('[data-learnings]').innerHTML = `${head('learnings', "Last night's learnings", `${rules.length} new rules`)}
     <ul class="lp-rows">${rules.map((p) => `<li><span class="ds-badge ds-badge--md">${p.kind}</span><span class="lp-rows__t">${h(p.title)}</span></li>`).join('')}</ul>${toggle}`;
 
-  // Workshop 3: one new rule and the switch.
-  $('[data-rule]').innerHTML = `${head('learnings', 'New rule', 'Last night')}
-    <ul class="lp-rows"><li><span class="lp-rows__t">${h(rules[0].title)}</span></li></ul>${toggle}`;
-
   // Setup: the sources a brand connects once.
   const B = WH.BRAND;
   $('[data-sources]').innerHTML = `${head('plug', 'Sources', 'Olio Pizza')}
