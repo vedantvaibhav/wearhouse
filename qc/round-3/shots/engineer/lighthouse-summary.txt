@@ -1,0 +1,21 @@
+Lighthouse 13.8.0, headless Chrome, 2026-12-14. 4400 = npx serve (brotli) on a copy of the deployable files at HEAD c88a472 (production stand-in). 4317 = python http.server, uncompressed (not production).
+Mobile = default Moto G Power emulation + simulated slow 4G; desktop = --preset=desktop. Runs 2-5 are performance-only.
+
+p4317-desktop          Perfo 100 Acces 100 Best 100 SEO 100 Agent 100 FCP 0.6 s  LCP 0.6 s  SI 0.6 s  TBT 0 ms CLS 0.002 | LCP el: One home for your brand,
+p4317-mobile           Perfo 89 Acces 100 Best 100 SEO 100 Agent 100  FCP 3.0 s  LCP 3.0 s  SI 3.0 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+p4400-desktop-run1     Perfo 99 Acces 100 Best 100 SEO 100 Agent 100  FCP 0.7 s  LCP 0.7 s  SI 0.8 s  TBT 0 ms CLS 0.002 | LCP el: One home for your brand,
+p4400-desktop-run2     Perfo 100                                      FCP 0.5 s  LCP 0.5 s  SI 0.5 s  TBT 0 ms CLS 0.002 | LCP el: One home for your brand,
+p4400-desktop-run3     Perfo 100                                      FCP 0.5 s  LCP 0.5 s  SI 0.5 s  TBT 0 ms CLS 0.002 | LCP el: One home for your brand,
+p4400-mobile-run1      Perfo 100 Acces 100 Best 100 SEO 100 Agent 100 FCP 1.5 s  LCP 1.5 s  SI 1.5 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+p4400-mobile-run2      Perfo 100                                      FCP 1.5 s  LCP 1.5 s  SI 1.5 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+p4400-mobile-run3      Perfo 100                                      FCP 1.5 s  LCP 1.5 s  SI 1.5 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+p4400-mobile-run4      Perfo 100                                      FCP 1.5 s  LCP 1.5 s  SI 1.5 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+p4400-mobile-run5      Perfo 99                                       FCP 1.6 s  LCP 1.6 s  SI 1.6 s  TBT 0 ms CLS 0.001 | LCP el: One home for your brand,
+
+Opportunities flagged on 4400 mobile run 1 (none cost score; all also present in round 2):
+  [performance] cache-insight score=0.5 Est savings of 132 KiB savings={"FCP":0,"LCP":0}
+  [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+  [performance] render-blocking-insight score=0 Est savings of 880 ms savings={"FCP":900,"LCP":900}
+  [performance] unminified-css score=0.5 Est savings of 12 KiB savings={"FCP":0,"LCP":0}
+  [performance] unminified-javascript score=0.5 Est savings of 2 KiB savings={"FCP":0,"LCP":0}
+  [performance] unused-css-rules score=0.5 Est savings of 46 KiB savings={"FCP":0,"LCP":0}
