@@ -3,28 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Warehouse by ShopOS: one home for your brand, ready for Claude</title>
-  <meta name="description" content="Warehouse keeps your brand's logos, photos, ads and rules on shelves Claude reads before it makes anything.">
+  <title>Warehouse by ShopOS: a warehouse for your brand</title>
+  <meta name="description" content="Everything your brand owns, in one place: logos, media, ads and rules, sorted onto shelves.">
   <link rel="canonical" href="https://wearhouse-livid.vercel.app/landing">
-  <meta name="theme-color" content="#f4f2f4">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://wearhouse-livid.vercel.app/landing">
   <meta property="og:title" content="Warehouse by ShopOS">
-  <meta property="og:description" content="One home for your brand, ready for Claude.">
+  <meta property="og:description" content="A warehouse for your brand. Everything in one place, on shelves.">
   <meta property="og:image" content="https://wearhouse-livid.vercel.app/landing/img/og.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/brand/favicon-light.svg?v=bw" media="(prefers-color-scheme: light)">
   <link rel="icon" href="/assets/brand/favicon-dark.svg?v=bw" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- The Warehouse app's own design system: tokens, components, colours, then the app's shelf and sleeve styles -->
   <link rel="stylesheet" href="/css/tokens.css?v=132">
   <link rel="stylesheet" href="/css/components.css?v=132">
   <link rel="stylesheet" href="/css/linear.css?v=132">
   <link rel="stylesheet" href="/css/app.css?v=154">
-  <link rel="stylesheet" href="/landing/landing.css?v=5">
-  <!-- set before the first paint: lp-js (scripts run), lp-motion (reveals), lp-intro (the hero's drop, once a session) -->
+  <link rel="stylesheet" href="/landing/landing.css?v=6">
+  <link rel="preload" as="image" href="/landing/img/app-home.webp" media="(min-width:601px)">
+  <link rel="preload" as="image" href="/landing/img/app-home-phone.webp" media="(max-width:600px)">
+  <!-- set before the first paint: lp-js (scripts run), lp-motion (reveals), lp-intro (the hero's rise, once a session) -->
   <script>(function(){var d=document.documentElement;d.classList.add('lp-js');if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('lp-motion');try{if(!sessionStorage.getItem('lp-intro'))d.classList.add('lp-intro')}catch(e){}})()</script>
 </head>
 <body>
@@ -33,98 +35,67 @@
 <header class="lp-nav" data-nav>
   <div class="lp-nav__bar">
     <a class="lp-nav__brand" href="/landing" aria-label="Warehouse by ShopOS, top of the page">
-      <img class="lp-nav__logo" src="/assets/brand/logo-ink.svg" alt="" width="76" height="20">
+      <img class="lp-nav__logo" src="/assets/brand/logo-white.svg" alt="" width="76" height="20">
       <span class="lp-nav__name">Warehouse</span>
     </a>
     <nav class="lp-nav__links" aria-label="Sections">
       <a href="#shelves">Shelves</a>
       <a href="#loop">How it works</a>
       <a href="#setup">Setup</a>
+      <a href="#workshops">Workshops</a>
     </nav>
-    <a class="ds-btn ds-btn--secondary ds-btn--sm" href="/">Sign in</a>
+    <a class="lp-nav__cta" href="/">Sign in</a>
   </div>
 </header>
 
 <main id="main" class="lp">
 
-  <!-- 1 · Hero: what it is, then the nine shelves themselves -->
+  <!-- 1 · Hero: what it is, then the app itself -->
   <section class="lp-hero" aria-labelledby="hero-h">
     <div class="lp-col lp-hero__text">
       <p class="lp-eyebrow lp-in" style="--d:0">Warehouse by ShopOS</p>
-      <h1 id="hero-h" class="lp-h1 lp-in" style="--d:1">One home for your brand, ready for Claude.</h1>
-      <p class="lp-lead lp-in" style="--d:2">Your logos, photos, ads and rules, on shelves Claude reads before it makes anything.</p>
-      <div class="lp-cta lp-in" style="--d:3">
-        <div class="lp-acts">
-          <a class="ds-btn ds-btn--primary ds-btn--lg" href="/?demo=olio">Look around Olio Pizza's demo</a>
-          <a class="ds-btn ds-btn--secondary ds-btn--lg" href="#loop">See how it works</a>
-        </div>
-        <p class="lp-note">The demo is today's app, which sorts Olio Pizza's files into seven folders.</p>
+      <h1 id="hero-h" class="lp-h1 lp-in" style="--d:1">A warehouse for your brand.</h1>
+      <p class="lp-lead lp-in" style="--d:2">Logos, media, ads and rules. Everything your brand owns, in one place, sorted onto shelves.</p>
+      <div class="lp-acts lp-in" style="--d:3">
+        <a class="ds-btn ds-btn--primary ds-btn--lg" href="https://shopos.ai/contact-sales#contact-form">Get started</a>
+        <a class="ds-btn ds-btn--secondary ds-btn--lg" href="#loop">See how it works</a>
       </div>
     </div>
-    <figure class="lp-col lp-hero__media">
-      <div class="lp-app lp-pearl" role="img" aria-label="Nine shelves in a Warehouse: Brand kit, Images, Videos, Voice, Ads, Category, Inspiration, Learnings and Playbook.">
-        <div class="lp-app__bar" aria-hidden="true">
-          <img src="/assets/brand/logo-ink.svg" alt="" width="61" height="16">
-          <span class="lp-app__name">Warehouse</span>
-          <span class="lp-app__crumb">Your brand</span>
-          <span class="lp-app__search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search the shelves<kbd>/</kbd></span>
-        </div>
-        <div class="lp-app__wall" aria-hidden="true">
-    <!-- build:walls -->
-    <div class="shelves lp-shelf-set lp-shelf-set--5" style="--per:5">
-      <div class="shelf" style="--n:5" data-drop>
-        <div class="shelf__row"><span class="sleeve" style="--i:0"><span class="cover" style="background:#FFF6EA;color:#FF5A5F"><img src="/landing/img/sleeve-brand-kit.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Brand kit</b><span class="cover__m"><i>01</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:1"><span class="cover" style="background:#FF5A5F;color:#FFFFFF"><img src="/landing/img/sleeve-images.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Images</b><span class="cover__m"><i>02</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:2"><span class="cover" style="background:#484848;color:#FFFFFF"><img src="/landing/img/sleeve-videos.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Videos</b><span class="cover__m"><i>03</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:3"><span class="cover" style="background:#00A699;color:#FFFFFF"><img src="/landing/img/sleeve-voice.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Voice</b><span class="cover__m"><i>04</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:4"><span class="cover" style="background:#FFB400;color:#7B0051"><img src="/landing/img/sleeve-ads.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Ads</b><span class="cover__m"><i>05</i><i class="cover__lead"></i><i>shelf</i></span></span></span></div>
-        <span class="plank"></span>
-        <div class="shelf__labels"><p class="label"><span class="label__n">Brand kit</span></p><p class="label"><span class="label__n">Images</span></p><p class="label"><span class="label__n">Videos</span></p><p class="label"><span class="label__n">Voice</span></p><p class="label"><span class="label__n">Ads</span></p></div>
-      </div>
-      <div class="shelf" style="--n:4" data-drop>
-        <div class="shelf__row"><span class="sleeve" style="--i:0"><span class="cover" style="background:#7B0051;color:#FFB400"><img src="/landing/img/sleeve-category.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Category</b><span class="cover__m"><i>06</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:1"><span class="cover" style="background:#FFF6EA;color:#007A87"><img src="/landing/img/sleeve-inspiration.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Inspiration</b><span class="cover__m"><i>07</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:2"><span class="cover" style="background:#3FB34F;color:#FFFFFF"><img src="/landing/img/sleeve-learnings.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Learnings</b><span class="cover__m"><i>08</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:3"><span class="cover" style="background:#FC642D;color:#FFFFFF"><img src="/landing/img/sleeve-playbook.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Playbook</b><span class="cover__m"><i>09</i><i class="cover__lead"></i><i>shelf</i></span></span></span></div>
-        <span class="plank"></span>
-        <div class="shelf__labels"><p class="label"><span class="label__n">Category</span></p><p class="label"><span class="label__n">Inspiration</span></p><p class="label"><span class="label__n">Learnings</span></p><p class="label"><span class="label__n">Playbook</span></p></div>
-      </div>
-    </div>
-    <div class="shelves lp-shelf-set lp-shelf-set--3" style="--per:3">
-      <div class="shelf" style="--n:3" data-drop>
-        <div class="shelf__row"><span class="sleeve" style="--i:0"><span class="cover" style="background:#FFF6EA;color:#FF5A5F"><img src="/landing/img/sleeve-brand-kit.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Brand kit</b><span class="cover__m"><i>01</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:1"><span class="cover" style="background:#FF5A5F;color:#FFFFFF"><img src="/landing/img/sleeve-images.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Images</b><span class="cover__m"><i>02</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:2"><span class="cover" style="background:#484848;color:#FFFFFF"><img src="/landing/img/sleeve-videos.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Videos</b><span class="cover__m"><i>03</i><i class="cover__lead"></i><i>shelf</i></span></span></span></div>
-        <span class="plank"></span>
-        <div class="shelf__labels"><p class="label"><span class="label__n">Brand kit</span></p><p class="label"><span class="label__n">Images</span></p><p class="label"><span class="label__n">Videos</span></p></div>
-      </div>
-      <div class="shelf" style="--n:3" data-drop>
-        <div class="shelf__row"><span class="sleeve" style="--i:0"><span class="cover" style="background:#00A699;color:#FFFFFF"><img src="/landing/img/sleeve-voice.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Voice</b><span class="cover__m"><i>04</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:1"><span class="cover" style="background:#FFB400;color:#7B0051"><img src="/landing/img/sleeve-ads.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Ads</b><span class="cover__m"><i>05</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:2"><span class="cover" style="background:#7B0051;color:#FFB400"><img src="/landing/img/sleeve-category.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Category</b><span class="cover__m"><i>06</i><i class="cover__lead"></i><i>shelf</i></span></span></span></div>
-        <span class="plank"></span>
-        <div class="shelf__labels"><p class="label"><span class="label__n">Voice</span></p><p class="label"><span class="label__n">Ads</span></p><p class="label"><span class="label__n">Category</span></p></div>
-      </div>
-      <div class="shelf" style="--n:3" data-drop>
-        <div class="shelf__row"><span class="sleeve" style="--i:0"><span class="cover" style="background:#FFF6EA;color:#007A87"><img src="/landing/img/sleeve-inspiration.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Inspiration</b><span class="cover__m"><i>07</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:1"><span class="cover" style="background:#3FB34F;color:#FFFFFF"><img src="/landing/img/sleeve-learnings.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Learnings</b><span class="cover__m"><i>08</i><i class="cover__lead"></i><i>shelf</i></span></span></span><span class="sleeve" style="--i:2"><span class="cover" style="background:#FC642D;color:#FFFFFF"><img src="/landing/img/sleeve-playbook.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">Playbook</b><span class="cover__m"><i>09</i><i class="cover__lead"></i><i>shelf</i></span></span></span></div>
-        <span class="plank"></span>
-        <div class="shelf__labels"><p class="label"><span class="label__n">Inspiration</span></p><p class="label"><span class="label__n">Learnings</span></p><p class="label"><span class="label__n">Playbook</span></p></div>
-      </div>
-    </div>
-    <!-- /build:walls -->
-        </div>
+    <figure class="lp-col lp-hero__media lp-pearl">
+      <div class="lp-shot">
+        <picture>
+          <source media="(max-width:600px)" srcset="/landing/img/app-home-phone.webp" width="800" height="1720">
+          <img src="/landing/img/app-home.webp" width="2880" height="1800" alt="A brand's Warehouse: seven shelves for Brand kit, Media, Ads, Competitors, Moodboards, Customer reviews and Rules." fetchpriority="high">
+        </picture>
       </div>
     </figure>
   </section>
 
-  <!-- 3 · The shelves, one line each -->
-  <section id="shelves" class="lp-sec" aria-labelledby="shelves-h">
-    <div class="lp-col lp-head lp-head--c">
-      <p class="lp-eyebrow" data-stagger>Nine shelves</p>
-      <h2 id="shelves-h" class="lp-h2" data-stagger>Every brand gets the same nine shelves.</h2>
-      <p class="lp-lead" data-stagger>One home per brand. Each shelf holds one kind of thing, so Claude knows where to look.</p>
+  <!-- 2 · Design partner -->
+  <section class="lp-partner" aria-label="Design partner">
+    <div class="lp-col lp-partner__in" data-stagger>
+      <p class="lp-eyebrow">Design partner</p>
+      <p class="lp-partner__line"><b>Curefoods</b> is our first design partner. Olio Pizza, one of their brands, has the first Warehouse.</p>
     </div>
-    <div class="lp-col">
+  </section>
+
+  <!-- 3 · The shelves -->
+  <section id="shelves" class="lp-sec lp-shelves" aria-labelledby="shelves-h">
+    <div class="lp-col lp-shelves__in">
+      <div class="lp-head lp-shelves__head">
+        <p class="lp-eyebrow" data-stagger>The shelves</p>
+        <h2 id="shelves-h" class="lp-h2" data-stagger>Seven shelves. Everything in its place.</h2>
+        <p class="lp-lead" data-stagger>Each shelf holds one kind of thing, so your team and your AI tools know where to look.</p>
+      </div>
     <!-- build:shelves -->
-    <ul class="lp-nine">
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#FFF6EA"><svg class="ds-icon" data-icon="palette" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" pathLength="1" style="--i:0"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" pathLength="1" style="--i:1"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" pathLength="1" style="--i:2"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" pathLength="1" style="--i:3"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" pathLength="1" style="--i:4"/></g></svg></span><span><b>Brand kit</b><span>Logos, colours, type</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#FF5A5F"><svg class="ds-icon" data-icon="images" data-motion="shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" pathLength="1" style="--i:0"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" pathLength="1" style="--i:1"/><circle cx="13" cy="7" r="1" fill="currentColor" pathLength="1" style="--i:2"/><rect x="8" y="2" width="14" height="14" rx="2" pathLength="1" style="--i:3"/></g></svg></span><span><b>Images</b><span>Product and brand photos</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#484848"><svg class="ds-icon" data-icon="clapperboard" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z" pathLength="1" style="--i:0"/><path d="m6.2 5.3 3.1 3.9" pathLength="1" style="--i:1"/><path d="m12.4 3.4 3.1 4" pathLength="1" style="--i:2"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" pathLength="1" style="--i:3"/></g></svg></span><span><b>Videos</b><span>Reels and films</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#00A699"><svg class="ds-icon" data-icon="message-square-quote" data-motion="bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M14 14a2 2 0 0 0 2-2V8h-2" pathLength="1" style="--i:0"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" pathLength="1" style="--i:1"/><path d="M8 14a2 2 0 0 0 2-2V8H8" pathLength="1" style="--i:2"/></g></svg></span><span><b>Voice</b><span>How the brand sounds</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#FFB400"><svg class="ds-icon" data-icon="megaphone" data-motion="tilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" pathLength="1" style="--i:0"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" pathLength="1" style="--i:1"/><path d="M8 6v8" pathLength="1" style="--i:2"/></g></svg></span><span><b>Ads</b><span>Ads you've run</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#7B0051"><svg class="ds-icon" data-icon="radar" data-motion="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" pathLength="1" style="--i:0"/><path d="M4 6h.01" pathLength="1" style="--i:1"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" pathLength="1" style="--i:2"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" pathLength="1" style="--i:3"/><path d="M12 18h.01" pathLength="1" style="--i:4"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" pathLength="1" style="--i:5"/><circle cx="12" cy="12" r="2" pathLength="1" style="--i:6"/><path d="m13.41 10.59 5.66-5.66" pathLength="1" style="--i:7"/></g></svg></span><span><b>Category</b><span>What others post</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#FFF6EA"><svg class="ds-icon" data-icon="sparkles" data-motion="pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" pathLength="1" style="--i:0"/><path d="M20 2v4" pathLength="1" style="--i:1"/><path d="M22 4h-4" pathLength="1" style="--i:2"/><circle cx="4" cy="20" r="2" pathLength="1" style="--i:3"/></g></svg></span><span><b>Inspiration</b><span>Looks to follow</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#3FB34F"><svg class="ds-icon" data-icon="lightbulb" data-motion="pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" pathLength="1" style="--i:0"/><path d="M9 18h6" pathLength="1" style="--i:1"/><path d="M10 22h4" pathLength="1" style="--i:2"/></g></svg></span><span><b>Learnings</b><span>New rules, every night</span></span></li>
-      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:#FC642D"><svg class="ds-icon" data-icon="book-open" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M12 7v14" pathLength="1" style="--i:0"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" pathLength="1" style="--i:1"/></g></svg></span><span><b>Playbook</b><span>Rules Claude reads first</span></span></li>
+    <ul class="lp-seven">
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#FFF6EA"><svg class="ds-icon" data-icon="palette" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" pathLength="1" style="--i:0"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" pathLength="1" style="--i:1"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" pathLength="1" style="--i:2"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" pathLength="1" style="--i:3"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" pathLength="1" style="--i:4"/></g></svg></span><span class="lp-seven__t"><b>Brand kit</b><span>Logos, colours, type and characters.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#FF5A5F"><svg class="ds-icon" data-icon="images" data-motion="shuffle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" pathLength="1" style="--i:0"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" pathLength="1" style="--i:1"/><circle cx="13" cy="7" r="1" fill="currentColor" pathLength="1" style="--i:2"/><rect x="8" y="2" width="14" height="14" rx="2" pathLength="1" style="--i:3"/></g></svg></span><span class="lp-seven__t"><b>Media</b><span>Every image and video, and how the brand sounds.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#FFB400"><svg class="ds-icon" data-icon="megaphone" data-motion="tilt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M11 6a13 13 0 0 0 8.4-2.8A1 1 0 0 1 21 4v12a1 1 0 0 1-1.6.8A13 13 0 0 0 11 14H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" pathLength="1" style="--i:0"/><path d="M6 14a12 12 0 0 0 2.4 7.2 2 2 0 0 0 3.2-2.4A8 8 0 0 1 10 14" pathLength="1" style="--i:1"/><path d="M8 6v8" pathLength="1" style="--i:2"/></g></svg></span><span class="lp-seven__t"><b>Ads</b><span>Every ad that has run, and how it did.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#7B0051"><svg class="ds-icon" data-icon="radar" data-motion="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" pathLength="1" style="--i:0"/><path d="M4 6h.01" pathLength="1" style="--i:1"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35" pathLength="1" style="--i:2"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67" pathLength="1" style="--i:3"/><path d="M12 18h.01" pathLength="1" style="--i:4"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67" pathLength="1" style="--i:5"/><circle cx="12" cy="12" r="2" pathLength="1" style="--i:6"/><path d="m13.41 10.59 5.66-5.66" pathLength="1" style="--i:7"/></g></svg></span><span class="lp-seven__t"><b>Competitors</b><span>Who else is in the category, and what they post.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#FFF6EA"><svg class="ds-icon" data-icon="sparkles" data-motion="pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" pathLength="1" style="--i:0"/><path d="M20 2v4" pathLength="1" style="--i:1"/><path d="M22 4h-4" pathLength="1" style="--i:2"/><circle cx="4" cy="20" r="2" pathLength="1" style="--i:3"/></g></svg></span><span class="lp-seven__t"><b>Moodboards</b><span>Looks and references to follow.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#00A699"><svg class="ds-icon" data-icon="message-square-quote" data-motion="bob" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M14 14a2 2 0 0 0 2-2V8h-2" pathLength="1" style="--i:0"/><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" pathLength="1" style="--i:1"/><path d="M8 14a2 2 0 0 0 2-2V8H8" pathLength="1" style="--i:2"/></g></svg></span><span class="lp-seven__t"><b>Customer reviews</b><span>Reviews from Google and Zomato, read and tagged.</span></span></li>
+      <li class="lp-seven__i" data-stagger><span class="lp-seven__ic" style="--g:#FC642D"><svg class="ds-icon" data-icon="book-open" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M12 7v14" pathLength="1" style="--i:0"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" pathLength="1" style="--i:1"/></g></svg></span><span class="lp-seven__t"><b>Rules</b><span>The rules every brief starts from, and notes worth keeping.</span></span></li>
     </ul>
     <!-- /build:shelves -->
     </div>
@@ -135,165 +106,134 @@
     <p class="lp-col lp-statement" data-stagger><span>AI forgets your brand every time you ask.</span> Warehouse is the memory it reads first.</p>
   </section>
 
-  <!-- 5 · The loop (media left) -->
-  <section id="loop" class="lp-sec lp-split" aria-labelledby="loop-h">
+  <!-- 5 · The loop, as a bento -->
+  <section id="loop" class="lp-sec" aria-labelledby="loop-h">
     <div class="lp-col">
-      <div class="lp-head">
+      <div class="lp-head lp-head--c">
         <p class="lp-eyebrow" data-stagger>How it works</p>
         <h2 id="loop-h" class="lp-h2" data-stagger>Every task starts and ends in your Warehouse.</h2>
       </div>
-      <div class="lp-split__row">
-        <div class="lp-list" role="tablist" aria-orientation="vertical" aria-label="Steps of the loop" data-stagger>
-          <button type="button" class="lp-item" role="tab" id="loop-t1" aria-controls="loop-p1" aria-selected="true"><span class="lp-item__n">1</span><span class="lp-item__t">Start at Warehouse</span><span class="lp-item__d">Claude reads your brand kit, voice and rules before it starts.</span></button>
-          <button type="button" class="lp-item" role="tab" id="loop-t2" aria-controls="loop-p2" aria-selected="false" tabindex="-1"><span class="lp-item__n">2</span><span class="lp-item__t">Make with Sloosh</span><span class="lp-item__d">Sloosh, our plugin for Claude, makes the images, videos and ads from what's on the shelves.</span></button>
-          <button type="button" class="lp-item" role="tab" id="loop-t3" aria-controls="loop-p3" aria-selected="false" tabindex="-1"><span class="lp-item__n">3</span><span class="lp-item__t">Teach it back</span><span class="lp-item__d">Each night, Warehouse turns what it learned into new rules. Review each one, or let them save on their own.</span></button>
-        </div>
-        <div class="lp-split__media" data-stagger>
-          <div class="lp-pane" id="loop-p1" role="tabpanel" aria-labelledby="loop-t1" tabindex="0">
-            <div class="lp-frame"><picture><source media="(max-width:520px)" srcset="/landing/img/ui-kit-phone.webp" width="523" height="800"><img src="/landing/img/ui-kit-1000.webp" width="1000" height="800" alt="Olio Pizza's brand kit in the Warehouse: logos, colours and patterns." loading="lazy"></picture></div>
+      <div class="lp-bento">
+        <article class="lp-box lp-box--7" data-stagger>
+          <div class="lp-box__text"><span class="lp-box__n">1</span><h3 class="lp-h3">Start at Warehouse</h3><p class="lp-p">Every brief starts from your brand kit, media and rules. Nothing starts from a blank page.</p></div>
+          <div class="lp-box__media lp-box__media--peek"><picture><source media="(max-width:520px)" srcset="/landing/img/ui-kit-phone.webp" width="523" height="800"><img src="/landing/img/ui-kit-1000.webp" width="1000" height="800" alt="Olio Pizza's brand kit in the Warehouse: logos, colours and patterns." loading="lazy"></picture></div>
+        </article>
+        <article class="lp-box lp-box--5" data-stagger>
+          <div class="lp-box__text"><span class="lp-box__n">2</span><h3 class="lp-h3">Make with Sloosh</h3><p class="lp-p">Sloosh, our AI studio, makes images, videos and ads from what's on the shelves.</p></div>
+          <div class="lp-box__media lp-ads">
+            <img src="/landing/img/ad-weekend-2-for-699.webp" width="480" height="480" alt="Weekend offer ad: two pizzas for ₹699." loading="lazy">
+            <img src="/landing/img/ad-burrata-special.webp" width="480" height="480" alt="Burrata special ad." loading="lazy">
+            <img src="/landing/img/ad-late-night-delivery.webp" width="480" height="480" alt="Late night delivery ad." loading="lazy">
+            <img src="/landing/img/ad-family-box.webp" width="480" height="480" alt="Family box ad." loading="lazy">
           </div>
-          <div class="lp-pane" id="loop-p2" role="tabpanel" aria-labelledby="loop-t2" tabindex="0" hidden>
-            <div class="lp-board lp-board--grid">
-              <span class="lp-ad"><img src="/landing/img/ad-weekend-2-for-699.webp" width="480" height="480" alt="Weekend offer ad: two pizzas for ₹699." loading="lazy"></span>
-              <span class="lp-ad"><img src="/landing/img/ad-burrata-special.webp" width="480" height="480" alt="Burrata special ad." loading="lazy"></span>
-              <span class="lp-ad"><img src="/landing/img/ad-late-night-delivery.webp" width="480" height="480" alt="Late night delivery ad." loading="lazy"></span>
-              <span class="lp-ad"><img src="/landing/img/ad-family-box.webp" width="480" height="480" alt="Family box ad." loading="lazy"></span>
-            </div>
-          </div>
-          <div class="lp-pane" id="loop-p3" role="tabpanel" aria-labelledby="loop-t3" tabindex="0" hidden>
-            <div class="lp-board"><div class="lp-card" data-learnings><noscript><p class="lp-p">Last night's new rules, such as “Keep the crust golden, never charred”.</p></noscript></div></div>
-          </div>
-        </div>
+        </article>
+        <article class="lp-box lp-box--12 lp-box--row" data-stagger>
+          <div class="lp-box__text"><span class="lp-box__n">3</span><h3 class="lp-h3">Teach it back</h3><p class="lp-p">Each night, Warehouse turns what it learned into new rules. Review each one, or let them save on their own.</p></div>
+          <div class="lp-box__media lp-box__media--card"><div class="lp-card" data-learnings><noscript><p class="lp-p">Last night's new rules, such as “Keep the crust golden, never charred”.</p></noscript></div></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 6 · Setup (mirrored: media right) -->
-  <section id="setup" class="lp-sec lp-split lp-split--flip" aria-labelledby="setup-h">
+  <!-- 6 · Setup, as a bento -->
+  <section id="setup" class="lp-sec" aria-labelledby="setup-h">
     <div class="lp-col">
-      <div class="lp-head">
+      <div class="lp-head lp-head--c">
         <p class="lp-eyebrow" data-stagger>Setup</p>
         <h2 id="setup-h" class="lp-h2" data-stagger>Connect once. It fills itself.</h2>
       </div>
-      <div class="lp-split__row">
-        <div class="lp-list" role="tablist" aria-orientation="vertical" aria-label="Steps of setup" data-stagger>
-          <button type="button" class="lp-item" role="tab" id="setup-t1" aria-controls="setup-p1" aria-selected="true"><span class="lp-item__n">1</span><span class="lp-item__t">Import your sources</span><span class="lp-item__d">Connect your website, Instagram, Meta ads and YouTube. Warehouse sorts what it finds onto the shelves.</span></button>
-          <button type="button" class="lp-item" role="tab" id="setup-t2" aria-controls="setup-p2" aria-selected="false" tabindex="-1"><span class="lp-item__n">2</span><span class="lp-item__t">A DESIGN.md, written for you</span><span class="lp-item__d">One file with your colours, type and rules, written so AI tools can follow it. Made from your brand kit.</span></button>
-          <button type="button" class="lp-item" role="tab" id="setup-t3" aria-controls="setup-p3" aria-selected="false" tabindex="-1"><span class="lp-item__n">3</span><span class="lp-item__t">Your website, recorded</span><span class="lp-item__d">Screen recordings and screenshots of your site, ready for Claude to look at.</span></button>
-        </div>
-        <div class="lp-split__media" data-stagger>
-          <div class="lp-pane" id="setup-p1" role="tabpanel" aria-labelledby="setup-t1" tabindex="0">
-            <div class="lp-board"><div class="lp-card" data-sources><noscript><p class="lp-p">Olio Pizza's demo sources: website, Instagram, Meta ads and YouTube.</p></noscript></div></div>
-          </div>
-          <div class="lp-pane" id="setup-p2" role="tabpanel" aria-labelledby="setup-t2" tabindex="0" hidden>
-            <div class="lp-board"><div class="lp-card" data-design><noscript><p class="lp-p">Olio Pizza's DESIGN.md.</p></noscript></div></div>
-          </div>
-          <div class="lp-pane" id="setup-p3" role="tabpanel" aria-labelledby="setup-t3" hidden>
+      <div class="lp-bento">
+        <article class="lp-box lp-box--6" data-stagger>
+          <div class="lp-box__text"><h3 class="lp-h3">Import your sources</h3><p class="lp-p">Connect your website, Instagram, Meta ads and YouTube. Warehouse sorts what it finds onto the shelves.</p></div>
+          <div class="lp-box__media lp-box__media--card"><div class="lp-card" data-sources><noscript><p class="lp-p">Sources: website, Instagram, Meta ads and YouTube.</p></noscript></div></div>
+        </article>
+        <article class="lp-box lp-box--6" data-stagger>
+          <div class="lp-box__text"><h3 class="lp-h3">A DESIGN.md, written for you</h3><p class="lp-p">One file with your colours, type and rules, made from your brand kit, so any AI tool can follow it.</p></div>
+          <div class="lp-box__media lp-box__media--card"><div class="lp-card" data-design><noscript><p class="lp-p">Olio Pizza's DESIGN.md.</p></noscript></div></div>
+        </article>
+        <article class="lp-box lp-box--12 lp-box--row" data-stagger>
+          <div class="lp-box__text"><h3 class="lp-h3">Your website, recorded</h3><p class="lp-p">Screen recordings and screenshots of your site, on the shelves from day one.</p></div>
+          <div class="lp-box__media lp-box__media--video">
             <figure class="lp-frame lp-video">
-              <video data-src="/landing/img/site-recording.mp4" data-poster="/landing/img/site-recording.webp" muted loop playsinline preload="none" width="960" height="600" aria-describedby="setup-vc"></video>
+              <video data-src="/landing/img/site-recording.mp4" data-poster="/landing/img/site-recording.webp" muted loop playsinline preload="none" width="960" height="600" aria-describedby="rec-vc"></video>
               <button type="button" class="lp-video__btn" aria-label="Pause the recording" data-video-btn hidden><svg class="lp-video__pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="lp-video__play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
-              <figcaption id="setup-vc" class="ds-sr-only">A screen recording scrolling through the demo Olio Pizza website.</figcaption>
+              <figcaption id="rec-vc" class="ds-sr-only">A screen recording scrolling through the Olio Pizza website.</figcaption>
             </figure>
           </div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- 7 · On the shelves (brand.ai's use-case library) -->
-  <section class="lp-sec lp-lib" aria-labelledby="lib-h">
-    <div class="lp-col">
-      <div class="lp-head lp-head--c">
-        <p class="lp-eyebrow" data-stagger>On the shelves</p>
-        <h2 id="lib-h" class="lp-h2" data-stagger>Olio Pizza's demo files, on the shelves.</h2>
-      </div>
-      <div class="lp-lib__body" data-stagger data-lib><noscript><p class="lp-p">Olio Pizza's demo files: images, videos, ads and the category.</p></noscript></div>
-    </div>
-  </section>
-
-  <!-- 8 · Curefoods (brand.ai's testimonials, without invented quotes) -->
-  <section class="lp-sec lp-live" aria-labelledby="live-h">
-    <div class="lp-col">
-      <div class="lp-head lp-head--c">
-        <p class="lp-eyebrow" data-stagger>Design partner</p>
-        <h2 id="live-h" class="lp-h2 lp-h2--xl" data-stagger>Curefoods is our first design partner.</h2>
-        <p class="lp-lead" data-stagger>Olio Pizza, one of their brands, has the first Warehouse. The Olio pictures on this page are demo assets we made for it.</p>
-        <div class="lp-cta" data-stagger>
-          <div class="lp-acts"><a class="ds-btn ds-btn--secondary ds-btn--lg" href="/?demo=olio">Look around Olio Pizza's demo</a></div>
-          <p class="lp-note">The demo is today's app, which sorts Olio Pizza's files into seven folders.</p>
-        </div>
-      </div>
-      <div class="lp-trio" data-stagger>
-        <img src="/landing/img/img-storefront-night.webp" width="720" height="720" alt="A pizza shop at night." loading="lazy">
-        <img src="/landing/img/img-dough-toss.webp" width="720" height="720" alt="A chef tossing pizza dough." loading="lazy">
-        <img src="/landing/img/img-slice-in-hand.webp" width="720" height="720" alt="A slice of pizza in hand." loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 · Three workshops (brand.ai's news grid) -->
-  <section class="lp-sec lp-steps" aria-labelledby="steps-h">
+  <!-- 7 · Three workshops, as a timeline -->
+  <section id="workshops" class="lp-sec lp-work" aria-labelledby="work-h">
     <div class="lp-col">
       <div class="lp-head">
         <p class="lp-eyebrow" data-stagger>Getting started</p>
-        <h2 id="steps-h" class="lp-h2" data-stagger>Live in three workshops.</h2>
-        <p class="lp-lead" data-stagger>Three sessions, from install to first flyer.</p>
+        <h2 id="work-h" class="lp-h2" data-stagger>Live in three workshops.</h2>
+        <p class="lp-lead" data-stagger>Three sessions with our team, from empty shelves to your first flyer.</p>
       </div>
-      <ol class="lp-grid3">
-        <li class="lp-step" data-stagger>
-          <div class="lp-step__img lp-step__img--marks" aria-hidden="true"><span><!-- build:claude-mark -->
-    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.3" stroke-linecap="round"><path d="M12 12L12.00 1.60"/><path d="M12 12L15.80 5.42"/><path d="M12 12L20.14 7.30"/><path d="M12 12L20.00 12.00"/><path d="M12 12L21.35 17.40"/><path d="M12 12L15.60 18.24"/><path d="M12 12L12.00 21.80"/><path d="M12 12L7.80 19.27"/><path d="M12 12L3.17 17.10"/><path d="M12 12L4.60 12.00"/><path d="M12 12L4.21 7.50"/><path d="M12 12L7.90 4.90"/></g></svg>
-    <!-- /build:claude-mark --></span><i>+</i><img src="/assets/brand/favicon-light.svg?v=bw" alt="" width="64" height="64"></div>
-          <p class="lp-step__n">Workshop 1</p>
-          <h3 class="lp-h3">Install the plugin</h3>
-          <p class="lp-p">Add Sloosh, our plugin, to Claude.</p>
+      <ol class="lp-time">
+        <li class="lp-stage" style="--k:0" data-stagger>
+          <div class="lp-stage__img"><img src="/landing/img/site-home.webp" width="960" height="600" alt="" loading="lazy"></div>
+          <span class="lp-chip">Workshop 1</span>
+          <h3 class="lp-h3">Move in</h3>
+          <p class="lp-p">Connect your website, socials and ads. The shelves fill themselves while we talk.</p>
         </li>
-        <li class="lp-step" data-stagger>
-          <div class="lp-step__img lp-step__img--wide"><img src="/landing/img/site-home.webp" width="960" height="600" alt="" loading="lazy"></div>
-          <p class="lp-step__n">Workshop 2</p>
-          <h3 class="lp-h3">Bring in the brand</h3>
-          <p class="lp-p">Your site and socials land on the shelves, sorted.</p>
-        </li>
-        <li class="lp-step" data-stagger>
-          <div class="lp-step__img"><img src="/landing/img/ad-new-store-launch.webp" width="768" height="480" alt="" loading="lazy"></div>
-          <p class="lp-step__n">Workshop 3</p>
+        <li class="lp-stage" style="--k:1" data-stagger>
+          <div class="lp-stage__img"><img src="/landing/img/ad-new-store-launch.webp" width="768" height="480" alt="" loading="lazy"></div>
+          <span class="lp-chip">Workshop 2</span>
           <h3 class="lp-h3">Make the first flyer</h3>
-          <p class="lp-p">You leave with a flyer, and a Warehouse that remembers how it was made.</p>
+          <p class="lp-p">Your team makes a flyer with Sloosh, from what's on the shelves.</p>
+        </li>
+        <li class="lp-stage" style="--k:2" data-stagger>
+          <div class="lp-stage__img lp-stage__img--card"><div class="lp-card lp-card--mini" data-rule></div></div>
+          <span class="lp-chip">Workshop 3</span>
+          <h3 class="lp-h3">Set the rules</h3>
+          <p class="lp-p">Review the first night's learnings, and choose what saves on its own.</p>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- 10 · Closing call to action -->
+  <!-- 8 · The last ask -->
   <section class="lp-sec lp-end" aria-labelledby="end-h">
-    <div class="lp-col lp-head lp-head--c">
-      <span class="lp-tile lp-pearl" data-stagger aria-hidden="true"><img src="/assets/brand/favicon-dark.svg?v=bw" alt="" width="56" height="56"></span>
-      <h2 id="end-h" class="lp-h2 lp-h2--xl" data-stagger>See a Warehouse up close.</h2>
-      <p class="lp-lead" data-stagger>Olio Pizza's Warehouse is open to look around.</p>
-      <div class="lp-cta" data-stagger>
-        <div class="lp-acts"><a class="ds-btn ds-btn--primary ds-btn--lg" href="/?demo=olio">Look around Olio Pizza's demo</a></div>
-        <p class="lp-note">The demo is today's app, which sorts Olio Pizza's files into seven folders.</p>
+    <div class="lp-col">
+      <div class="lp-endcard" data-stagger>
+        <h2 id="end-h" class="lp-h2 lp-h2--xl">Give your brand a Warehouse.</h2>
+        <p class="lp-lead">Everything it owns, in one place, on shelves.</p>
+        <div class="lp-acts">
+          <a class="ds-btn ds-btn--primary ds-btn--lg" href="https://shopos.ai/contact-sales#contact-form">Get started</a>
+          <a class="ds-btn ds-btn--secondary ds-btn--lg" href="/">Sign in</a>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
-<!-- 11 · Footer, under the page, shown as the page scrolls off it -->
+<!-- 9 · Footer, under the page, shown as the page scrolls off it (after shopos.ai's) -->
 <footer class="lp-foot" data-foot>
-  <div class="lp-col lp-foot__in">
-    <img src="/assets/brand/logo-ink.svg" alt="" width="92" height="24">
-    <p class="lp-p">Warehouse is made by ShopOS.</p>
-    <nav class="lp-foot__links" aria-label="Footer">
-      <a href="/">Sign in</a>
-      <a href="https://shopos.ai" rel="noopener">ShopOS</a>
-    </nav>
-    <p class="lp-foot__c">© 2026 ShopOS</p>
+  <div class="lp-col">
+    <div class="lp-foot__top">
+      <img src="/assets/brand/logo-white.svg" alt="ShopOS" width="92" height="24">
+      <p>Warehouse is made by ShopOS.</p>
+    </div>
+    <div class="lp-foot__cols">
+      <nav aria-labelledby="ft-wh"><p id="ft-wh" class="lp-foot__h">Warehouse</p><a href="#shelves">Shelves</a><a href="#loop">How it works</a><a href="#setup">Setup</a><a href="#workshops">Workshops</a><a href="/">Sign in</a></nav>
+      <nav aria-labelledby="ft-co"><p id="ft-co" class="lp-foot__h">ShopOS</p><a href="https://shopos.ai/about-us">About</a><a href="https://shopos.ai/products/sloosh">Sloosh</a><a href="https://shopos.ai/careers">Careers</a><a href="https://shopos.ai/blog">Blog</a><a href="https://shopos.ai/research">Research</a></nav>
+      <nav aria-labelledby="ft-ct"><p id="ft-ct" class="lp-foot__h">Contact</p><a href="mailto:hi@shopos.ai">hi@shopos.ai</a><a href="https://shopos.ai/contact-sales#contact-form">Talk to us</a></nav>
+      <nav aria-labelledby="ft-fo"><p id="ft-fo" class="lp-foot__h">Follow us</p><a href="https://www.linkedin.com/company/shopos-ai/" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/shop.os.ai/" rel="noopener">Instagram</a><a href="https://x.com/shoposai" rel="noopener">X</a><a href="https://www.behance.net/shoposai" rel="noopener">Behance</a></nav>
+    </div>
+    <div class="lp-foot__base">
+      <nav aria-label="Legal"><a href="https://shopos.ai/privacy-policy">Privacy</a><a href="https://shopos.ai/terms-of-use">Terms</a></nav>
+      <p>© 2026 ShopOS</p>
+    </div>
   </div>
 </footer>
 
 <script src="/js/icons.js?v=132" defer></script>
 <script src="/js/data.js?v=137" defer></script>
 <script src="/js/marks.js?v=1" defer></script>
-<script src="/landing/landing.js?v=4" defer></script>
+<script src="/landing/landing.js?v=5" defer></script>
 </body>
 </html>

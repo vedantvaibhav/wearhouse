@@ -1,54 +1,60 @@
 /* Warehouse landing page. Built on the app's own tokens (css/tokens.css), components (css/components.css),
-   colours and radii (css/linear.css) and its shelf, sleeve and cover styles (css/app.css). This file only lays the
-   page out: the column is the app's wall width (--wall-w, 1040px) with the app's page padding.
-   Like the app, the page is a white panel on the grey frame; the footer waits underneath it.
-   Motion values live here as --lp-* (built from the --motion-* tokens where one exists). */
-.lp,.lp-nav{--pad:clamp(16px,3vw,40px);--frame:8px;--col:min(var(--wall-w),100vw - 2 * var(--frame) - 2 * var(--pad))}
-.lp{--gap-sec:clamp(96px,12vw,160px);--lp-lift:0 0 0 1px var(--border-secondary),var(--shadow-xl);
-  --lp-rise:24px;--lp-reveal:720ms;--lp-step:60ms;--lp-intro:1.1s;--lp-intro-step:120ms;--lp-drop:24px;--lp-drop-dur:720ms;
-  position:relative;z-index:1;margin:0 var(--frame);padding-bottom:var(--gap-sec);border-radius:0 0 var(--radius-banner) var(--radius-banner);
-  background:var(--bg-primary);color:var(--text-primary);box-shadow:var(--shadow-elevation-1);overflow:clip}
+   colours and radii (css/linear.css) and its card styles (css/app.css). This file only lays the page out: the column
+   is the app's wall width (--wall-w, 1040px) with the app's page padding. Structure after mysa.io (a left hero over
+   the product, a partner line, bentos, a stepped timeline); the footer after shopos.ai's.
+   The page is a white sheet; the black footer waits underneath it. Motion values live here as --lp-*. */
+.lp,.lp-nav,.lp-foot{--pad:clamp(16px,3vw,40px);--col:min(var(--wall-w),100vw - 2 * var(--pad))}
+.lp,.lp-nav,.lp-foot{--ink:#0b0b0c}
+body{background:#0b0b0c}   /* what shows past the page's ends (overscroll) is the footer's black */
+.lp{--gap-sec:clamp(96px,12vw,152px);--lp-lift:0 0 0 1px var(--border-secondary),var(--shadow-xl);
+  --lp-rise:24px;--lp-reveal:720ms;--lp-step:70ms;--lp-intro:1.1s;--lp-intro-step:110ms;
+  position:relative;z-index:1;padding-bottom:var(--gap-sec);border-radius:0 0 var(--radius-banner) var(--radius-banner);
+  background:var(--bg-primary);color:var(--text-primary);overflow:clip}
 .lp-col{width:min(var(--wall-w),100% - 2 * var(--pad));margin-inline:auto}
 .lp-sec{position:relative;padding-top:var(--gap-sec)}
 
-/* ---------- type: Manrope on the app's display ladder (72 / 60 / 48), at the app's 500 weight and -0.02em ---------- */
-.lp-eyebrow{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);color:var(--text-secondary)}
-.lp-h1,.lp-h2,.lp-h3,.lp-statement{margin:0;font-family:var(--font-display);font-weight:var(--font-medium);letter-spacing:-0.02em;text-wrap:balance}
-.lp-h1{font-size:clamp(40px,6.2vw,var(--display-2xl));line-height:1.06}
-.lp-h2{font-size:clamp(30px,4.4vw,var(--display-lg));line-height:1.12}
-.lp-h2--xl{font-size:clamp(34px,5.4vw,var(--display-xl))}
-.lp-h3{font-size:var(--text-xl);line-height:var(--text-xl--lh);font-weight:var(--font-semibold);letter-spacing:-0.01em}
-.lp-lead{margin:0;max-width:34em;font-size:clamp(17px,1.5vw,var(--text-xl));line-height:1.55;color:var(--text-secondary);text-wrap:pretty}
-.lp-p{margin:0;font-size:var(--text-md);line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+/* ---------- type: Manrope on the app's display ladder, a step heavier than the app (600 for headings, 500 for text) ---------- */
+.lp-eyebrow{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-semibold);color:var(--text-tertiary)}
+.lp-h1,.lp-h2,.lp-h3,.lp-statement{margin:0;font-family:var(--font-display);font-weight:var(--font-semibold);letter-spacing:-0.03em;text-wrap:balance}
+.lp-h1{font-size:clamp(44px,7vw,84px);line-height:1.02}
+.lp-h2{font-size:clamp(32px,4.4vw,var(--display-lg));line-height:1.1}
+.lp-h2--xl{font-size:clamp(36px,5.4vw,var(--display-xl))}
+.lp-h3{font-size:var(--text-xl);line-height:var(--text-xl--lh);letter-spacing:-0.015em}
+.lp-lead{margin:0;max-width:34em;font-size:clamp(17px,1.5vw,var(--text-xl));line-height:1.55;font-weight:var(--font-medium);color:var(--text-secondary);text-wrap:pretty}
+.lp-p{margin:0;font-size:var(--text-md);line-height:1.6;font-weight:var(--font-medium);color:var(--text-secondary);text-wrap:pretty}
 .lp-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:720px}
 .lp-head--c{align-items:center;text-align:center;margin-inline:auto}
-.lp-cta{display:flex;flex-direction:column;align-items:inherit;gap:12px;margin-top:16px}
 .lp-acts{display:flex;flex-wrap:wrap;gap:10px}
-.lp-head--c .lp-acts,.lp-hero__text .lp-acts{justify-content:center}
-.lp-note{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-tertiary);text-wrap:balance}
+.lp .ds-btn{font-weight:var(--font-semibold)}
 .lp .ds-btn:active{transform:scale(.985)}
 
-/* ---------- nav: the app's top bar, lifted into a floating pill on the page's column ---------- */
+/* ---------- nav: a black bar, floating on the page's column ---------- */
 .lp-skip{position:fixed;left:16px;top:16px;z-index:30;padding:8px 12px;border-radius:var(--radius-control);background:var(--cta-solid);color:var(--cta-fg);transform:translateY(-200%)}
 .lp-skip:focus-visible{transform:none;outline:none;box-shadow:var(--ring)}
 .lp-nav{position:fixed;top:12px;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
 .lp-nav__bar{position:relative;display:flex;align-items:center;gap:24px;width:var(--col);height:56px;padding:0 10px 0 18px;border-radius:var(--radius-card);
-  background:rgb(255 255 255 / .82);-webkit-backdrop-filter:var(--backdrop-blur-md) saturate(1.4);backdrop-filter:var(--backdrop-blur-md) saturate(1.4);box-shadow:inset 0 0 0 1px var(--border-secondary);pointer-events:auto}
-.lp-nav__bar::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--shadow-lg);opacity:0;transition:opacity var(--motion-duration-appear) var(--motion-ease-out);pointer-events:none}
+  background:rgb(11 11 12 / .92);-webkit-backdrop-filter:var(--backdrop-blur-md) saturate(1.4);backdrop-filter:var(--backdrop-blur-md) saturate(1.4);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08);pointer-events:auto}
+.lp-nav__bar::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--shadow-xl);opacity:0;transition:opacity var(--motion-duration-appear) var(--motion-ease-out);pointer-events:none}
 .lp-nav.is-up .lp-nav__bar::after{opacity:1}
-.lp-nav__brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.lp-nav__brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
 .lp-nav__logo{display:block;height:20px;width:auto}
-.lp-nav__name{padding-left:10px;border-left:1px solid var(--border-primary);font-size:var(--text-sm);font-weight:var(--font-semibold);line-height:20px}
-.lp-nav__links{display:flex;gap:4px;margin-left:auto}
-.lp-nav__links a{padding:6px 10px;border-radius:var(--radius-control-sm);font-size:var(--text-sm);font-weight:var(--font-medium);color:var(--text-secondary);text-decoration:none;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard)}
-.lp-nav__links a:hover{background:var(--bg-tertiary);color:var(--text-primary)}
-.lp-nav a:focus-visible{outline:none;box-shadow:var(--ring)}
+.lp-nav__name{padding-left:10px;border-left:1px solid rgb(255 255 255 / .24);font-size:var(--text-sm);font-weight:var(--font-semibold);line-height:20px}
+.lp-nav__links{display:flex;gap:2px;margin-left:auto}
+.lp-nav__links a{padding:6px 12px;border-radius:var(--radius-control-sm);font-size:var(--text-sm);font-weight:var(--font-semibold);color:rgb(255 255 255 / .72);text-decoration:none;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),color var(--motion-duration-fast) var(--motion-ease-standard)}
+.lp-nav__links a:hover{background:rgb(255 255 255 / .1);color:#fff}
+.lp-nav__cta{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:var(--radius-control);background:#fff;color:var(--ink);font-size:var(--text-sm);font-weight:var(--font-semibold);text-decoration:none;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard),transform var(--motion-duration-fast) var(--motion-ease-standard)}
+.lp-nav__cta:hover{background:rgb(255 255 255 / .86)}
+.lp-nav__cta:active{transform:scale(.97)}
+.lp-nav a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--ink),0 0 0 4px #fff}
 
-/* ---------- 1 · hero: the words, then the nine shelves in a Warehouse window ---------- */
-.lp-hero{padding-top:clamp(132px,15vw,184px)}
-.lp-hero__text{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
-.lp-hero__text .lp-h1{max-width:12em}
-.lp-hero__media{margin:clamp(56px,7vw,88px) auto 0}
+/* ---------- 1 · hero: the words on the left, then the app itself ---------- */
+.lp-hero{padding-top:clamp(128px,14vw,176px)}
+.lp-hero__text{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.lp-hero__text .lp-h1{max-width:11em}
+.lp-hero__text .lp-acts{margin-top:8px}
+.lp-hero__media{margin-top:clamp(48px,6vw,72px)}
+.lp-shot{position:relative;overflow:hidden;border-radius:var(--radius-banner);background:var(--bg-frame);box-shadow:var(--lp-lift)}
+.lp-shot img{display:block;width:100%;height:auto}
 
 /* pearl: where Warehouse has no rule, a faint iridescent sheen behind a thing (after dopedrop.app).
    It sits under the thing's own children, which carry their own backgrounds. */
@@ -56,70 +62,50 @@
 .lp-pearl::before{content:"";position:absolute;z-index:-1;inset:-6% -4% -10%;border-radius:50%;
   background:conic-gradient(from 210deg,#ffd9e4,#e6dcff,#d3f0ff,#d8fbe6,#fff1cf,#ffd9e4);filter:blur(56px);opacity:.75;pointer-events:none}
 
-/* the window: the app's top bar over the app's wall */
-.lp-app{border-radius:var(--radius-banner);box-shadow:var(--lp-lift)}
-.lp-app__bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:var(--radius-banner) var(--radius-banner) 0 0;background:var(--bg-primary);border-bottom:1px solid var(--border-tertiary);font-size:var(--text-sm)}
-.lp-app__bar > img{height:16px;width:auto}
-.lp-app__name{padding-left:10px;border-left:1px solid var(--border-primary);font-weight:var(--font-semibold);line-height:16px}
-.lp-app__crumb{color:var(--text-tertiary)}
-.lp-app__crumb::before{content:"/";margin-right:10px;color:var(--border-primary)}
-.lp-app__search{display:inline-flex;align-items:center;gap:8px;width:min(280px,40%);height:32px;margin-left:auto;padding:0 6px 0 10px;border-radius:var(--radius-control);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-secondary);color:var(--text-tertiary);white-space:nowrap;overflow:hidden}
-.lp-app__search svg{width:14px;height:14px;flex:none}
-.lp-app__search kbd{margin-left:auto;padding:0 6px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--border-secondary);font:inherit;font-size:var(--text-xs);line-height:20px}
-.lp-app__wall{--wallpad:clamp(12px,3vw,40px);padding:clamp(28px,4vw,48px) var(--wallpad) clamp(24px,3vw,36px);border-radius:0 0 var(--radius-banner) var(--radius-banner);background:var(--wall-bg)}
-.lp-shelf-set{--sw:clamp(84px,(var(--col) - 2 * var(--wallpad) - 2 * var(--over) - (var(--per) - 1) * var(--gap)) / var(--per),168px);margin-top:0;gap:clamp(28px,4vh,40px)}
-.lp-shelf-set--3{display:none}
-.lp-shelf-set .sleeve{cursor:default}
-.lp-shelf-set .label__n{font-size:var(--text-sm)}
+/* ---------- 2 · design partner: one line between two rules ---------- */
+.lp-partner{padding-top:clamp(72px,9vw,112px)}
+.lp-partner__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;align-items:baseline;padding:32px 0;border-block:1px solid var(--border-secondary)}
+.lp-partner__line{margin:0;max-width:30em;font-family:var(--font-display);font-size:clamp(22px,2.4vw,30px);line-height:1.3;font-weight:var(--font-semibold);letter-spacing:-0.02em;color:var(--text-tertiary);text-wrap:balance}
+.lp-partner__line b{font-weight:inherit;color:var(--text-primary)}
 
-/* ---------- 3 · the nine shelves, one line each ---------- */
-.lp-nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(40px,5vw,56px) 0 0;padding:0;list-style:none}
-.lp-nine__i{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--radius-card);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
-.lp-nine__i > span:last-child{display:flex;flex-direction:column;min-width:0}
-.lp-nine__i b{font-size:var(--text-md);font-weight:var(--font-semibold)}
-.lp-nine__i b + span{font-size:var(--text-sm);color:var(--text-secondary);text-wrap:balance}
-.lp-nine__ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:var(--radius-tile);background:var(--bg-primary);box-shadow:inset 0 0 0 1px var(--border-secondary),inset 0 -3px 0 var(--g);color:var(--fg-secondary)}
-.lp-nine__ic svg{width:20px;height:20px}
+/* ---------- 3 · the seven shelves: the words left, one row per shelf right ---------- */
+.lp-shelves__in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:start}
+.lp-shelves__head{position:sticky;top:120px}
+.lp-seven{margin:0;padding:0;list-style:none;border-top:1px solid var(--border-secondary)}
+.lp-seven__i{display:flex;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid var(--border-secondary)}
+.lp-seven__ic{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:var(--radius-tile);background:var(--bg-primary);box-shadow:inset 0 0 0 1px var(--border-secondary),inset 0 -3px 0 var(--g);color:var(--fg-secondary)}
+.lp-seven__ic svg{width:20px;height:20px}
+.lp-seven__t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lp-seven__t b{font-size:var(--text-lg);line-height:var(--text-lg--lh);font-weight:var(--font-semibold);letter-spacing:-0.01em}
+.lp-seven__t span{font-size:var(--text-md);font-weight:var(--font-medium);color:var(--text-secondary);text-wrap:pretty}
 
 /* ---------- 4 · thesis: one two-tone line ---------- */
-.lp-statement{max-width:19em;margin-inline:auto;font-size:clamp(28px,3.9vw,var(--display-lg));line-height:1.18;text-align:center;color:var(--text-tertiary)}
+.lp-statement{max-width:19em;margin-inline:auto;font-size:clamp(30px,4vw,var(--display-lg));line-height:1.16;text-align:center;color:var(--text-tertiary)}
 .lp-statement span{color:var(--text-primary)}
 
-/* ---------- 5, 6 · split: media one side, a list of three on the other; the second one mirrored ---------- */
-.lp-split__row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:clamp(40px,5vw,64px)}
-.lp-split--flip .lp-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-/* the tab list comes first in the source (focus order); the picture keeps its place.
-   The box keeps one size whichever pane shows, so picking a tab never moves the page. */
-.lp-split__media{order:-1;position:relative;aspect-ratio:5 / 4}
-.lp-split--flip .lp-split__media{order:2}
-.lp-pane[hidden]{display:none}
-.lp-split__media > .lp-pane{position:absolute;inset:0;container-type:size}
-.lp-split__media > .lp-pane > *{height:100%}
-.lp-pane:focus-visible{outline:none;border-radius:var(--radius-banner);box-shadow:var(--ring)}
-.lp-frame{position:relative;overflow:hidden;margin:0;border-radius:var(--radius-banner);background:var(--bg-frame);box-shadow:var(--lp-lift)}
-.lp-frame img,.lp-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
-.lp-board{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(16px,3vw,32px);border-radius:var(--radius-banner);background:var(--wall-bg);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
-.lp-board--grid{--bpad:clamp(16px,3vw,32px);--ad:calc((min(100cqw,100cqh) - 2 * var(--bpad) - 12px) / 2);padding:var(--bpad);
-  grid-template:repeat(2,var(--ad)) / repeat(2,var(--ad));gap:12px;place-content:center}
-/* each ad stays a whole square: the largest that fits its cell, centred in it */
-.lp-ad img{display:block;width:var(--ad);height:var(--ad);border-radius:var(--radius-tile);box-shadow:var(--shadow-md)}
+/* ---------- 5, 6 · bentos: grey boxes, the words at the top, the picture under them ---------- */
+.lp-bento{--bpad:clamp(24px,2.6vw,32px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.lp-box{position:relative;display:flex;flex-direction:column;gap:28px;min-width:0;overflow:hidden;padding:var(--bpad);border-radius:var(--radius-banner);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
+.lp-box--5{grid-column:span 5}
+.lp-box--6{grid-column:span 6}
+.lp-box--7{grid-column:span 7}
+.lp-box--12{grid-column:span 12}
+.lp-box__text{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:30em}
+.lp-box__n{display:grid;place-items:center;width:28px;height:28px;margin-bottom:8px;border-radius:var(--radius-full);background:var(--ink);color:#fff;font-size:var(--text-sm);font-weight:var(--font-semibold);font-variant-numeric:tabular-nums}
+.lp-box__media{flex:1;min-width:0;min-height:280px;display:grid;grid-template-columns:minmax(0,1fr);place-items:center}
+/* a box laid out across: the words left, the picture right */
+.lp-box--row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lp-box--row .lp-box__media{min-height:0}
+/* the brand kit screenshot peeks in from the box's bottom right */
+.lp-box__media--peek{position:relative;min-height:320px;margin:0 calc(-1 * var(--bpad)) calc(-1 * var(--bpad)) 0}
+.lp-box__media--peek picture{position:absolute;inset:0;overflow:hidden;border-radius:var(--radius-card) 0 0 0;box-shadow:var(--lp-lift)}
+.lp-box__media--peek img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+/* the four ads Sloosh made */
+.lp-ads{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;place-items:stretch;align-content:end}
+.lp-ads img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--radius-tile);box-shadow:var(--shadow-md)}
+.lp-box__media--video{display:block}
 
-.lp-list{display:flex;flex-direction:column;gap:4px}
-.lp-item{position:relative;display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:6px;width:100%;padding:16px 16px 16px 20px;border:0;border-radius:var(--radius-card);background:transparent;text-align:left;cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard)}
-.lp-item::before{content:"";position:absolute;left:4px;top:18px;bottom:18px;width:2px;border-radius:2px;background:var(--fg-primary);transform:scaleY(0);transform-origin:50% 0;transition:transform var(--motion-duration-appear) var(--motion-ease-out)}
-.lp-item[aria-selected="true"]::before{transform:scaleY(1)}
-.lp-item:hover{background:var(--bg-secondary)}
-.lp-item:focus-visible{outline:none;box-shadow:var(--ring)}
-.lp-item__n{grid-row:1;align-self:center;font-size:var(--text-sm);font-weight:var(--font-medium);font-variant-numeric:tabular-nums;color:var(--text-tertiary)}
-.lp-item__t{font-size:var(--text-xl);line-height:var(--text-xl--lh);font-weight:var(--font-semibold);letter-spacing:-0.01em;color:var(--text-tertiary);text-wrap:balance;transition:color var(--motion-duration-base) var(--motion-ease-standard)}
-.lp-item__d{grid-column:2;font-size:var(--text-md);line-height:1.55;color:var(--text-secondary)}
-.lp-item[aria-selected="true"] .lp-item__t,.lp-item:hover .lp-item__t{color:var(--text-primary)}
-
-/* a pane the visitor picks comes in: a fade and a slight settle */
-.lp-split__media > .lp-pane.is-picked{animation:lp-pane var(--motion-duration-appear) var(--motion-ease-out) both}
-@keyframes lp-pane{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
-
-/* the app's cards, drawn small: learnings, sources, DESIGN.md */
+/* the app's cards, drawn small: learnings, sources, DESIGN.md, one rule */
 .lp-card{justify-self:center;width:100%;max-width:440px;padding:8px;border-radius:var(--radius-card);background:var(--bg-primary);box-shadow:var(--lp-lift);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
 .lp-card__head{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-bottom:1px solid var(--border-tertiary)}
 .lp-card__head b{font-weight:var(--font-semibold)}
@@ -130,7 +116,7 @@
 .lp-rows li{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px}
 .lp-rows li + li{border-top:1px solid var(--border-tertiary)}
 .lp-rows__t{flex:1;min-width:0;display:flex;flex-direction:column;font-weight:var(--font-medium)}
-.lp-rows__t small{font-size:var(--text-xs);font-weight:var(--font-regular,400);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-rows__t small{font-size:var(--text-xs);font-weight:var(--font-regular);color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lp-rows__ic{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:var(--radius-sm);box-shadow:inset 0 0 0 1px var(--border-secondary)}
 .lp-rows__ic svg{width:18px;height:18px}
 .lp-ok{display:inline-flex;align-items:center;gap:4px;color:var(--text-secondary);font-size:var(--text-xs);font-weight:var(--font-medium)}
@@ -142,121 +128,100 @@
 .lp-sw{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
 
 /* the website recording and its pause button */
+.lp-frame{position:relative;overflow:hidden;margin:0;border-radius:var(--radius-card);background:var(--bg-frame);box-shadow:var(--lp-lift)}
+.lp-frame video{display:block;width:100%;height:auto;aspect-ratio:8 / 5;object-fit:cover;object-position:0 0}
 .lp-video__btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--radius-full);background:rgb(0 0 0 / .55);color:#fff;cursor:pointer;-webkit-backdrop-filter:var(--backdrop-blur-sm);backdrop-filter:var(--backdrop-blur-sm)}
 .lp-video__btn svg{width:16px;height:16px}
 .lp-video__btn:focus-visible{outline:none;box-shadow:var(--ring)}
 .lp-video__play,.lp-video__btn.is-paused .lp-video__pause{display:none}
 .lp-video__btn.is-paused .lp-video__play{display:block}
 
-/* ---------- 7 · on the shelves: line tabs, four files each ---------- */
-.lp-lib__body{margin-top:clamp(40px,5vw,56px)}
-.lp-lib__tabs{justify-content:center;margin:0 auto;width:max-content;max-width:100%}
-.lp-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.4vw,28px);margin:24px -10px 0;padding:8px 10px}
-.lp-file{margin:0;min-width:0}
-.lp-file__th{position:relative;display:block}
-.lp-file img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--radius-tile);background:var(--bg-tertiary);box-shadow:0 0 0 1px var(--border-tertiary)}
-.lp-file figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0}
-.lp-file b{font-size:var(--text-sm);font-weight:var(--font-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lp-file figcaption span{font-size:var(--text-xs);color:var(--text-tertiary)}
-.lp-cards.is-picked .lp-file{animation:lp-rise 480ms var(--motion-ease-out) both;animation-delay:calc(var(--j) * var(--lp-step))}
-@keyframes lp-rise{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+/* ---------- 7 · three workshops: a timeline that climbs left to right, over a pearl haze ---------- */
+.lp-work .lp-col{position:relative;isolation:isolate}
+.lp-work .lp-col::before{content:"";position:absolute;z-index:-1;right:-8%;top:-10%;width:70%;height:90%;
+  background:conic-gradient(from 200deg at 60% 40%,#ffd9e4,#e6dcff,#d3f0ff,#d8fbe6,#fff1cf,#ffd9e4);filter:blur(64px);opacity:.55;pointer-events:none}
+.lp-time{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;margin:clamp(48px,6vw,72px) 0 0;padding:0;list-style:none}
+/* each step sits a little higher than the one before it (the row grows to make room; nothing overlaps) */
+.lp-stage{position:relative;margin-bottom:calc(var(--k) * 56px);display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 clamp(16px,2.4vw,32px) 8px;border-left:1px solid var(--border-secondary)}
+.lp-stage:first-child{padding-left:0;border-left:0}
+.lp-stage__img{width:100%;aspect-ratio:4 / 3;margin-bottom:10px;overflow:hidden;border-radius:var(--radius-card);background:var(--bg-tertiary);box-shadow:0 0 0 1px var(--border-tertiary),var(--shadow-md)}
+.lp-stage__img img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0;transition:transform 1.2s var(--motion-ease-out)}
+.lp-stage__img--card{display:grid;place-items:center;padding:16px;background:var(--wall-bg)}
+.lp-card--mini{font-size:var(--text-xs)}
+.lp-card--mini .lp-card__head{padding:6px 8px 8px}
+.lp-card--mini .lp-rows li{min-height:0;padding:8px}
+.lp-card--mini .lp-card__foot{padding:10px 8px 6px}
+.lp-card--mini .ds-toggle__hint{display:none}
+.lp-chip{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:var(--radius-full);background:var(--ink);color:#fff;font-size:var(--text-xs);font-weight:var(--font-semibold)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lp-stage:hover .lp-stage__img img{transform:scale(1.04)}}
 
-/* ---------- 8 · Curefoods ---------- */
-.lp-live .lp-head,.lp-end .lp-head{gap:20px}
-.lp-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:clamp(48px,6vw,72px)}
-.lp-trio img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--radius-tile);object-fit:cover}
+/* ---------- 8 · the last ask: a pearl card ---------- */
+.lp-endcard{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;gap:20px;overflow:hidden;padding:clamp(64px,9vw,112px) clamp(24px,4vw,48px);border-radius:var(--radius-banner);text-align:center;background:#fbfafc;box-shadow:inset 0 0 0 1px var(--border-tertiary)}
+.lp-endcard::before{content:"";position:absolute;z-index:-1;inset:-30% -10%;background:conic-gradient(from 160deg at 50% 60%,#ffd9e4,#e6dcff,#d3f0ff,#d8fbe6,#fff1cf,#ffd9e4);filter:blur(72px);opacity:.7}
+.lp-endcard .lp-acts{justify-content:center;margin-top:8px}
 
-/* ---------- 9 · three workshops ---------- */
-.lp-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin:clamp(40px,5vw,56px) 0 0;padding:0;list-style:none}
-.lp-step{display:flex;flex-direction:column;gap:8px}
-.lp-step__img{display:grid;place-items:center;aspect-ratio:1;margin-bottom:12px;overflow:hidden;border-radius:var(--radius-tile);background:var(--bg-tertiary)}
-.lp-step__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--motion-ease-out)}
-.lp-step__img--wide img{object-position:0 50%}
-.lp-step__img--marks{display:flex;justify-content:center;gap:16px;background:var(--wall-bg);color:var(--text-tertiary)}
-.lp-step__img--marks svg,.lp-step__img--marks img{display:block;width:clamp(48px,7vw,72px);height:auto}
-.lp-step__img--marks i{font-style:normal;font-size:var(--text-xl)}
-.lp-step__n{margin:0;font-size:var(--text-sm);font-weight:var(--font-medium);font-variant-numeric:tabular-nums;color:var(--text-tertiary)}
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lp-step:hover .lp-step__img:not(.lp-step__img--marks) img{transform:scale(1.05)}}
-
-/* ---------- 10 · the last ask ---------- */
-.lp-tile{display:block;margin-bottom:12px}
-.lp-tile::before{inset:-40%;opacity:.9}
-.lp-tile img{display:block;width:96px;height:96px;padding:20px;border-radius:var(--radius-banner);background:var(--cta-solid);box-shadow:var(--shadow-xl)}
-.lp-end .lp-head > :not(.lp-tile){position:relative}   /* the tile's sheen sits under the words that follow it */
-
-/* ---------- 11 · footer: under the page, shown as the page scrolls off it ---------- */
-.lp-foot{position:sticky;bottom:0;z-index:0;padding:clamp(72px,10vw,120px) 0 40px}
+/* ---------- 9 · footer: black, under the page, shown as the page scrolls off it (after shopos.ai) ---------- */
+.lp-foot{position:sticky;bottom:0;z-index:0;padding:clamp(72px,9vw,112px) 0 32px;background:var(--ink);color:#fff}
 .lp-js .lp-foot:not(.is-near){visibility:hidden}   /* out of the first paint; shown well before it is reached */
-.lp-foot__in{display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
-.lp-foot__in > img{height:24px;width:auto}
-.lp-foot__links{display:flex;gap:24px}
-.lp-foot__links a{font-size:var(--text-sm);font-weight:var(--font-medium);color:var(--text-primary);text-underline-offset:3px}
-.lp-foot__links a:focus-visible{outline:none;border-radius:4px;box-shadow:var(--ring)}
-.lp-foot__c{margin:24px 0 0;font-size:var(--text-xs);color:var(--text-secondary)}
+.lp-foot__top{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lp-foot__top img{height:24px;width:auto}
+.lp-foot__top p{margin:0;font-size:var(--text-sm);font-weight:var(--font-medium);color:rgb(255 255 255 / .6)}
+.lp-foot__cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;margin-top:56px}
+.lp-foot__cols nav{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.lp-foot__h{margin:0 0 6px;font-size:11px;line-height:16px;font-weight:var(--font-semibold);letter-spacing:.1em;text-transform:uppercase;color:rgb(255 255 255 / .45)}
+.lp-foot a{font-size:var(--text-sm);font-weight:var(--font-medium);color:rgb(255 255 255 / .86);text-decoration:none;transition:color var(--motion-duration-fast) var(--motion-ease-standard)}
+.lp-foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.lp-foot a:focus-visible{outline:none;border-radius:4px;box-shadow:0 0 0 2px #fff}
+.lp-foot__base{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:64px;padding-top:24px;border-top:1px solid rgb(255 255 255 / .12)}
+.lp-foot__base nav{display:flex;gap:24px}
+.lp-foot__base a,.lp-foot__base p{margin:0;font-size:var(--text-xs);color:rgb(255 255 255 / .6)}
 
 /* ---------- motion ----------
-   Intro (first visit in a session): the hero's words rise 40px, 1.1s, 120ms apart. The picture is there from the
-   first paint; its sleeves drop onto their planks with the app's hop ease, 60ms apart, each plank as it shows.
-   Reveal (once per block, as it comes on screen): up 24px and in, 720ms on the app's ease-out, 60ms apart. */
+   Intro (first visit in a session): the hero's words rise 40px, 1.1s, 110ms apart. The app picture is there from
+   the first paint. Reveal (once per block, as it comes on screen): up 24px and in, 720ms on the app's ease-out. */
 .lp-intro .lp-in{animation:lp-in var(--lp-intro) var(--motion-ease-out) both;animation-delay:calc(var(--d) * var(--lp-intro-step))}
 @keyframes lp-in{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
 .lp-intro .lp-h1.lp-in{animation-name:lp-rise-h1}   /* the headline is the first paint: it settles 24px and is never hidden */
 @keyframes lp-rise-h1{from{transform:translate3d(0,24px,0)}to{transform:none}}
 .lp-motion [data-stagger]:not(.is-in){opacity:0;transform:translate3d(0,var(--lp-rise),0)}
 .lp-motion [data-stagger]{transition:opacity var(--lp-reveal) var(--motion-ease-out),transform var(--lp-reveal) var(--motion-ease-out);transition-delay:calc(var(--d,0) * var(--lp-step))}
-.lp-intro [data-drop]:not(.is-in) .sleeve{translate:0 calc(var(--lp-drop) * -1)}
-.lp-intro [data-drop] .sleeve{transition-property:transform,translate;transition-duration:520ms,var(--lp-drop-dur);transition-timing-function:cubic-bezier(.22,1,.36,1),var(--motion-ease-hop);transition-delay:0s,calc(240ms + var(--i) * var(--lp-step))}
-
-/* short desktop screens: the hero's first plank lands on screen */
-@media (min-width:768px) and (max-height:920px){
-  .lp-hero{padding-top:clamp(112px,12vw,136px)}
-  .lp-hero__media{margin-top:clamp(40px,4vw,48px)}
-}
-
-@media (min-width:768px) and (max-height:820px){
-  .lp-hero{padding-top:92px}
-  .lp-hero__text{gap:16px}
-  .lp-hero__media{margin-top:32px}
-}
 
 @media (prefers-reduced-motion: reduce){
-  .lp *,.lp *::before,.lp *::after,.lp-nav *::after{animation:none !important;transition:none !important}
+  .lp *,.lp *::before,.lp *::after,.lp-nav *,.lp-nav *::after{animation:none !important;transition:none !important}
 }
 
-/* ---------- 900 and under: the split sections stack, the picture above its list ---------- */
+/* ---------- 900 and under: bentos stack, the shelves go under their heading, the nav keeps only Sign in ---------- */
 @media (max-width:900px){
-  .lp-split__row,.lp-split--flip .lp-split__row{grid-template-columns:minmax(0,1fr)}
-  .lp-split--flip .lp-split__media{order:-1}
-  .lp-split__media{aspect-ratio:4 / 3}
+  .lp-box--5,.lp-box--6,.lp-box--7{grid-column:span 12}
+  .lp-box--row{grid-template-columns:minmax(0,1fr)}
+  .lp-shelves__in{grid-template-columns:minmax(0,1fr)}
+  .lp-shelves__head{position:static}
+  .lp-nav__links{display:none}
+  .lp-nav__cta{margin-left:auto}
+  .lp-ads{width:min(100%,520px);justify-self:center}
+  .lp-time{grid-template-columns:minmax(0,1fr);gap:40px;max-width:560px}
+  .lp-stage,.lp-stage:first-child{margin-bottom:0;padding:0 0 0 20px;border-left:1px solid var(--border-secondary)}
 }
-/* ---------- 767 and under: three sleeves to a plank, one column ---------- */
+/* ---------- 767 and under: the timeline stacks, the footer goes two by two ---------- */
 @media (max-width:767px){
-  .lp,.lp-nav{--frame:0px}
   .lp-nav{top:8px}
   .lp-nav__bar{height:52px;gap:12px;padding:0 8px 0 14px}
-  .lp-nav__links{display:none}
-  .lp-nav .ds-btn{margin-left:auto}
-  .lp-shelf-set--5{display:none}
-  .lp-shelf-set--3{display:flex}
-  .lp-app__crumb{display:none}
-  .lp-app__search{width:auto}
-  .lp-app__search kbd{display:none}
-  .lp-item{padding:14px 12px 14px 16px}
-  .lp-item__t{font-size:var(--text-lg);line-height:var(--text-lg--lh)}
-  .lp-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
-  .lp-grid3{grid-template-columns:minmax(0,1fr)}
-  .lp-step__img{aspect-ratio:16 / 10}
+  .lp-partner__in{grid-template-columns:minmax(0,1fr);gap:12px}
+  .lp-stage__img{aspect-ratio:16 / 10}
+  .lp-foot__cols{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
   .lp-code{font-size:11px}
 }
+@media (max-width:600px){
+  .lp-shot{max-height:720px}   /* the phone shot shows its first two shelves */
+}
 @media (max-width:520px){
-  .lp-nine{grid-template-columns:minmax(0,1fr)}
-  .lp-app__search{display:none}
-  .lp-split__media{aspect-ratio:auto;min-height:400px}
+  .lp-box__media{min-height:0}
+  .lp-box__media--peek{min-height:360px}
+  .lp-foot__base{flex-direction:column;align-items:flex-start}
 }
 @media (max-width:420px){
   .lp-nav__logo{display:none}
   .lp-nav__name{padding-left:0;border-left:0}
   .lp-acts{flex-direction:column;align-items:stretch;width:100%}
   .lp-acts .ds-btn{width:100%}
-  .lp-cta{align-self:stretch}
 }
