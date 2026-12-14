@@ -1,0 +1,106 @@
+Lighthouse 13.8.0, headless Chrome (/Applications/Google Chrome.app), default throttling (mobile = simulated Moto G Power / slow 4G, desktop = --preset=desktop). 3 runs per config.
+4317 = python http.server (no compression, HTTP/1.0). 4400 = npx serve on a copy of the deployable files (brotli, HTTP/1.1) -- closer to Vercel (brotli + HTTP/2).
+
+p4317-desktop-run2.json    Performance 99                                                         FCP 0.6 s LCP 0.6 s SI 0.9 s TBT 0 ms CLS 0
+p4317-desktop-run3.json    Performance 99                                                         FCP 0.7 s LCP 0.7 s SI 0.9 s TBT 0 ms CLS 0
+p4317-desktop.json         Performance 99  Accessibility 100  Best 100  SEO 100  Agentic 100      FCP 0.6 s LCP 0.6 s SI 0.8 s TBT 0 ms CLS 0
+p4317-mobile-run2.json     Performance 89                                                         FCP 3.0 s LCP 3.0 s SI 3.0 s TBT 0 ms CLS 0.005
+p4317-mobile-run3.json     Performance 89                                                         FCP 3.0 s LCP 3.0 s SI 3.0 s TBT 0 ms CLS 0
+p4317-mobile.json          Performance 89  Accessibility 100  Best 100  SEO 100  Agentic 100      FCP 3.0 s LCP 3.0 s SI 3.0 s TBT 0 ms CLS 0.005
+p4400-desktop-run2.json    Performance 98                                                         FCP 0.5 s LCP 1.1 s SI 0.8 s TBT 0 ms CLS 0
+p4400-desktop-run3.json    Performance 100                                                        FCP 0.6 s LCP 0.6 s SI 0.8 s TBT 0 ms CLS 0
+p4400-desktop.json         Performance 100  Accessibility 100  Best 100  SEO 100  Agentic 100     FCP 0.5 s LCP 0.5 s SI 0.8 s TBT 0 ms CLS 0
+p4400-mobile-run2.json     Performance 100                                                        FCP 1.5 s LCP 1.5 s SI 1.9 s TBT 0 ms CLS 0.005
+p4400-mobile-run3.json     Performance 100                                                        FCP 1.5 s LCP 1.5 s SI 1.9 s TBT 0 ms CLS 0.005
+p4400-mobile.json          Performance 100  Accessibility 100  Best 100  SEO 100  Agentic 100     FCP 1.5 s LCP 1.5 s SI 2.0 s TBT 0 ms CLS 0.005
+
+
+=== lh/p4317-mobile.report.json 13.8.0 
+Performance: 89 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 3.0 s (score 0.49)
+  largest-contentful-paint: 3.0 s (score 0.78)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0.005 (score 1)
+  speed-index: 3.0 s (score 0.94)
+  interactive: 3.0 s (score 0.96)
+  total-byte-weight: Total size was 551 KiB (score 1)
+  bootup-time: 0.0 s (score 1)
+  mainthread-work-breakdown: 0.5 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":2.016},{"subpart":"elementRenderDelay","label":"Element render delay","duration":254.123}]
+  -- failing / opportunities:
+   [performance] first-contentful-paint score=0.49 3.0 s savings={}
+   [performance] largest-contentful-paint score=0.78 3.0 s savings={}
+   [performance] cache-insight score=0 Est savings of 512 KiB savings={"FCP":1350,"LCP":1350}
+   [performance] document-latency-insight score=0.5 Est savings of 10 KiB savings={"FCP":0,"LCP":0}
+   [performance] modern-http-insight score=0 Est savings of 150 ms savings={"FCP":150,"LCP":150}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 2,240 ms savings={"FCP":2250,"LCP":2250}
+   [performance] unminified-css score=0 Est savings of 63 KiB savings={"FCP":450,"LCP":450}
+   [performance] unminified-javascript score=0.5 Est savings of 8 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0 Est savings of 252 KiB savings={"FCP":1350,"LCP":1350}
+
+=== lh/p4317-desktop.report.json 13.8.0 
+Performance: 99 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 0.6 s (score 0.98)
+  largest-contentful-paint: 0.6 s (score 0.99)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 0.8 s (score 0.99)
+  interactive: 0.6 s (score 1)
+  total-byte-weight: Total size was 596 KiB (score 1)
+  bootup-time: 0.0 s (score 1)
+  mainthread-work-breakdown: 0.1 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":1.139},{"subpart":"elementRenderDelay","label":"Element render delay","duration":240.04}]
+  -- failing / opportunities:
+   [performance] cache-insight score=0 Est savings of 556 KiB savings={"FCP":100,"LCP":100}
+   [performance] document-latency-insight score=0.5 Est savings of 10 KiB savings={"FCP":0,"LCP":0}
+   [performance] image-delivery-insight score=0.5 Est savings of 38 KiB savings={"FCP":0,"LCP":0}
+   [performance] modern-http-insight score=0.5  savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 430 ms savings={"FCP":450,"LCP":450}
+   [performance] unminified-css score=0 Est savings of 63 KiB savings={"FCP":100,"LCP":100}
+   [performance] unminified-javascript score=0.5 Est savings of 8 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0 Est savings of 252 KiB savings={"FCP":100,"LCP":100}
+
+=== lh/p4400-mobile.report.json 13.8.0 
+Performance: 100 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 1.5 s (score 0.96)
+  largest-contentful-paint: 1.5 s (score 1)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0.005 (score 1)
+  speed-index: 2.0 s (score 1)
+  interactive: 1.5 s (score 1)
+  total-byte-weight: Total size was 225 KiB (score 1)
+  bootup-time: 0.0 s (score 1)
+  mainthread-work-breakdown: 0.3 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":4.968},{"subpart":"elementRenderDelay","label":"Element render delay","duration":272.131}]
+  -- failing / opportunities:
+   [performance] cache-insight score=0.5 Est savings of 196 KiB savings={"FCP":0,"LCP":0}
+   [performance] modern-http-insight score=0.5 Est savings of 10 ms savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 870 ms savings={"FCP":850,"LCP":850}
+   [performance] unminified-css score=0.5 Est savings of 12 KiB savings={"FCP":0,"LCP":0}
+   [performance] unminified-javascript score=0.5 Est savings of 2 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0.5 Est savings of 46 KiB savings={"FCP":0,"LCP":0}
+
+=== lh/p4400-desktop.report.json 13.8.0 
+Performance: 100 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 0.5 s (score 1)
+  largest-contentful-paint: 0.5 s (score 1)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 0.8 s (score 0.99)
+  interactive: 0.5 s (score 1)
+  total-byte-weight: Total size was 269 KiB (score 1)
+  bootup-time:  (score null)
+  mainthread-work-breakdown: 0.1 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":1.879},{"subpart":"elementRenderDelay","label":"Element render delay","duration":269.075}]
+  -- failing / opportunities:
+   [performance] cache-insight score=0.5 Est savings of 240 KiB savings={"FCP":0,"LCP":0}
+   [performance] image-delivery-insight score=0.5 Est savings of 38 KiB savings={"FCP":0,"LCP":0}
+   [performance] modern-http-insight score=0.5  savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 340 ms savings={"FCP":350,"LCP":350}
+   [performance] unminified-css score=0.5 Est savings of 12 KiB savings={"FCP":0,"LCP":0}
+   [performance] unminified-javascript score=0.5 Est savings of 2 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0.5 Est savings of 46 KiB savings={"FCP":0,"LCP":0}

@@ -1,11 +1,10 @@
 /* Sleeve pictures: a folder's object (js/covers.js) drawn as a mosaic of memory cells in WH.INK (js/data.js).
-   Shared by the app (js/app.js) and the landing page (landing/). Returns an object URL for an SVG. */
+   Shared by the app (js/app.js) and the landing page (landing/). WH_ART(f) returns an object URL for the SVG; WH_ART.svg(f) the SVG itself (scripts/build-landing.mjs). */
 (function () {
   // Airbnb's colours (WH.INK). A full cell is a square, some with a hole punched in them; a cell on the
   // object's edge is an outline; the empty ones are faint dots with a few stray marks among them.
   const ART = {};
-  window.WH_ART = function coverArt(f) {
-    if (ART[f.id]) return ART[f.id];
+  function svgOf(f) {
     const rows = (window.WH_COVERS || {})[f.art || f.id] || [];   // a newer folder can borrow an older folder's picture (f.art)
     const N = rows[0] ? rows[0].length : 44, FOOT = 5, top = N - FOOT - rows.length;   // the last rows stay clear for the caption
     const bg = WH.INK[f.ground], ink = WH.INK[f.ink], faint = f.ground === 'C' ? WH.INK.D : '#fff';
@@ -22,6 +21,8 @@
       ${Object.keys(sq).map((k) => `<path d="${sq[k].join('')}" fill="${WH.INK[k]}"/>`).join('')}
       ${Object.keys(ring).map((k) => `<path d="${ring[k].join('')}" fill="${bg}" stroke="${WH.INK[k]}" stroke-width=".14"/>`).join('')}
       <path d="${hole.join('')}" stroke="${bg}" stroke-width=".3" stroke-linecap="round" fill="none"/></svg>`;
-    return (ART[f.id] = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })));
-  };
+    return svg;
+  }
+  window.WH_ART = (f) => ART[f.id] || (ART[f.id] = URL.createObjectURL(new Blob([svgOf(f)], { type: 'image/svg+xml' })));
+  window.WH_ART.svg = svgOf;
 })();

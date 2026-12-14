@@ -85,6 +85,8 @@
   const anim = new Set();                         // entrances to play on the next paint, then forgotten
   const A = (k, cls = 'is-in') => (anim.has(k) ? ' ' + cls : '');
   const save = () => { store.set('wh-user', S.user ? '1' : '0'); store.set('wh-ready', S.ready ? '1' : '0'); store.set('wh-conn', S.apps.join(',')); };
+  // /?demo=olio (the landing page's "Look around Olio's demo"): signed in and set up for this session, straight to the shelves
+  if (Q.get('demo') === 'olio') { S.user = true; S.ready = true; save(); history.replaceState(null, '', '/#/'); }
 
   const folder = (id) => WH.FOLDERS.find((f) => f.id === id);
   const filesIn = (id) => S.files.filter((f) => f.folder === id && f.kind !== 'readme');   // a folder's README sits above its files, not among them
