@@ -1,5 +1,5 @@
 /* Warehouse · demo data.
-   One brand, seven folders, and the files the first read of the brand's site and socials finds.
+   One brand, eleven folders, and the files the first read of the brand's site and socials finds.
    Nothing here is fetched: the prototype plays it back. */
 window.WH = {};
 
@@ -59,6 +59,24 @@ WH.FOLDERS = [
   { id: 'inspiration', ground: 'C', ink: 'K', name: 'Moodboards', icon: 'inspiration', blurb: 'Looks to follow: moodboards and references you like, from anywhere.', inside: 'Looks and references to follow' },
   { id: 'reviews', ground: 'T', ink: 'W', name: 'Customer reviews', art: 'voice', icon: 'voice', blurb: 'Reviews from Google and Zomato. The AI reads each new one and tags it.', inside: 'Read and tagged by the AI', process: true },
   { id: 'playbook', ground: 'A', ink: 'W', name: 'Rules', icon: 'playbook', blurb: 'What Claude and ChatGPT read first: the rules, and notes worth remembering.', inside: 'Rules and notes' },
+  // Set up for the brand by ShopOS, not filed from the brand's own sources. They share the sleeve, the shelf and
+  // the page with the folders above; what tells them apart is their colour (ink, like the ShopOS logo) and a
+  // "ShopOS" tag. `kind` is what one item is, `one`/`many` how to count them, `add` the label of the add button.
+  { id: 'skills', by: 'shopos', ground: 'D', ink: 'W', name: 'Skills', icon: 'spark', kind: 'skill', one: 'skill', add: 'Add a skill', blurb: 'Skill files ShopOS set up for you. Claude and ChatGPT use them to do a job your way.', inside: 'Set up by ShopOS' },
+  { id: 'routines', by: 'shopos', ground: 'D', ink: 'W', name: 'Routines', icon: 'cal', kind: 'routine', one: 'routine', add: 'Add a routine', blurb: 'Jobs that run on a schedule, like the Monday plan and the Friday review.', inside: 'Set up by ShopOS' },
+  { id: 'dashboards', by: 'shopos', ground: 'D', ink: 'W', name: 'Dashboards', icon: 'chart', kind: 'dashboard', one: 'dashboard', add: 'Add a dashboard', blurb: 'Links to your own dashboards and trackers. They open where they live.', inside: 'Set up by ShopOS' },
+  { id: 'workflows', by: 'shopos', ground: 'D', ink: 'W', name: 'Workflows', icon: 'flow', kind: 'workflow', one: 'workflow', add: 'Add a workflow', blurb: 'Plans in steps, from setting up to your first win.', inside: 'Set up by ShopOS' },
+];
+
+/* The studios on ShopOS, from the studios on shopos.ai. A brief from the overview goes to one of them. */
+WH.STUDIOS = [
+  { id: 'herd-unherd', name: 'Herd Unherd', does: 'Social creative and films' },
+  { id: 'content-factory', name: 'Content Factory', does: 'Posts and videos every day' },
+  { id: 'crafeed', name: 'Crafeed', does: 'Paid ads and the creative in them' },
+  { id: 'ktlg', name: 'KTLG', does: 'Product pictures and pages that sell more' },
+  { id: 'jammie', name: 'Jammie', does: 'Ideas ready to make' },
+  { id: '4lunches', name: '4Lunches', does: 'Voice agents for calls' },
+  { id: 'sloosh', name: 'Sloosh', does: 'AI pictures and video' },
 ];
 
 /* What onboarding reads, in order, and which folders each source fills. */
@@ -342,35 +360,51 @@ Short, proud and a bit playful. Say the number: 485°C, 90 seconds, 30 minutes. 
   // Every folder has a README: what goes in it, and how Claude and ChatGPT use it. It stays at the top.
   const README = {
     'brand-kit': 'Brand kit\n\nThe logo, the colours, the type, and what pictures are made with: characters, poses and backgrounds.\n\n- The website is always here: a recording of the whole site and a screenshot of each page, made again on every read.\n- DESIGN.md holds the colours, type and components as tokens, in Google’s DESIGN.md format.\n- Claude and ChatGPT read the kit before every picture or line of copy.\n- Change a colour here and it changes everywhere.\n- Only owners can change the logo.',
-    images: 'Media\n\nEvery picture and clip of Olio Pizza, and how it sounds: product shots, the oven, the team, reels, voice-overs.\n\n- Voice holds the tone of voice, the words we use and avoid, and the voice-overs.\n- Pictures marked Good example show what good looks like. Bad example shows what to avoid.\n- A picture added through Claude waits for an owner before the AI uses it.\n- Licensed photos are kept here but never given to the AI.',
+    images: 'Media\n\nEvery picture and clip of Olio Pizza, and how it sounds: product shots, the oven, the team, reels, voice-overs.\n\n- Voice holds the tone of voice, the words we use and avoid, and the voice-overs.\n- Pictures marked Good example show what good looks like. Bad example shows what to avoid.\n- Licensed photos are kept here but never given to the AI.',
     ads: 'Ads\n\nEvery ad that has run on Meta, with how it did.\n\n- Winners are the ads to learn from: one pizza, one price, one line.\n- The AI reads these when it writes or designs a new ad.',
     competitors: 'Competitors\n\nWho else sells pizza in Bengaluru and what they post.\n\n- Add a competitor with its name and website. We read what they post.\n- This folder is Search only: you can search it, but Claude and ChatGPT do not load it when they make something.\n- Use it to find gaps, not to copy.',
     reviews: 'Customer reviews\n\nReviews from Google and Zomato, read by the AI as they arrive.\n\n- Each review gets three tags: sentiment, issue, and whether we should reply.\n- A report is written here every day at 18:00.\n- Processing uses credits. Pause it from the Processing tab.',
     inspiration: 'Moodboards\n\nLooks to follow, made from our own pictures and links we like.\n\n- The AI reads three things from a board: the mood, the pose type and the palette.\n- Start a board with New moodboard, or drop pictures here.',
-    playbook: 'Rules\n\nWhat Claude and ChatGPT read first, before they make anything. How the brand sounds lives in Media › Voice.\n\n- Read this first stays at the top. Keep it short.\n- A rule applies to the whole brand or to one folder.\n- The AI reads the approved version. A draft or a rule added via Claude waits for an owner.\n- Notes need no approval.',
+    skills: 'Skills\n\nSkill files ShopOS wrote for Olio Pizza. Each one teaches Claude and ChatGPT one job, done the Olio way.\n\n- A skill has a name, one line on what it does, and the steps it follows.\n- Claude and ChatGPT pick the right skill for the job on their own.\n- Edit a skill and they use the new version from the next job.',
+    routines: 'Routines\n\nJobs that run on a schedule, set up by ShopOS: a plan every Monday, a review every Friday.\n\n- Each routine says when it runs, when it last ran and when it runs next.\n- What a routine finds goes to your dashboard.',
+    dashboards: 'Dashboards\n\nLinks to Olio Pizza’s own dashboards and trackers. Every brand watches different numbers, so we link to yours instead of building one.\n\n- Open a dashboard and it opens where it lives.\n- Anything that needs a decision shows up there, not here.',
+    workflows: 'Workflows\n\nPlans in steps that ShopOS set up, like getting from a new Warehouse to your first win.\n\n- Each workflow lists its steps in order.\n- Claude and ChatGPT follow the steps when you ask for the whole job.',
+    playbook: 'Rules\n\nWhat Claude and ChatGPT read first, before they make anything. How the brand sounds lives in Media › Voice.\n\n- Read this first stays at the top. Keep it short.\n- A rule applies to the whole brand or to one folder.\n- The AI reads the approved version. Drafts are approved in your dashboard, not here.\n- Notes need no approval.',
   };
   WH.READMES = README;   // one section per folder: the README page lists them on the left
-  WH.README_INTRO = '# Olio Pizza’s Warehouse\n\nEverything Claude and ChatGPT know about Olio Pizza, in seven folders. They read this page first, then the folders it points to.\n\n- Anyone you invite can add files. What Claude adds waits for an owner.\n- Share the MCP link to give someone’s Claude or ChatGPT the whole Warehouse.';
+  WH.README_INTRO = '# Olio Pizza’s Warehouse\n\nEverything Claude and ChatGPT know about Olio Pizza, in eleven folders. They read this page first, then the folders it points to.\n\n- Seven folders hold Olio Pizza’s own files, from the Brand kit to the Rules.\n- Four were set up for you by ShopOS: Skills, Routines, Dashboards and Workflows.\n- Anyone you invite can add files.\n- Share the plugin link to give someone’s Claude or ChatGPT the whole Warehouse.';
 
   // when each was filed: spread over the last day, in a fixed shuffled order
   files.forEach((f) => { f.added = mins(4 + Math.round(rnd() * 1380)); });
+
+  // What ShopOS set up for the brand. Added after the times above, so every other file keeps its own.
+  const days = (d) => mins(d * 1440);
+  const SHOP = { source: 'Set up by ShopOS' };
+  const skill = (name, desc, steps, d) => add('skills', name, 'skill', { ...SHOP, desc, steps, size: '2 KB', added: days(d), text: `# ${name}\n\n${desc}\n\n## Steps\n${steps.map((x, i) => `${i + 1}. ${x}`).join('\n')}` });
+  skill('olio-voice', 'Writes captions and replies in Olio’s voice: warm, quick, a bit cheeky.', ['Read tone-of-voice.md and words-we-avoid.md.', 'Write three short options.', 'Name the store and the area.', 'One exclamation mark, at most.'], 0.2);
+  skill('olio-ad-maker', 'Turns one offer into Meta ads that follow the Brand kit and the Rules.', ['Read the offer and the price.', 'Look at the winning ads in Ads.', 'Make a square and a story version.', 'Put the price bottom right.'], 1.4);
+  skill('olio-food-photos', 'Briefs and checks food photos: overhead, hot, no cutlery.', ['Read photo-rules.md.', 'Shoot from above or at 45 degrees.', 'Check for steam or a cheese pull.', 'Mark the best one as a good example.'], 3);
+  skill('olio-review-replies', 'Drafts replies to Google and Zomato reviews. Never promises a refund.', ['Read the review and its tags.', 'Say sorry, or thank them.', 'Say what happens next.', 'Never promise a refund or a free pizza.'], 6);
+  skill('olio-weekly-summary', 'Reads the week’s ads and reviews and writes a one-page summary.', ['Read the week’s ads and how they did.', 'Read the daily review reports.', 'Write what worked, what didn’t, what to try.', 'Keep it to one page.'], 8);
+
+  const routine = (name, desc, days_, h, d) => add('routines', name, 'routine', { ...SHOP, desc, size: 'Runs on its own', added: days(d), sched: { days: days_, h } });
+  routine('Monday plan', 'Plans the week’s posts and offers from last week’s results.', [1], 9, 9);
+  routine('Friday review', 'Looks back at the week: what went out, what sold, what to change.', [5], 17, 9);
+  routine('Daily reviews digest', 'Sums up the day’s customer reviews and sends it to your dashboard.', [0, 1, 2, 3, 4, 5, 6], 18, 12);
+  routine('Weekend offer check', 'Checks the weekend offer ads against the Rules before they go live.', [4], 12, 12);
+
+  const dash = (name, desc, tool, url, d, main) => add('dashboards', name, 'dashboard', { ...SHOP, desc, tool, url, main, size: 'Link', added: days(d) });
+  dash('Olio weekly dashboard', 'Orders, sales, ad spend and ratings, store by store.', 'Looker Studio', 'lookerstudio.google.com/reporting/olio-weekly', 2, true);
+  dash('Meta ads', 'Spend, return on ad spend and the best ads this week.', 'Meta Ads Manager', 'adsmanager.facebook.com', 5);
+  dash('Content tracker', 'What is planned, being made and posted.', 'Notion', 'notion.so/oliopizza/content', 7);
+  dash('Ratings by store', 'Google and Zomato ratings for each store.', 'Google Sheets', 'docs.google.com/spreadsheets/olio-ratings', 10);
+
+  const flow = (name, desc, steps, d) => add('workflows', name, 'workflow', { ...SHOP, desc, steps, size: `${steps.length} steps`, added: days(d) });
+  flow('Onboarding to the first win', 'From a new Warehouse to the first ad that beats the old ones.', ['Set up the Warehouse', 'Connect Claude or ChatGPT', 'Pick one offer to test', 'Make three ads with olio-ad-maker', 'Run them for a week', 'Keep the winner'], 1);
+  flow('Weekend offer', 'One offer, from Monday’s plan to Monday’s results.', ['Pick the offer on Monday', 'Make the poster and the reel', 'Check them on Thursday', 'Go live on Friday', 'Read the results on Monday'], 4);
+  flow('Launch a new store', 'Everything a new store needs in its first month.', ['Add the store to the Brand kit', 'Shoot the storefront and the team', 'Make a launch reel', 'Run local ads for two weeks', 'Look back after a month'], 11);
   WH.FILES = files;
 })();
-
-/* Changes suggested to the rules by ShopOS QA, ShopOS and Claude. The AI ignores a proposal until an owner accepts it. */
-WH.PROPOSALS = [
-  { id: 'p1', kind: 'Rule', title: 'Keep the crust golden, never charred', from: 'ShopOS QA', when: 'Dec 11', stats: [['5', 'QA comments'], ['3', 'pictures'], ['0.82', 'Confidence']],
-    evidence: [['margherita-overhead.jpg', 'Edges look burnt after the colour fix'], ['four-cheese-close.jpg', 'Crust too dark against the paper'], ['burrata-pizza.jpg', 'Charring reads as burnt']],
-    text: 'Crust: keep it golden brown with a few dark spots. Never push it toward black when fixing colour.', similar: [['photo-rules.md', 'Natural light or one warm key light.', 'Says the same thing in looser words'], ['never-do-this.md', 'Never use stock photos of people.', 'Low overlap']] },
-  { id: 'p2', kind: 'Rule', title: 'Price sits bottom-right, never over the pizza', from: 'ShopOS QA', when: 'Dec 10', stats: [['3', 'QA comments'], ['4', 'ads'], ['0.77', 'Confidence']],
-    evidence: [['weekend-2-for-699.jpg', 'Price covers the cheese'], ['lunch-combo-199.jpg', 'Price top-left, hard to read']], text: 'Ads: the price goes bottom-right, on the paper, never over the pizza.', similar: [['what-works.md', 'The price is in the picture, bottom-right.', 'Says the same thing in looser words']] },
-  { id: 'p3', kind: 'Rule', title: 'Steam in every hero shot of a hot pizza', from: 'ShopOS', when: 'Dec 9', stats: [['12', 'pictures'], ['0.71', 'Confidence']],
-    evidence: [['oven-flame.jpg', 'Best performer has visible steam']], text: 'Hero shots of a hot pizza show steam. Add it in the shot, not after.', similar: [] },
-  { id: 'p4', kind: 'Rule', title: 'No more than two toppings in a close-up', from: 'Claude', by: 'asked by Aisha Rao', when: 'Dec 9', stats: [['1', 'conversation']],
-    evidence: [], text: 'Close-ups show one or two toppings. More than that looks messy.', similar: [] },
-  { id: 'p5', kind: 'Note', title: '“Mention the Indiranagar store in launch captions.”', from: 'Claude', by: 'asked by Aisha Rao', when: 'Dec 8', stats: [['1', 'conversation']],
-    evidence: [], text: 'Mention the Indiranagar store in launch captions until the end of December.', similar: [] },
-];
 
 /* Each time an AI tool reads the Warehouse, a copy of what it read is kept. */
 WH.RUNS = [
@@ -380,20 +414,10 @@ WH.RUNS = [
   { id: 'r4', task: 'Reply drafts for reviews', app: 'Codex', when: 'Dec 6 · 09:30', uses: 12, items: 0, snap: 'snap_1ZB7QW', nothing: true },
 ];
 
-/* What changed lately, newest first. The app adds to this as you act. */
-WH.CHANGES = [
-  ['AR', 'Aisha Rao changed processing on Customer reviews', 'Dec 11'],
-  ['QA', 'ShopOS QA saved draft v8 of “checks-before-posting”', 'Dec 11'],
-  ['C', 'Claude proposed “No more than two toppings in a close-up”', 'Dec 9'],
-  ['V', 'Vedant updated the brand kit', 'Dec 8'],
-  ['AR', 'Aisha Rao approved photo-rules v3', 'Dec 7'],
-];
-
 /* Deleted things wait here. An owner can restore them. The AI never reads the Trash. */
 WH.TRASH = [
   { id: 't1', name: 'Old crop rule (4% margin)', kind: 'Rule', when: 'Dec 10', by: 'Your team', to: 'playbook', text: '# Old crop rule\n\nLeave a 4% margin around the pizza.' },
   { id: 't2', name: '“Use the November promo code in captions.”', kind: 'Note', when: 'Dec 9', by: 'Claude', to: 'playbook', text: '# Note\n\nUse the November promo code in captions.' },
-  { id: 't3', name: 'Brighten all pizza photos by 10%', kind: 'Proposal', when: 'Dec 8', by: 'Your team', to: 'proposals' },
   { id: 't4', name: 'blurry-slice.jpg', kind: 'File', when: 'Dec 6', by: 'Your team', to: 'images' },
   { id: 't5', name: 'menu-draft-v1.pdf', kind: 'File', when: 'Dec 4', by: 'Your team', to: 'brand-kit' },
 ];

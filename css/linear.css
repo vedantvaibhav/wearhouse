@@ -105,3 +105,7 @@
   --radius-card:18px;        /* cards, menus, dialogs */
   --radius-banner:26px;      /* the sign-in and set-up cards */
 }
+
+/* type: the design system's own sizes again (12px and 14px), not the 11px and 13px of its section 11. The people
+   who use the Warehouse read it on laptops, often zoomed, and the smaller pair was hard to read. */
+:root{--text-xs:12px; --text-xs--lh:18px; --text-sm:14px; --text-sm--lh:20px}
