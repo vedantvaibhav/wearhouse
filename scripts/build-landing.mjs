@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const ctx = { window: {}, console };
+const ctx = { console };
 ctx.window = ctx;
 vm.createContext(ctx);
 for (const f of ['js/data.js', 'js/covers.js', 'js/art.js', 'js/icons.js', 'js/marks.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
@@ -64,10 +64,10 @@ const wall = (per) => {
         <div class="shelf__labels">${row.map(([f]) => `<p class="label"><span class="label__n">${f.name}</span></p>`).join('')}</div>
       </div>`).join('\n')}\n    </div>`;
 };
-const icon = (k) => (/aria-hidden/.test(ICON[k]) ? ICON[k] : ICON[k].replace('<svg ', '<svg aria-hidden="true" '));
 const BLOCKS = {
   walls: `${wall(5)}\n    ${wall(3)}`,
-  shelves: `<ul class="lp-nine">\n${SHELVES.map((f) => `      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:${WH.INK[f.ground]}">${icon(f.icon)}</span><span><b>${f.name}</b><span>${f.line}</span></span></li>`).join('\n')}\n    </ul>`,
+  'claude-mark': WH_MARK['m-claude'],
+  shelves: `<ul class="lp-nine">\n${SHELVES.map((f) => `      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:${WH.INK[f.ground]}">${ICON[f.icon]}</span><span><b>${f.name}</b><span>${f.line}</span></span></li>`).join('\n')}\n    </ul>`,
 };
 const file = path.join(ROOT, 'landing/index.html');
 let html = fs.readFileSync(file, 'utf8');
@@ -76,7 +76,5 @@ for (const [k, v] of Object.entries(BLOCKS)) {
   if (!re.test(html)) throw new Error(`no build:${k} block in landing/index.html`);
   html = html.replace(re, `$1\n    ${v}\n    $2`);
 }
-// marks (Claude's, Instagram's…) written into each <span data-mark="…"> so they show without JavaScript
-html = html.replace(/(<span data-mark="([\w-]+)">)[\s\S]*?(<\/span>)/g, (_, a, k, b) => a + WH_MARK[k] + b);
 fs.writeFileSync(file, html);
 console.log('wrote 9 sleeves and', Object.keys(BLOCKS).join(', '));

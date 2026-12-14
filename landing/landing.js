@@ -7,7 +7,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const h = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const ic = (k) => (window.WH_MARK || {})[k] || (typeof I !== 'undefined' && I[k]) || '';
+  const ic = (k) => WH_MARK[k] || I[k] || '';
   const head = (icon, title, meta) => `<div class="lp-card__head"><span class="lp-card__ic">${ic(icon)}</span><b>${title}</b><span class="lp-card__m">${meta}</span></div>`;
 
   // Teach it back: last night's new rules, from the demo brand's proposals. The switch is a picture of one.
@@ -43,17 +43,18 @@
   const video = $('[data-src]'), vbtn = $('[data-video-btn]');
   let held = false;   // the visitor paused it
   const vplay = (on) => {
-    if (!video.src) video.src = video.dataset.src;
-    if (on && !REDUCED && !held) video.play().catch(() => {}); else video.pause();
+    if (!on) return video.pause();
+    if (!video.src) video.src = video.dataset.src;   // the recording loads only once its tab is picked
+    if (!REDUCED && !held) video.play().catch(() => {});
   };
-  const vshown = () => !video.closest('[role=tabpanel]').hidden;
   const sync = () => { vbtn.setAttribute('aria-label', video.paused ? 'Play the recording' : 'Pause the recording'); vbtn.classList.toggle('is-paused', video.paused); };
   if (REDUCED) video.controls = true; else vbtn.hidden = false;
   sync();
   video.addEventListener('play', sync); video.addEventListener('pause', sync);
   vbtn.addEventListener('click', () => { held = !video.paused; held ? video.pause() : vplay(true); });
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) video.poster = video.dataset.poster; }, { rootMargin: '100% 0px' }).observe($('#setup'));
-  new IntersectionObserver(([e]) => { if (vshown()) vplay(e.isIntersecting); }).observe(video);
+  const near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { video.poster = video.dataset.poster; near.disconnect(); } }, { rootMargin: '100% 0px' });
+  near.observe($('#setup'));
+  new IntersectionObserver(([e]) => { if (!video.closest('[role=tabpanel]').hidden) vplay(e.isIntersecting); }).observe(video);
 
   // Tabs: a click or the arrow keys pick one. Nothing advances on its own.
   $$('[role=tablist]').forEach((list) => {
@@ -77,28 +78,31 @@
     });
   });
 
-  // On scroll: the nav's shadow, and the footer, which stays out of the first paint until the page's end is near.
+  // On scroll (once a frame): the nav's shadow; the footer, which stays out of the first paint until the page's end
+  // is near; and any reveal the visitor jumped past (a nav link), which is simply shown.
   const nav = $('[data-nav]'), foot = $('[data-foot]'), main = $('#main');
+  const MOTION = root.classList.contains('lp-motion');
+  const show = (el, d) => { el.style.setProperty('--d', d); el.classList.add('is-in'); pending.delete(el); };
+  const pending = new Set(MOTION ? $$('[data-stagger]') : []);
+  let ticking = false;
   const onScroll = () => {
+    ticking = false;
     nav.classList.toggle('is-up', scrollY > 8);
-    if (main.getBoundingClientRect().bottom < innerHeight * 2) foot.classList.add('is-near');
+    if (!foot.classList.contains('is-near') && main.getBoundingClientRect().bottom < innerHeight * 2) foot.classList.add('is-near');
+    if (pending.size) [...pending].filter((el) => el.getBoundingClientRect().bottom < 0).forEach((el) => show(el, 0));
   };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 
-  if (!root.classList.contains('lp-motion')) return;
+  if (!MOTION) return;
   try { sessionStorage.setItem('lp-intro', '1'); } catch (e) { /* private mode */ }
 
   // Reveals: each block plays once, as it comes on screen. Pictures wait until a third of them shows; text plays
-  // as it clears the bottom 15%. Blocks that arrive together go 60ms apart (at most three steps). A block the
-  // visitor jumped past (a nav link) is simply shown.
-  const STEP = 60, show = (el, d) => { el.style.setProperty('--d', d); el.classList.add('is-in'); pending.delete(el); };
-  const pending = new Set($$('[data-stagger]'));
-  const batch = (es, io) => es.filter((e) => e.isIntersecting).forEach((e, i) => { show(e.target, Math.min(i, 3) * STEP + 'ms'); io.unobserve(e.target); });
+  // as it clears the bottom 15%. Blocks that arrive together go one step (--lp-step) apart, at most three steps.
+  const batch = (es, io) => es.filter((e) => e.isIntersecting).forEach((e, i) => { show(e.target, Math.min(i, 3)); io.unobserve(e.target); });
   const pics = new IntersectionObserver(batch, { threshold: 0.35 });
   const text = new IntersectionObserver(batch, { rootMargin: '0px 0px -15% 0px' });
-  pending.forEach((el) => (el.matches('[data-media],.lp-trio,.lp-step,.lp-tile') ? pics : text).observe(el));
-  const past = () => pending.forEach((el) => { if (el.getBoundingClientRect().bottom < 0) show(el, '0ms'); });
-  addEventListener('scroll', past, { passive: true });
+  pending.forEach((el) => (el.matches('.lp-split__media,.lp-trio,.lp-step,.lp-tile') ? pics : text).observe(el));
 
   // The hero's shelves (first visit in a session): each plank's sleeves drop onto it as it comes on screen.
   if (!root.classList.contains('lp-intro')) return;

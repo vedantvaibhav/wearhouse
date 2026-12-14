@@ -3,14 +3,13 @@
    page out: the column is the app's wall width (--wall-w, 1040px) with the app's page padding.
    Like the app, the page is a white panel on the grey frame; the footer waits underneath it.
    Motion values live here as --lp-* (built from the --motion-* tokens where one exists). */
-.lp,.lp-nav{--pad:clamp(16px,3vw,40px);--frame:8px}
-.lp{--ease:var(--motion-ease-out);--gap-sec:clamp(96px,12vw,160px);
+.lp,.lp-nav{--pad:clamp(16px,3vw,40px);--frame:8px;--col:min(var(--wall-w),100vw - 2 * var(--frame) - 2 * var(--pad))}
+.lp{--gap-sec:clamp(96px,12vw,160px);--lp-lift:0 0 0 1px var(--border-secondary),var(--shadow-xl);
   --lp-rise:24px;--lp-reveal:720ms;--lp-step:60ms;--lp-intro:1.1s;--lp-intro-step:120ms;--lp-drop:24px;--lp-drop-dur:720ms;
   position:relative;z-index:1;margin:0 var(--frame);padding-bottom:var(--gap-sec);border-radius:0 0 var(--radius-banner) var(--radius-banner);
   background:var(--bg-primary);color:var(--text-primary);box-shadow:var(--shadow-elevation-1);overflow:clip}
 .lp-col{width:min(var(--wall-w),100% - 2 * var(--pad));margin-inline:auto}
 .lp-sec{position:relative;padding-top:var(--gap-sec)}
-.lp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- type: Manrope on the app's display ladder (72 / 60 / 48), at the app's 500 weight and -0.02em ---------- */
 .lp-eyebrow{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-medium);color:var(--text-secondary)}
@@ -24,7 +23,7 @@
 .lp-head{display:flex;flex-direction:column;align-items:flex-start;gap:16px;max-width:720px}
 .lp-head--c{align-items:center;text-align:center;margin-inline:auto}
 .lp-cta{display:flex;flex-direction:column;align-items:inherit;gap:12px;margin-top:16px}
-.lp-acts{display:flex;flex-wrap:wrap;justify-content:inherit;gap:10px}
+.lp-acts{display:flex;flex-wrap:wrap;gap:10px}
 .lp-head--c .lp-acts,.lp-hero__text .lp-acts{justify-content:center}
 .lp-note{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-tertiary);text-wrap:balance}
 .lp .ds-btn:active{transform:scale(.985)}
@@ -33,8 +32,8 @@
 .lp-skip{position:fixed;left:16px;top:16px;z-index:30;padding:8px 12px;border-radius:var(--radius-control);background:var(--cta-solid);color:var(--cta-fg);transform:translateY(-200%)}
 .lp-skip:focus-visible{transform:none;outline:none;box-shadow:var(--ring)}
 .lp-nav{position:fixed;top:12px;left:0;right:0;z-index:20;display:flex;justify-content:center;pointer-events:none}
-.lp-nav__bar{position:relative;display:flex;align-items:center;gap:24px;width:min(var(--wall-w),100vw - 2 * var(--frame) - 2 * var(--pad));height:56px;padding:0 10px 0 18px;border-radius:var(--radius-card);
-  background:rgb(255 255 255 / .82);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--border-secondary);pointer-events:auto}
+.lp-nav__bar{position:relative;display:flex;align-items:center;gap:24px;width:var(--col);height:56px;padding:0 10px 0 18px;border-radius:var(--radius-card);
+  background:rgb(255 255 255 / .82);-webkit-backdrop-filter:var(--backdrop-blur-md) saturate(1.4);backdrop-filter:var(--backdrop-blur-md) saturate(1.4);box-shadow:inset 0 0 0 1px var(--border-secondary);pointer-events:auto}
 .lp-nav__bar::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:var(--shadow-lg);opacity:0;transition:opacity var(--motion-duration-appear) var(--motion-ease-out);pointer-events:none}
 .lp-nav.is-up .lp-nav__bar::after{opacity:1}
 .lp-nav__brand{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -58,7 +57,7 @@
   background:conic-gradient(from 210deg,#ffd9e4,#e6dcff,#d3f0ff,#d8fbe6,#fff1cf,#ffd9e4);filter:blur(56px);opacity:.75;pointer-events:none}
 
 /* the window: the app's top bar over the app's wall */
-.lp-app{border-radius:var(--radius-banner);box-shadow:0 0 0 1px var(--border-secondary),var(--shadow-xl)}
+.lp-app{border-radius:var(--radius-banner);box-shadow:var(--lp-lift)}
 .lp-app__bar{display:flex;align-items:center;gap:10px;height:52px;padding:0 16px;border-radius:var(--radius-banner) var(--radius-banner) 0 0;background:var(--bg-primary);border-bottom:1px solid var(--border-tertiary);font-size:var(--text-sm)}
 .lp-app__bar > img{height:16px;width:auto}
 .lp-app__name{padding-left:10px;border-left:1px solid var(--border-primary);font-weight:var(--font-semibold);line-height:16px}
@@ -68,9 +67,8 @@
 .lp-app__search svg{width:14px;height:14px;flex:none}
 .lp-app__search kbd{margin-left:auto;padding:0 6px;border-radius:5px;box-shadow:inset 0 0 0 1px var(--border-secondary);font:inherit;font-size:var(--text-xs);line-height:20px}
 .lp-app__wall{--wallpad:clamp(12px,3vw,40px);padding:clamp(28px,4vw,48px) var(--wallpad) clamp(24px,3vw,36px);border-radius:0 0 var(--radius-banner) var(--radius-banner);background:var(--wall-bg)}
-.lp-shelf-set{--sw:clamp(84px,(min(var(--wall-w),100vw - 2 * var(--frame) - 2 * var(--pad)) - 2 * var(--wallpad) - 2 * var(--over) - (var(--per) - 1) * var(--gap)) / var(--per),168px);margin-top:0}
+.lp-shelf-set{--sw:clamp(84px,(var(--col) - 2 * var(--wallpad) - 2 * var(--over) - (var(--per) - 1) * var(--gap)) / var(--per),168px);margin-top:0;gap:clamp(28px,4vh,40px)}
 .lp-shelf-set--3{display:none}
-.lp-shelf-set{gap:clamp(28px,4vh,40px)}
 .lp-shelf-set .sleeve{cursor:default}
 .lp-shelf-set .label__n{font-size:var(--text-sm)}
 
@@ -90,18 +88,17 @@
 /* ---------- 5, 6 · split: media one side, a list of three on the other; the second one mirrored ---------- */
 .lp-split__row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:clamp(40px,5vw,64px)}
 .lp-split--flip .lp-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
-.lp-split__media{order:-1}   /* the tab list comes first in the source (focus order); the picture keeps its place */
+/* the tab list comes first in the source (focus order); the picture keeps its place.
+   The box keeps one size whichever pane shows, so picking a tab never moves the page. */
+.lp-split__media{order:-1;position:relative;aspect-ratio:5 / 4}
 .lp-split--flip .lp-split__media{order:2}
-/* the box keeps one size whichever pane shows, so picking a tab never moves the page */
-.lp-split__media{position:relative;aspect-ratio:5 / 4}
 .lp-pane[hidden]{display:none}
-.lp-split__media > .lp-pane{position:absolute;inset:0}
+.lp-split__media > .lp-pane{position:absolute;inset:0;container-type:size}
 .lp-split__media > .lp-pane > *{height:100%}
 .lp-pane:focus-visible{outline:none;border-radius:var(--radius-banner);box-shadow:var(--ring)}
-.lp-frame{position:relative;overflow:hidden;margin:0;border-radius:var(--radius-banner);background:var(--bg-frame);box-shadow:0 0 0 1px var(--border-secondary),var(--shadow-xl)}
+.lp-frame{position:relative;overflow:hidden;margin:0;border-radius:var(--radius-banner);background:var(--bg-frame);box-shadow:var(--lp-lift)}
 .lp-frame img,.lp-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .lp-board{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(16px,3vw,32px);border-radius:var(--radius-banner);background:var(--wall-bg);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
-.lp-split__media > .lp-pane{container-type:size}
 .lp-board--grid{--bpad:clamp(16px,3vw,32px);--ad:calc((min(100cqw,100cqh) - 2 * var(--bpad) - 12px) / 2);padding:var(--bpad);
   grid-template:repeat(2,var(--ad)) / repeat(2,var(--ad));gap:12px;place-content:center}
 /* each ad stays a whole square: the largest that fits its cell, centred in it */
@@ -119,12 +116,11 @@
 .lp-item[aria-selected="true"] .lp-item__t,.lp-item:hover .lp-item__t{color:var(--text-primary)}
 
 /* a pane the visitor picks comes in: a fade and a slight settle */
-.lp-pane.is-picked{animation:lp-pane var(--motion-duration-appear) var(--motion-ease-out) both}
+.lp-split__media > .lp-pane.is-picked{animation:lp-pane var(--motion-duration-appear) var(--motion-ease-out) both}
 @keyframes lp-pane{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
 
 /* the app's cards, drawn small: learnings, sources, DESIGN.md */
-.lp-card{justify-self:center;width:100%;max-width:440px;padding:8px;border-radius:var(--radius-card);background:var(--bg-primary);box-shadow:0 0 0 1px var(--border-secondary),var(--shadow-xl);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
-.lp-split__media .lp-card{height:auto}
+.lp-card{justify-self:center;width:100%;max-width:440px;padding:8px;border-radius:var(--radius-card);background:var(--bg-primary);box-shadow:var(--lp-lift);font-size:var(--text-sm);line-height:var(--text-sm--lh)}
 .lp-card__head{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;border-bottom:1px solid var(--border-tertiary)}
 .lp-card__head b{font-weight:var(--font-semibold)}
 .lp-card__ic{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:var(--radius-sm);background:var(--bg-tertiary);color:var(--fg-secondary)}
@@ -146,7 +142,7 @@
 .lp-sw{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
 
 /* the website recording and its pause button */
-.lp-video__btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--radius-full);background:rgb(0 0 0 / .55);color:#fff;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.lp-video__btn{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:var(--radius-full);background:rgb(0 0 0 / .55);color:#fff;cursor:pointer;-webkit-backdrop-filter:var(--backdrop-blur-sm);backdrop-filter:var(--backdrop-blur-sm)}
 .lp-video__btn svg{width:16px;height:16px}
 .lp-video__btn:focus-visible{outline:none;box-shadow:var(--ring)}
 .lp-video__play,.lp-video__btn.is-paused .lp-video__pause{display:none}
@@ -162,12 +158,11 @@
 .lp-file figcaption{display:flex;flex-direction:column;gap:2px;padding:10px 2px 0}
 .lp-file b{font-size:var(--text-sm);font-weight:var(--font-medium);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lp-file figcaption span{font-size:var(--text-xs);color:var(--text-tertiary)}
-.lp-cards.is-picked{animation:none}
 .lp-cards.is-picked .lp-file{animation:lp-rise 480ms var(--motion-ease-out) both;animation-delay:calc(var(--j) * var(--lp-step))}
 @keyframes lp-rise{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
 
 /* ---------- 8 · Curefoods ---------- */
-.lp-live .lp-head{gap:20px}
+.lp-live .lp-head,.lp-end .lp-head{gap:20px}
 .lp-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);margin-top:clamp(48px,6vw,72px)}
 .lp-trio img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:var(--radius-tile);object-fit:cover}
 
@@ -178,13 +173,12 @@
 .lp-step__img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.5s var(--motion-ease-out)}
 .lp-step__img--wide img{object-position:0 50%}
 .lp-step__img--marks{display:flex;justify-content:center;gap:16px;background:var(--wall-bg);color:var(--text-tertiary)}
-.lp-step__img--marks svg,.lp-step__img--marks img{display:block;width:clamp(48px,7vw,72px);height:auto;transition:none}
+.lp-step__img--marks svg,.lp-step__img--marks img{display:block;width:clamp(48px,7vw,72px);height:auto}
 .lp-step__img--marks i{font-style:normal;font-size:var(--text-xl)}
 .lp-step__n{margin:0;font-size:var(--text-sm);font-weight:var(--font-medium);font-variant-numeric:tabular-nums;color:var(--text-tertiary)}
-@media (hover:hover) and (pointer:fine){.lp-step:hover .lp-step__img:not(.lp-step__img--marks) img{transform:scale(1.05)}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lp-step:hover .lp-step__img:not(.lp-step__img--marks) img{transform:scale(1.05)}}
 
 /* ---------- 10 · the last ask ---------- */
-.lp-end .lp-head{gap:20px}
 .lp-tile{display:block;margin-bottom:12px}
 .lp-tile::before{inset:-40%;opacity:.9}
 .lp-tile img{display:block;width:96px;height:96px;padding:20px;border-radius:var(--radius-banner);background:var(--cta-solid);box-shadow:var(--shadow-xl)}
@@ -209,7 +203,7 @@
 .lp-intro .lp-h1.lp-in{animation-name:lp-rise-h1}   /* the headline is the first paint: it settles 24px and is never hidden */
 @keyframes lp-rise-h1{from{transform:translate3d(0,24px,0)}to{transform:none}}
 .lp-motion [data-stagger]:not(.is-in){opacity:0;transform:translate3d(0,var(--lp-rise),0)}
-.lp-motion [data-stagger]{transition:opacity var(--lp-reveal) var(--motion-ease-out),transform var(--lp-reveal) var(--motion-ease-out);transition-delay:var(--d,0ms)}
+.lp-motion [data-stagger]{transition:opacity var(--lp-reveal) var(--motion-ease-out),transform var(--lp-reveal) var(--motion-ease-out);transition-delay:calc(var(--d,0) * var(--lp-step))}
 .lp-intro [data-drop]:not(.is-in) .sleeve{translate:0 calc(var(--lp-drop) * -1)}
 .lp-intro [data-drop] .sleeve{transition-property:transform,translate;transition-duration:520ms,var(--lp-drop-dur);transition-timing-function:cubic-bezier(.22,1,.36,1),var(--motion-ease-hop);transition-delay:0s,calc(240ms + var(--i) * var(--lp-step))}
 
@@ -220,14 +214,13 @@
 }
 
 @media (min-width:768px) and (max-height:820px){
-  .lp-hero{padding-top:104px}
+  .lp-hero{padding-top:92px}
   .lp-hero__text{gap:16px}
   .lp-hero__media{margin-top:32px}
 }
 
 @media (prefers-reduced-motion: reduce){
   .lp *,.lp *::before,.lp *::after,.lp-nav *::after{animation:none !important;transition:none !important}
-  .lp-step__img img{transform:none !important}
 }
 
 /* ---------- 900 and under: the split sections stack, the picture above its list ---------- */
@@ -246,7 +239,7 @@
   .lp-shelf-set--5{display:none}
   .lp-shelf-set--3{display:flex}
   .lp-app__crumb{display:none}
-  .lp-app__search{width:auto;margin-left:auto}
+  .lp-app__search{width:auto}
   .lp-app__search kbd{display:none}
   .lp-item{padding:14px 12px 14px 16px}
   .lp-item__t{font-size:var(--text-lg);line-height:var(--text-lg--lh)}

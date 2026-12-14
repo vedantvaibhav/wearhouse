@@ -88,3 +88,41 @@
 ## Summary
 - **Above nit:** R3-D1 (minor) only. Fix it and the page passes on design.
 - **Nits, fix if convenient:** R3-n1, R3-n2 and R3-n3.
+
+## Follow-up
+
+**Final verdict: PASS.** Nothing remains above nit.
+
+**How I tested:**
+- Live page with `landing.css?v=4`.
+- Fresh Playwright context with `reducedMotion: 'reduce'`.
+- Widths 1440, 1024 and 768 at a height of 900; 390 and 320 at a height of 844.
+- I clicked all six loop and setup tabs and all four library tabs at every width.
+
+| Item | Result | Evidence |
+|---|---|---|
+| **R3-D1** Ad grid gutters | **PASS** | See the table below. Shot: `10-followup-ads-1440-768-390-320.png`. |
+| **R3-n2** Plank 1 at short heights | **Fixed** | Plank 1 spans y=762–776 at 1280×800 and 763–777 at 1366×768. At 1366×768 the sleeves are fully on screen and the plank's lower edge is 9px under the fold, which is fine. Shots: `11-followup-hero-*.png`. |
+| **R3-n3** Library panel ring | **Fixed** | The ring now clears the cards by 10px at the sides and 8px at the top and bottom. The captions no longer touch it. Shot: `12-followup-lib-panel-focus-1440.png`. |
+| **R3-n1** Phone brand-kit picture | Open, nit | Unchanged and optional. |
+
+**R3-D1 measurements:**
+
+| Width | Ad size | Between columns | Between rows | Side inset (L/R) | Top/bottom inset |
+|---|---|---|---|---|---|
+| 1440 | 171.4px | 12px | 12px | 84 / 84 | 32 / 32 |
+| 1024 | 156.4px | 12px | 12px | 79 / 79 | 31 / 31 |
+| 768 | 235.7px | 12px | 12px | 111 / 111 | 23 / 23 |
+| 390 | 157px | 12px | 12px | 16 / 16 | 37 / 37 |
+| 320 | 122px | 12px | 12px | 16 / 16 | 72 / 72 |
+
+- The ads are 1:1 at every width, fully inside the board, and uncropped; every headline and "olio" mark is visible.
+- The 2×2 now reads as one set of four, centred in its frame.
+- The media box height is unchanged on every tab: 418.9 / 386.2 / 529.4 / 400 / 400.
+- Pane overflow is 0px in all 30 states, and there is no horizontal scroll at any width.
+
+**Hero regression check:**
+- At 1440×900 and 1536×864 the hero is identical to the main check: eyebrow 136, H1 176, buttons 447, note 499, app 567, plank 1 at 823.
+- At 1440×1000 it is unchanged: H1 224, plank 1 at 911.
+- At 1024, 768, 390 and 320 the app window tops are unchanged from the main check: 519, 474, 606 and 675.
+- The new `max-height:820px` step only affects 1280×800 and 1366×768. There it tightens the hero evenly (H1 140, buttons 400–403, app 504–507), and the hero buttons stay on one row.

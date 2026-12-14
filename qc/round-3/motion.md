@@ -76,3 +76,16 @@ Screenshots: `first-1440x900.jpg`, `first-1536x864.jpg`.
 - `nojs-workshops.jpg`, `nojs-1440-full.jpg`: JavaScript disabled (R2-F11)
 - `reduced-390-full.jpg`: reduced motion
 - `scroll-desktop-1440.mp4` (456KB): full scroll at 1440x900
+
+## Follow-up (landing.css?v=4): PASS
+
+Fresh profile per run, against `landing.css?v=4` as served (confirmed in the page source).
+
+| Check | Result | Measured |
+|---|---|---|
+| CLS through every `#loop` tab click (2 → 3 → 1) and every `#setup` tab, at 1440 and 390 | **PASS** | No layout shifts from tab clicks: no shift entries at all, input-driven ones included. The media box stays 419px at 1440 and 400px at 390, and the list below stays at the same y on every tab. Now that the panes are size containers, nothing reflows when the ads grid resizes from container units. The only entry in each run is the Manrope swap at load: 0.002 at 1440 and 0.0014 at 390 (N1, unchanged). |
+| Hero intro and drop at **1280x800** | **PASS** | At first paint, plank 1 is at 762–776, inside the 800px screen. The sleeves wait at −24px, then drop on load (`is-in` on the first frame) and settle at none. The plank's position is the same at first paint and 2.2s later (no shift after first paint). The H1 moves 152 → 140px by `transform` only. The load-time entry (0.0029) is the font swap. (`followup-first-1280x800.jpg`) |
+| Hero intro and drop at **1366x768** | **PASS** (nit) | Plank 1 is at 763–777 on a 768px screen, so the sleeves land on the plank's top edge 5px above the fold. The landing is visible, but the plank's 14px depth is cut. Its position is identical at first paint and after 2.2s. The H1 moves by transform only, and the 0.0027 entry is the font swap. (`followup-first-1366x768.jpg`) |
+| Reduced motion | **PASS**, unchanged | `<html>` is just `lp-js`. Across a full scroll, three `#loop` tab clicks and a library tab click, there are 0 animations; the only entry is the footer's discrete 0.01ms `visibility` flip. 0 elements below opacity 1 or transformed, 0 translated sleeves. |
+
+New nit (in place of N2): at 1366x768 plank 1 now lands just 5px above the fold. Optional: about 12px more off the `max-height:820px` step would show the whole plank.
