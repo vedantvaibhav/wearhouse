@@ -113,6 +113,7 @@
     procLog: [['v4', 'Aisha Rao changed the instructions', 'Dec 11'], ['v3', 'Vedant added the reply tag', 'Dec 4'], ['v2', 'Vedant set the report for 18:00', 'Nov 28'], ['v1', 'Vedant turned processing on', 'Nov 20']],
     limit: 500,
   });
+  const newBrief = () => ({ text: '', studio: '', files: [], state: 'idle' });   // the studio brief, empty
   const S = {
     user: store.get('wh-user') === '1',
     ready: store.get('wh-ready') === '1',        // set-up finished
@@ -125,10 +126,14 @@
     imp: {},                                      // what was imported, by source: 'run' or 'done'
     next: store.get('wh-next') === 'seen' ? 'strip' : 'open',   // the next step after set-up: a panel the first time, then a strip
     flow: null,
-    ui: { key: null, menu: null, tr: 'all', scope: 'all', procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null, brief: { text: '', studio: '', files: [], state: 'idle', to: '' }, attq: '', se: null },
+    ui: { key: null, menu: null, tr: 'all', scope: 'all', procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null, brief: newBrief(), attq: '', se: null },
   };
   if (S.apps.length) S.ui.conn = { tab: S.apps[0], state: 'ok' };
-  const T = {};                                   // timers
+  const T = {};
+  const studioName = (id) => (WH.STUDIOS.find((x) => x.id === id) || {}).name || '';
+  const shopTag = '<span class="ds-badge shoptag">ShopOS</span>';
+  // the add and edit dialog's fields, from an item (or a blank one in a folder)
+  const seFrom = (x) => ({ id: x.id || null, was: x.name || '', folder: x.folder, name: x.name || '', desc: x.desc || '', url: x.url || '', tool: x.tool || '', steps: (x.steps || []).join('\n'), day: x.sched ? (x.sched.days.length === 7 ? 'all' : String(x.sched.days[0])) : '1', h: x.sched ? String(x.sched.h) : '9' });                                   // timers
   const anim = new Set();                         // entrances to play on the next paint, then forgotten
   const A = (k, cls = 'is-in') => (anim.has(k) ? ' ' + cls : '');
   const save = () => { store.set('wh-user', S.user ? '1' : '0'); store.set('wh-ready', S.ready ? '1' : '0'); store.set('wh-conn', S.apps.join(',')); };
@@ -200,7 +205,7 @@
   /* ================= paint ================= */
   const last = {};
   // What has focus, as a selector that finds the same control after a repaint: its id, or its action and item.
-  const focusSel = (a) => !a || a === document.body ? null : /^H[12]$/.test(a.tagName) && a.tabIndex === -1 ? a.tagName.toLowerCase() : a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.act ? `[data-act="${CSS.escape(a.dataset.act)}"]${a.dataset.id != null ? `[data-id="${CSS.escape(a.dataset.id)}"]` : ':not([data-id])'}` : null;
+  const focusSel = (a) => !a || a === document.body || /^menuitem/.test(a.getAttribute('role') || '') ? null : /^H[12]$/.test(a.tagName) && a.tabIndex === -1 ? a.tagName.toLowerCase() : a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.act ? `[data-act="${CSS.escape(a.dataset.act)}"]${a.dataset.id != null ? `[data-id="${CSS.escape(a.dataset.id)}"]` : ':not([data-id])'}` : null;
   const lost = () => !document.activeElement || document.activeElement === document.body;
   const focusOn = (q) => { const n = q && $(q); if (n) n.focus({ preventScroll: !n.closest('#modal') && n.getBoundingClientRect().top > 0 && n.getBoundingClientRect().bottom < innerHeight }); return !!n; };
   const focusHead = (q) => { const n = $(q); if (!n) return false; n.tabIndex = -1; n.focus(); return true; };   // a page's or a panel's heading, so the next Tab starts there
@@ -236,7 +241,7 @@
     const f = r.name === 'f' ? folder(r.a) : null;
     const open = !!(f && r.b);
     const errs = Object.keys(S.ui.errs);
-    if (errs.some((k) => !(S.ui.errWas || []).includes(k))) anim.add('err');   // likewise an error, when it first shows
+    if (errs.some((k) => !(S.ui.errWas || []).includes(k))) { anim.add('err'); S.ui.focus = S.ui.focus || '#in-' + errs[0]; }   // likewise an error, when it first shows; its field takes focus
     S.ui.errWas = errs;
     const run = () => {
       const moving = open !== document.body.classList.contains('panel-open');
@@ -290,6 +295,7 @@
         const af = $('#modal [data-autofocus]');
         if (af && (!touch || S.ui.modal === 'search')) { af.focus(); const dot = af.value.lastIndexOf('.'); try { af.setSelectionRange(0, S.ui.modal === 'rename' && dot > 0 ? dot : af.value.length); } catch (e) { /* not a text field */ } }
       }
+      if (S.ui.focus) { focusOn(S.ui.focus); S.ui.focus = null; }   // where an action asked focus to go next
       anim.clear();
     };
     const morph = fresh && S.ui.vt && document.startViewTransition && !REDUCED.matches;
@@ -693,8 +699,9 @@
     const fo = WH.FOLDERS.filter((f) => hit(`${f.name} ${f.blurb}`.toLowerCase()));
     if (fo.length) groups.push({ f: null, items: fo.map((f) => ({ f, href: `/f/${f.id}` })) });
     WH.FOLDERS.forEach((f) => {
-      const items = filesIn(f.id).filter((x) => hit(hay(x))).sort((a, b) => b.added - a.added).slice(0, 8).map((x) => ({ x, href: `/f/${x.folder}/${x.id}` }));
-      if (items.length) groups.push({ f, items, more: filesIn(f.id).filter((x) => hit(hay(x))).length - items.length });
+      const all = filesIn(f.id).filter((x) => hit(hay(x)));
+      const items = all.sort((a, b) => b.added - a.added).slice(0, 8).map((x) => ({ x, href: `/f/${x.folder}/${x.id}` }));
+      if (items.length) groups.push({ f, items, more: all.length - items.length });
     });
     return { q, groups };
   }
@@ -722,7 +729,7 @@
       if (it.f) return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${cover(it.f)}</span><span class="pal__text"><span class="pal__n">${hl(it.f.name, q)}</span><span class="pal__m">Folder${it.f.by ? ' · Set up by ShopOS' : ''}</span></span><span class="pal__end">${count(it.f, filesIn(it.f.id).length)}</span></a>`;
       return `<a class="pal__row ${on ? 'is-on' : ''}" id="${id}" href="#${it.href}" role="option" aria-selected="${on}" data-act="pal-go" data-i="${k}" tabindex="-1"><span class="pal__th">${thumb(it.x)}</span><span class="pal__text"><span class="pal__n">${hl(it.x.name, q)}</span><span class="pal__m">${KIND[it.x.kind]}${it.x.desc ? ' · ' + h(it.x.desc) : ''}</span></span></a>`;
     };
-    const groups = res.groups.map((g, gi) => `<div class="pal__grp" role="group" aria-labelledby="pal-g${gi}"><div class="pal__h" id="pal-g${gi}">${g.f ? `${h(g.f.name)}${g.f.by ? '<span class="shoptag">ShopOS</span>' : ''}` : q ? 'Folders' : 'Jump to a folder'}</div>${g.items.map(row).join('')}${g.more > 0 ? `<p class="pal__more">and ${plural(g.more, 'more')}</p>` : ''}</div>`).join('');
+    const groups = res.groups.map((g, gi) => `<div class="pal__grp" role="group" aria-labelledby="pal-g${gi}"><div class="pal__h" id="pal-g${gi}">${g.f ? `${h(g.f.name)}${g.f.by ? shopTag : ''}` : q ? 'Folders' : 'Jump to a folder'}</div>${g.items.map(row).join('')}${g.more > 0 ? `<p class="pal__more">and ${plural(g.more, 'more')}</p>` : ''}</div>`).join('');
     const dl = (rows) => `<dl class="pal__dl">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
     let pv;
     if (cur.f) {
@@ -781,7 +788,7 @@
   function label(f, i) {
     const fs = filesIn(f.id);
     const up = fs.filter((x) => x.state === 'up').length;
-    return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? `<span class="ds-badge shoptag">ShopOS</span>${h(f.inside)}` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
+    return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? `${shopTag}${h(f.inside)}` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
   }
   // What you can do from the overview: four labelled pills under the search.
   function actions() {
@@ -817,7 +824,7 @@
   // A small brief to one of the ShopOS studios: what you need, which studio, and files from the Warehouse if you like
   function briefBox() {
     const b = S.ui.brief, e = S.ui.errs;
-    if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(b.to)}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
+    if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(studioName(b.studio))}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
     const busy = b.state === 'sending';
     const err = (k) => (e[k] ? `<p class="ds-hint fld__err${A('err')}" id="note-${k}" role="alert">${h(e[k])}</p>` : '');
     const chips = b.files.map((id) => { const x = fileById(id); return x ? `<li class="attch"><span class="attch__n">${h(x.name)}</span><button type="button" class="attch__x" data-act="brief-unattach" data-id="${x.id}" aria-label="Remove ${h(x.name)}">${ic('x')}</button></li>` : ''; }).join('');
@@ -1205,7 +1212,7 @@
     else if (!all.length) body = `<div class="empty${A('grid', 'ds-appear')}">
         ${glitter()}
         <h2>Nothing in ${h(f.name)} yet</h2>
-        <p>${f.by ? `${h(f.blurb)} ${h(f.add)} to start.` : f.id === 'inspiration' ? 'Pictures and links for Claude and ChatGPT to follow.' : f.id === 'competitors' ? 'Add a competitor by name and website. We read what they post.' : `Drop files here and they’ll be ready for Claude and ChatGPT straight away.`}</p>
+        <p>${f.by ? `${h(f.add)} to start.` : f.id === 'inspiration' ? 'Pictures and links for Claude and ChatGPT to follow.' : f.id === 'competitors' ? 'Add a competitor by name and website. We read what they post.' : `Drop files here and they’ll be ready for Claude and ChatGPT straight away.`}</p>
         <div class="row">${acts}</div></div>`;
     else if (S.ui.grp === 'proc') body = procPanel();
     else if (!list.length) body = `<p class="none${A('grid', ' ds-appear')}">Nothing here yet.</p>`;
@@ -1216,7 +1223,7 @@
       <a class="back" href="#/" data-act="home">${ic('left')}Warehouse</a>
       <div class="fhead${A('view', 'enter')}">
         ${cover(f, true)}
-        <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? '<p class="fhead__by"><span class="ds-badge shoptag">ShopOS</span>Set up for you</p>' : useChip(f)}</div>
+        <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? `<p class="fhead__by">${shopTag}Set up for you</p>` : useChip(f)}</div>
         ${all.length || loading ? `<div class="fhead__tools"><div class="fhead__more">
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
           ${more}</div>${acts}</div>` : ''}
@@ -1281,7 +1288,7 @@
     return `<aside class="drawer" aria-label="${h(KIND[x.kind])} details">
       <div class="drawer__bar">${iconbtn('left', 'Previous', 'step-file', `data-id="-1" ${i <= 0 ? 'disabled' : ''}`)}${iconbtn('right', 'Next', 'step-file', `data-id="1" ${i < 0 || i >= list.length - 1 ? 'disabled' : ''}`)}<span class="xs muted num grow">${i >= 0 ? `${i + 1} of ${list.length}` : ''}</span>${iconbtn('x', 'Close', 'close-file')}</div>
       <div class="drawer__body${A('step', 'is-step')}">
-        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span><span class="ds-badge shoptag">ShopOS</span></div>
+        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span>${shopTag}</div>
         <div class="drawer__name"><h2>${h(x.name)}</h2></div>
         <p class="drawer__desc">${h(x.desc)}</p>
         ${steps}
@@ -1313,7 +1320,7 @@
     // Adding or editing a skill, a routine, a dashboard or a workflow: the few things each one is
     if (m === 'shop') {
       const e = S.ui.se, f = folder(e.folder), err = S.ui.errs;
-      const ta = (key, label, ph, hint) => `<div class="ds-field fld tfld ${err[key] ? 'is-error' : ''}"><label class="ds-label" for="in-${key}">${label}</label>${hint ? `<p class="fld__hint" id="hint-${key}">${hint}</p>` : ''}<textarea id="in-${key}" class="ds-textarea prop__ta" rows="5" data-bind="se.steps" data-err="${key}" placeholder="${h(ph)}" ${err[key] ? `aria-invalid="true" aria-describedby="note-${key}${hint ? ' hint-' + key : ''}"` : hint ? `aria-describedby="hint-${key}"` : ''}>${h(e.steps)}</textarea>${err[key] ? `<p class="ds-hint fld__err${A('err')}" id="note-${key}" role="alert">${h(err[key])}</p>` : ''}</div>`;
+      const ta = (key, label, ph, hint) => `<div class="ds-field fld tfld ${err[key] ? 'is-error' : ''}"><label class="ds-label" for="in-${key}">${label}</label>${hint ? `<p class="ds-hint" id="hint-${key}">${hint}</p>` : ''}<textarea id="in-${key}" class="ds-textarea prop__ta" rows="5" data-bind="se.steps" data-err="${key}" placeholder="${h(ph)}" ${err[key] ? `aria-invalid="true" aria-describedby="note-${key}${hint ? ' hint-' + key : ''}"` : hint ? `aria-describedby="hint-${key}"` : ''}>${h(e.steps)}</textarea>${err[key] ? `<p class="ds-hint fld__err${A('err')}" id="note-${key}" role="alert">${h(err[key])}</p>` : ''}</div>`;
       const sel = (key, label, bind, opts, cur) => `<div class="ds-field fld tfld"><label class="ds-label" for="in-${key}">${label}</label><div class="ds-select"><select id="in-${key}" data-bind="${bind}">${opts.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? 'selected' : ''}>${h(t)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div></div>`;
       const ph = { skill: ['olio-menu-copy', 'Writes menu descriptions in the brand’s voice.'], routine: ['Sunday stock check', 'Checks what is running low before the week starts.'], dashboard: ['Store sales', 'Daily sales for each store.'], workflow: ['Festive menu launch', 'From the first idea to the last post.'] }[f.kind];
       const body = {
@@ -1342,7 +1349,7 @@
     if (m === 'readme') {
       const sel = S.ui.rdm, [fid, grp] = sel.split(':'), f = sel === 'all' ? null : folder(fid);
       const row = (id, cls, inner) => `<button type="button" class="rdm__item ${cls}" role="tab" aria-selected="${sel === id}" aria-controls="rdm-pane" data-act="rdm-pick" data-id="${id}">${inner}</button>`;
-      const tag = (o) => (o.by ? '<span class="ds-badge shoptag rdm__tag">ShopOS</span>' : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
+      const tag = (o) => (o.by ? shopTag.replace('shoptag', 'shoptag rdm__tag') : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
       const inGrp = (o, g) => filesIn(o.id).filter((x) => groupOf(x) === g);
       const tree = WH.FOLDERS.map((o) => {
         const open = S.ui.rdmOpen === o.id && GROUPS[o.id];   // one folder open at a time; its chevron opens and closes it
@@ -1469,7 +1476,7 @@
   function at(path, pre, post) {
     stopRead();
     Object.values(T).forEach(clearTimeout);
-    Object.assign(S.ui, { key: null, menu: null, modal: null, fileId: null, rename: '', search: '', sign: null, magic: false, errs: {}, boot: null, loading: null, drag: false, copied: '', morph: null, hold: false, keep: true, failAt: null, email: '', kit: 'files', scope: 'all', tr: 'all', grpNext: null, attq: '', se: null, brief: { text: '', studio: '', files: [], state: 'idle', to: '' } });
+    Object.assign(S.ui, { key: null, menu: null, modal: null, fileId: null, rename: '', search: '', sign: null, magic: false, errs: {}, boot: null, loading: null, drag: false, copied: '', morph: null, hold: false, keep: true, failAt: null, email: '', kit: 'files', scope: 'all', tr: 'all', grpNext: null, attq: '', se: null, brief: newBrief() });
     S.ui.conn = { tab: S.apps[0] || 'claude', state: S.apps.length ? 'ok' : 'idle' };
     $('#toasts').innerHTML = '';
     if (pre) pre();
@@ -1552,7 +1559,7 @@
       ['Attach from the Warehouse', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd' }); Object.assign(S.ui, { modal: 'attach', attq: '', attSel: [WH.FILES.find((x) => x.name === 'cheese-pull-reel.mp4').id] }); })],
       ['Brief ready', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', files: ['cheese-pull-reel.mp4', 'brand-guidelines.pdf'].map((n) => WH.FILES.find((x) => x.name === n).id) }); })],
       ['Sending', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', state: 'sending' }); S.ui.hold = true; })],
-      ['Sent', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', state: 'sent', to: 'Herd Unherd' }); })],
+      ['Sent', () => at('/', () => { inn(); S.next = 'strip'; Object.assign(S.ui.brief, { text: 'A reel for the Friday offer', studio: 'herd-unherd', state: 'sent' }); })],
     ] },
     { id: 'shopos', name: 'Set up by ShopOS', icon: 'spark', sub: 'Skills, routines, dashboards and workflows', steps: [
       ['Skills', () => at('/f/skills', () => { inn(); S.seen.add('skills'); })],
@@ -1834,12 +1841,8 @@
     },
     'delete-file': (el) => { const r = route(); trashFile(fileById(el.dataset.id)); go(`/f/${r.a}`); return false; },
     // the four ShopOS folders: add, edit and save one item
-    'shop-new': () => { const f = shopOf(route().a); Object.assign(S.ui, { modal: 'shop', menu: null, errs: {}, se: { id: null, folder: f.id, name: '', desc: '', url: '', tool: '', steps: '', day: '1', h: '9' } }); },
-    'shop-edit': (el) => {
-      const x = fileById(el.dataset.id);
-      S.ui.se = { id: x.id, was: x.name, folder: x.folder, name: x.name, desc: x.desc || '', url: x.url || '', tool: x.tool || '', steps: (x.steps || []).join('\n'), day: x.sched ? (x.sched.days.length === 7 ? 'all' : String(x.sched.days[0])) : '1', h: x.sched ? String(x.sched.h) : '9' };
-      Object.assign(S.ui, { modal: 'shop', menu: null, errs: {} });
-    },
+    'shop-new': () => { Object.assign(S.ui, { modal: 'shop', menu: null, errs: {}, se: seFrom({ folder: shopOf(route().a).id }) }); },
+    'shop-edit': (el) => { Object.assign(S.ui, { modal: 'shop', menu: null, errs: {}, se: seFrom(fileById(el.dataset.id)) }); },
     'shop-save': () => {
       const e = S.ui.se, f = folder(e.folder), name = e.name.trim(), desc = e.desc.trim();
       const steps = e.steps.split('\n').map((t) => t.replace(/^\s*(\d+[.)]|[-•])\s*/, '').trim()).filter(Boolean);
@@ -1850,7 +1853,7 @@
       if (!desc) S.ui.errs.sedesc = f.kind === 'dashboard' ? 'Say what it tracks, in a few words.' : 'Say what it does, in a few words.';
       if ((f.kind === 'skill' || f.kind === 'workflow') && !steps.length) S.ui.errs.sesteps = 'Add at least one step.';
       if (f.kind === 'dashboard' && !/^[^\s.]+\.[^\s]+$/.test(url)) S.ui.errs.seurl = url ? 'That doesn’t look like a link.' : 'Paste the link to the dashboard.';
-      if (Object.keys(S.ui.errs).length) { anim.add('err'); setTimeout(() => { const n = $('#in-' + Object.keys(S.ui.errs)[0]); if (n) n.focus(); }); return; }
+      if (Object.keys(S.ui.errs).length) return;
       const fields = { name, desc };
       if (f.kind === 'skill') Object.assign(fields, { steps, text: `# ${name}\n\n${desc}\n\n## Steps\n${steps.map((t, i) => `${i + 1}. ${t}`).join('\n')}` });
       if (f.kind === 'workflow') Object.assign(fields, { steps, size: plural(steps.length, 'step') });
@@ -1876,24 +1879,24 @@
       toast(`Opening ${d.name} in ${d.tool}`);
     },
     // the next step: hide it to a strip, or show it again
-    'next-hide': () => { S.next = 'strip'; store.set('wh-next', 'seen'); anim.add('next'); setTimeout(() => { const b = $('[data-act="next-show"]'); if (b) b.focus(); }); },
-    'next-show': () => { S.next = 'open'; anim.add('next'); setTimeout(() => { const b = $('[data-act="next-hide"]'); if (b) b.focus(); }); },
+    'next-hide': () => { S.next = 'strip'; store.set('wh-next', 'seen'); anim.add('next'); S.ui.focus = '[data-act="next-show"]'; },
+    'next-show': () => { S.next = 'open'; anim.add('next'); S.ui.focus = '[data-act="next-hide"]'; },
     // the brief: attach, send, and start another
     'brief-attach': () => { Object.assign(S.ui, { modal: 'attach', attq: '', attSel: S.ui.brief.files.slice(), errs: {} }); },
     'att-tog': (el) => { const id = el.dataset.id, l = S.ui.attSel, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); say(l.length ? `${plural(l.length, 'file')} picked` : 'None picked'); },
-    'att-save': () => { S.ui.brief.files = S.ui.attSel.slice(); S.ui.modal = null; setTimeout(() => { const b = $('[data-act="brief-attach"]'); if (b) b.focus(); }); },
-    'brief-unattach': (el) => { S.ui.brief.files = S.ui.brief.files.filter((id) => id !== el.dataset.id); setTimeout(() => { const b = $('[data-act="brief-attach"]'); if (b) b.focus(); }); },
+    'att-save': () => { S.ui.brief.files = S.ui.attSel.slice(); say(S.ui.brief.files.length ? `${plural(S.ui.brief.files.length, 'file')} attached` : 'Nothing attached'); S.ui.modal = null; S.ui.focus = '[data-act="brief-attach"]'; },
+    'brief-unattach': (el) => { say(`Removed ${(fileById(el.dataset.id) || {}).name || 'the file'}`); S.ui.brief.files = S.ui.brief.files.filter((id) => id !== el.dataset.id); S.ui.focus = '[data-act="brief-attach"]'; },
     'brief-send': () => {
       const b = S.ui.brief;
       ['bneed', 'bstudio'].forEach((k) => delete S.ui.errs[k]);
       if (!b.text.trim()) S.ui.errs.bneed = 'Say what you need, in a few words.';
       if (!b.studio) S.ui.errs.bstudio = 'Pick a studio.';
-      if (S.ui.errs.bneed || S.ui.errs.bstudio) { anim.add('err'); setTimeout(() => { const n = $(S.ui.errs.bneed ? '#in-bneed' : '#in-bstudio'); if (n) n.focus(); }); return; }
+      if (S.ui.errs.bneed || S.ui.errs.bstudio) return;
       b.state = 'sending';
       clearTimeout(T.brief);
-      T.brief = setTimeout(() => { b.state = 'sent'; b.to = WH.STUDIOS.find((x) => x.id === b.studio).name; anim.add('brief'); render(); const t = $('#brief-h'); if (t) t.focus(); }, 1200);
+      T.brief = setTimeout(() => { b.state = 'sent'; anim.add('brief'); S.ui.focus = '#brief-h'; render(); }, 1200);
     },
-    'brief-again': () => { S.ui.brief = { text: '', studio: '', files: [], state: 'idle', to: '' }; setTimeout(() => { const n = $('#in-bneed'); if (n) n.focus(); }); },
+    'brief-again': () => { S.ui.brief = newBrief(); S.ui.focus = '#in-bneed'; },
     'rule-new': () => { Object.assign(S.ui, { modal: 'rule', menu: null, errs: {}, rname: '', rtext: '', rapp: 'all' }); },
     'rule-save': () => {
       const name = S.ui.rname.trim(), text = S.ui.rtext.trim();
