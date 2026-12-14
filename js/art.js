@@ -1,5 +1,5 @@
 /* Sleeve pictures: a folder's object (js/covers.js) drawn as a mosaic of memory cells in WH.INK (js/data.js).
-   Shared by the app (js/app.js) and the landing page (landing/). WH_ART(f) returns an object URL for the SVG; WH_ART.svg(f) the SVG itself (scripts/build-landing.mjs). */
+   Shared by the app (js/app.js) and the landing page (landing/). WH_ART(f) returns an object URL for the SVG; WH_ART.svg(f) the SVG itself. */
 (function () {
   // Airbnb's colours (WH.INK). A full cell is a square, some with a hole punched in them; a cell on the
   // object's edge is an outline; the empty ones are faint dots with a few stray marks among them.
