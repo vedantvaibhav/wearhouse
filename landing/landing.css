@@ -26,7 +26,7 @@
 .lp-cta{display:flex;flex-direction:column;align-items:inherit;gap:12px;margin-top:16px}
 .lp-acts{display:flex;flex-wrap:wrap;justify-content:inherit;gap:10px}
 .lp-head--c .lp-acts,.lp-hero__text .lp-acts{justify-content:center}
-.lp-note{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-tertiary)}
+.lp-note{margin:0;font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-tertiary);text-wrap:balance}
 .lp .ds-btn:active{transform:scale(.985)}
 
 /* ---------- nav: the app's top bar, lifted into a floating pill on the page's column ---------- */
@@ -79,7 +79,7 @@
 .lp-nine__i{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--radius-card);background:var(--bg-secondary);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
 .lp-nine__i > span:last-child{display:flex;flex-direction:column;min-width:0}
 .lp-nine__i b{font-size:var(--text-md);font-weight:var(--font-semibold)}
-.lp-nine__i b + span{font-size:var(--text-sm);color:var(--text-secondary)}
+.lp-nine__i b + span{font-size:var(--text-sm);color:var(--text-secondary);text-wrap:balance}
 .lp-nine__ic{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:var(--radius-tile);background:var(--bg-primary);box-shadow:inset 0 0 0 1px var(--border-secondary),inset 0 -3px 0 var(--g);color:var(--fg-secondary)}
 .lp-nine__ic svg{width:20px;height:20px}
 
@@ -90,6 +90,7 @@
 /* ---------- 5, 6 · split: media one side, a list of three on the other; the second one mirrored ---------- */
 .lp-split__row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:clamp(40px,5vw,64px)}
 .lp-split--flip .lp-split__row{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.lp-split__media{order:-1}   /* the tab list comes first in the source (focus order); the picture keeps its place */
 .lp-split--flip .lp-split__media{order:2}
 /* the box keeps one size whichever pane shows, so picking a tab never moves the page */
 .lp-split__media{position:relative;aspect-ratio:5 / 4}
@@ -101,7 +102,9 @@
 .lp-frame img,.lp-frame video{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
 .lp-board{display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:clamp(16px,3vw,32px);border-radius:var(--radius-banner);background:var(--wall-bg);box-shadow:inset 0 0 0 1px var(--border-tertiary)}
 .lp-board--grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px;place-items:stretch}
-.lp-board--grid img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;border-radius:var(--radius-tile);box-shadow:var(--shadow-md)}
+/* each ad stays a whole square: the largest that fits its cell, centred in it */
+.lp-ad{display:grid;place-items:center;min-width:0;min-height:0;container-type:size}
+.lp-ad img{display:block;width:100cqmin;height:100cqmin;border-radius:var(--radius-tile);box-shadow:var(--shadow-md)}
 
 .lp-list{display:flex;flex-direction:column;gap:4px}
 .lp-item{position:relative;display:grid;grid-template-columns:24px 1fr;column-gap:12px;row-gap:6px;width:100%;padding:16px 16px 16px 20px;border:0;border-radius:var(--radius-card);background:transparent;text-align:left;cursor:pointer;transition:background-color var(--motion-duration-fast) var(--motion-ease-standard)}
@@ -137,7 +140,8 @@
 .lp-ok svg{width:14px;height:14px;color:var(--fg-success-primary)}
 .lp-card__foot{display:flex;padding:14px 12px 10px;border-top:1px solid var(--border-tertiary)}
 .lp-card__foot .ds-toggle__label,.lp-card__foot .ds-toggle__hint{font-size:var(--text-sm);line-height:var(--text-sm--lh)}
-.lp-code{margin:0;padding:14px 14px 10px;overflow:hidden;font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.75;color:var(--text-secondary);white-space:pre}
+.lp-code{margin:0;padding:14px 14px 10px;font-family:var(--font-mono);font-size:var(--text-xs);line-height:1.75;color:var(--text-secondary);white-space:pre}
+.lp-code > span{display:block;overflow:hidden;text-overflow:ellipsis}
 .lp-sw{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:3px;vertical-align:-1px;box-shadow:inset 0 0 0 1px rgb(0 0 0 / .12)}
 
 /* the website recording and its pause button */
@@ -201,10 +205,18 @@
    Reveal (once per block, as it comes on screen): up 24px and in, 720ms on the app's ease-out, 60ms apart. */
 .lp-intro .lp-in{animation:lp-in var(--lp-intro) var(--motion-ease-out) both;animation-delay:calc(var(--d) * var(--lp-intro-step))}
 @keyframes lp-in{from{opacity:0;transform:translate3d(0,40px,0)}to{opacity:1;transform:none}}
+.lp-intro .lp-h1.lp-in{animation-name:lp-rise-h1}   /* the headline is the first paint: it settles 24px and is never hidden */
+@keyframes lp-rise-h1{from{transform:translate3d(0,24px,0)}to{transform:none}}
 .lp-motion [data-stagger]:not(.is-in){opacity:0;transform:translate3d(0,var(--lp-rise),0)}
 .lp-motion [data-stagger]{transition:opacity var(--lp-reveal) var(--motion-ease-out),transform var(--lp-reveal) var(--motion-ease-out);transition-delay:var(--d,0ms)}
 .lp-intro [data-drop]:not(.is-in) .sleeve{translate:0 calc(var(--lp-drop) * -1)}
 .lp-intro [data-drop] .sleeve{transition-property:transform,translate;transition-duration:520ms,var(--lp-drop-dur);transition-timing-function:cubic-bezier(.22,1,.36,1),var(--motion-ease-hop);transition-delay:0s,calc(240ms + var(--i) * var(--lp-step))}
+
+/* short desktop screens: the hero's first plank lands on screen */
+@media (min-width:768px) and (max-height:920px){
+  .lp-hero{padding-top:clamp(112px,12vw,136px)}
+  .lp-hero__media{margin-top:clamp(40px,4vw,48px)}
+}
 
 @media (prefers-reduced-motion: reduce){
   .lp *,.lp *::before,.lp *::after,.lp-nav *::after{animation:none !important;transition:none !important}
@@ -214,7 +226,7 @@
 /* ---------- 900 and under: the split sections stack, the picture above its list ---------- */
 @media (max-width:900px){
   .lp-split__row,.lp-split--flip .lp-split__row{grid-template-columns:minmax(0,1fr)}
-  .lp-split--flip .lp-split__media{order:0}
+  .lp-split--flip .lp-split__media{order:-1}
   .lp-split__media{aspect-ratio:4 / 3}
 }
 /* ---------- 767 and under: three sleeves to a plank, one column ---------- */
@@ -234,7 +246,6 @@
   .lp-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}
   .lp-grid3{grid-template-columns:minmax(0,1fr)}
   .lp-step__img{aspect-ratio:16 / 10}
-  .lp-step__img--top img{object-position:50% 72%}
   .lp-code{font-size:11px}
 }
 @media (max-width:520px){

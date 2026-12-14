@@ -1,0 +1,84 @@
+Lighthouse 13.8.0, headless Chrome, default throttling. 4400 = npx serve (brotli) on a copy of the deployable files = production stand-in (prod root checked: br + HTTP/2). 4317 = python http.server (no compression). 4401 = QC experiment copy of 4400 with one CSS override (H1 rises without fading); not a repo change.
+
+lh/p4317-desktop.report.json       Perfo 96 Acces 100 Best 100 SEO 100 Agent 100    FCP 0.7 s LCP 1.3 s SI 0.7 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lh/p4317-mobile.report.json        Perfo 81 Acces 100 Best 100 SEO 100 Agent 100    FCP 2.9 s LCP 4.2 s SI 2.9 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lh/p4400-desktop-run2.json         Perfo 98                                         FCP 0.6 s LCP 1.0 s SI 0.7 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lh/p4400-desktop-run3.json         Perfo 100                                        FCP 0.6 s LCP 0.6 s SI 0.6 s TBT 0 ms CLS 0 | LCP el: div.shelf__row > span.sleeve
+lh/p4400-desktop.report.json       Perfo 99 Acces 100 Best 100 SEO 100 Agent 100    FCP 0.5 s LCP 0.9 s SI 0.5 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lh/p4400-mobile-run2.json          Perfo 99                                         FCP 1.5 s LCP 1.5 s SI 1.6 s TBT 0 ms CLS 0 | LCP el: div.shelf__row > span.sleeve
+lh/p4400-mobile-run3.json          Perfo 96                                         FCP 1.6 s LCP 2.7 s SI 1.8 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lh/p4400-mobile-run4.json          Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0 | LCP el: div.shelf__row > span.sleeve
+lh/p4400-mobile-run5.json          Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0 | LCP el: div.shelf__row > span.sleeve
+lh/p4400-mobile.report.json        Perfo 96 Acces 100 Best 100 SEO 100 Agent 100    FCP 1.5 s LCP 2.6 s SI 1.5 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lhx/exp-mobile-1.json              Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+lhx/exp-mobile-2.json              Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0.001 | LCP el: One home for your brand, rea
+lhx/exp-mobile-3.json              Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0.001 | LCP el: One home for your brand, rea
+lhx/exp-mobile-4.json              Perfo 99                                         FCP 1.6 s LCP 1.6 s SI 1.6 s TBT 0 ms CLS 0.001 | LCP el: One home for your brand, rea
+lhx/exp-mobile-5.json              Perfo 100                                        FCP 1.5 s LCP 1.5 s SI 1.5 s TBT 0 ms CLS 0 | LCP el: One home for your brand, rea
+
+
+=== r2/lh/p4400-mobile.report.json 13.8.0 
+Performance: 96 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 1.5 s (score 0.96)
+  largest-contentful-paint: 2.6 s (score 0.87)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 1.5 s (score 1)
+  interactive: 2.6 s (score 0.98)
+  total-byte-weight: Total size was 185 KiB (score 1)
+  bootup-time: 0.0 s (score 1)
+  mainthread-work-breakdown: 0.4 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":4.205},{"subpart":"elementRenderDelay","label":"Element render delay","duration":488.049}]
+  -- failing / opportunities:
+   [performance] largest-contentful-paint score=0.87 2.6 s savings={}
+   [performance] cache-insight score=0.5 Est savings of 153 KiB savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 890 ms savings={"FCP":900,"LCP":900}
+   [performance] unminified-css score=0.5 Est savings of 12 KiB savings={"FCP":0,"LCP":0}
+   [performance] unminified-javascript score=0.5 Est savings of 2 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0.5 Est savings of 46 KiB savings={"FCP":0,"LCP":0}
+
+=== r2/lh/p4400-desktop.report.json 13.8.0 
+Performance: 99 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 0.5 s (score 1)
+  largest-contentful-paint: 0.9 s (score 0.97)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 0.5 s (score 1)
+  interactive: 0.9 s (score 1)
+  total-byte-weight: Total size was 185 KiB (score 1)
+  bootup-time:  (score null)
+  mainthread-work-breakdown: 0.1 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":1.895},{"subpart":"elementRenderDelay","label":"Element render delay","duration":455.167}]
+  -- failing / opportunities:
+   [performance] cache-insight score=0.5 Est savings of 153 KiB savings={"FCP":0,"LCP":0}
+   [performance] image-delivery-insight score=0.5 Est savings of 28 KiB savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 350 ms savings={"FCP":350,"LCP":350}
+   [performance] unminified-css score=0.5 Est savings of 12 KiB savings={"FCP":0,"LCP":0}
+   [performance] unminified-javascript score=0.5 Est savings of 2 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0.5 Est savings of 46 KiB savings={"FCP":0,"LCP":0}
+
+=== r2/lh/p4317-mobile.report.json 13.8.0 
+Performance: 81 | Accessibility: 100 | Best Practices: 100 | SEO: 100 | Agentic Browsing: 100
+  first-contentful-paint: 2.9 s (score 0.55)
+  largest-contentful-paint: 4.2 s (score 0.44)
+  total-blocking-time: 0 ms (score 1)
+  cumulative-layout-shift: 0 (score 1)
+  speed-index: 2.9 s (score 0.95)
+  interactive: 4.3 s (score 0.85)
+  total-byte-weight: Total size was 635 KiB (score 1)
+  bootup-time: 0.0 s (score 1)
+  mainthread-work-breakdown: 0.3 s (score 1)
+  lcp breakdown [{"subpart":"timeToFirstByte","label":"Time to first byte","duration":1.6459999389648436},{"subpart":"elementRenderDelay","label":"Element render delay","duration":745.2460000610351}]
+  -- failing / opportunities:
+   [performance] first-contentful-paint score=0.55 2.9 s savings={}
+   [performance] largest-contentful-paint score=0.44 4.2 s savings={}
+   [performance] cache-insight score=0 Est savings of 579 KiB savings={"FCP":1200,"LCP":800}
+   [performance] document-latency-insight score=0.5 Est savings of 20 KiB savings={"FCP":0,"LCP":0}
+   [performance] network-dependency-tree-insight score=0  savings={"LCP":0}
+   [performance] render-blocking-insight score=0 Est savings of 2,070 ms savings={"FCP":2050,"LCP":2050}
+   [performance] interactive score=0.85 4.3 s savings={}
+   [performance] unminified-css score=0 Est savings of 64 KiB savings={"FCP":300,"LCP":300}
+   [performance] unminified-javascript score=0.5 Est savings of 8 KiB savings={"FCP":0,"LCP":0}
+   [performance] unused-css-rules score=0 Est savings of 253 KiB savings={"FCP":1200,"LCP":650}

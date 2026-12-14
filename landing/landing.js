@@ -11,7 +11,7 @@
   const head = (icon, title, meta) => `<div class="lp-card__head"><span class="lp-card__ic">${ic(icon)}</span><b>${title}</b><span class="lp-card__m">${meta}</span></div>`;
 
   // Teach it back: last night's new rules, from the demo brand's proposals. The switch is a picture of one.
-  $('[data-learnings]').innerHTML = `${head('learnings', "Last night's learnings", 'Last night')}
+  $('[data-learnings]').innerHTML = `${head('learnings', "Last night's learnings", '3 new rules')}
     <ul class="lp-rows">${WH.PROPOSALS.filter((p) => p.kind === 'Rule').slice(0, 3).map((p) => `<li><span class="ds-badge ds-badge--md">${p.kind}</span><span class="lp-rows__t">${h(p.title)}</span></li>`).join('')}</ul>
     <label class="ds-toggle lp-card__foot" inert><input class="ds-toggle__input" type="checkbox" role="switch" checked tabindex="-1"><span class="ds-toggle__track"></span><span class="ds-toggle__text"><span class="ds-toggle__label">Review before saving</span><span class="ds-toggle__hint">Off: new rules save on their own.</span></span></label>`;
 
@@ -25,7 +25,7 @@
   const doc = WH.FILES.find((f) => f.name === 'DESIGN.md').text.split('\n');
   const from = doc.findIndex((l) => l.startsWith('name:'));
   $('[data-design]').innerHTML = `${head('doc', 'DESIGN.md', 'Made from the brand kit')}
-    <pre class="lp-code">${doc.slice(from, from + 11).map((l) => h(l).replace(/&quot;(#[0-9A-F]{6})&quot;/i, '<i class="lp-sw" style="background:$1"></i>"$1"')).join('\n')}</pre>`;
+    <pre class="lp-code">${doc.slice(from, from + 11).map((l) => '<span>' + h(l).replace(/&quot;(#[0-9A-F]{6})&quot;/i, '<i class="lp-sw" style="background:$1"></i>"$1"') + '</span>').join('')}</pre>`;
 
   // On the shelves: four shelves of the demo brand, four files each, named as they are in the app.
   const LIB = [
@@ -35,10 +35,8 @@
     ['Category', ['comp-crust-club', 'comp-forno-21', 'comp-nonnas-table', 'comp-slice-bros']],
   ];
   const file = (n) => WH.FILES.find((f) => (f.img || '').includes(`/${n}.`)) || {};
-  $('[data-lib]').innerHTML = `<div class="ds-tabs ds-tabs--underline lp-lib__tabs" role="tablist" aria-label="Shelves in the demo">${LIB.map(([n], i) => `<button type="button" class="ds-tab" role="tab" id="lib-t${i}" aria-controls="lib-p${i}" aria-selected="${!i}" ${i ? 'tabindex="-1"' : ''}>${n}</button>`).join('')}</div>
-    ${LIB.map(([n, xs], i) => `<div class="lp-pane lp-cards" id="lib-p${i}" role="tabpanel" aria-labelledby="lib-t${i}" ${i ? 'hidden' : ''}>${xs.map((x, j) => { const f = file(x); return `<figure class="lp-file" style="--j:${j}"><span class="lp-file__th"><img src="/landing/img/${x}.webp" width="480" height="480" alt="" loading="lazy">${f.duration ? `<span class="th__dur">${f.duration}</span>` : ''}</span><figcaption><b>${h(f.name || x)}</b><span>${n}</span></figcaption></figure>`; }).join('')}</div>`).join('')}`;
-
-  $$('[data-mark]').forEach((el) => el.insertAdjacentHTML('afterbegin', ic(el.dataset.mark)));
+  $('[data-lib]').innerHTML = `<div class="ds-tabs ds-tabs--underline lp-lib__tabs" role="tablist" aria-label="Shelves">${LIB.map(([n], i) => `<button type="button" class="ds-tab" role="tab" id="lib-t${i}" aria-controls="lib-p${i}" aria-selected="${!i}" ${i ? 'tabindex="-1"' : ''}>${n}</button>`).join('')}</div>
+    ${LIB.map(([n, xs], i) => `<div class="lp-pane lp-cards" id="lib-p${i}" role="tabpanel" aria-labelledby="lib-t${i}" tabindex="0" ${i ? 'hidden' : ''}>${xs.map((x, j) => { const f = file(x); return `<figure class="lp-file" style="--j:${j}"><span class="lp-file__th"><img src="/landing/img/${x}.webp" width="480" height="480" alt="" loading="lazy">${f.duration ? `<span class="th__dur">${f.duration}</span>` : ''}</span><figcaption><b>${h(f.name || x)}</b><span>${n}</span></figcaption></figure>`; }).join('')}</div>`).join('')}`;
 
   // The website recording: its poster loads as Setup comes near; it plays only while its tab is picked and on
   // screen; a button pauses it. Under reduced motion it never plays by itself and shows its own controls.
@@ -51,6 +49,7 @@
   const vshown = () => !video.closest('[role=tabpanel]').hidden;
   const sync = () => { vbtn.setAttribute('aria-label', video.paused ? 'Play the recording' : 'Pause the recording'); vbtn.classList.toggle('is-paused', video.paused); };
   if (REDUCED) video.controls = true; else vbtn.hidden = false;
+  sync();
   video.addEventListener('play', sync); video.addEventListener('pause', sync);
   vbtn.addEventListener('click', () => { held = !video.paused; held ? video.pause() : vplay(true); });
   new IntersectionObserver(([e]) => { if (e.isIntersecting) video.poster = video.dataset.poster; }, { rootMargin: '100% 0px' }).observe($('#setup'));

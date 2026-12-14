@@ -12,8 +12,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ctx = { window: {}, console };
 ctx.window = ctx;
 vm.createContext(ctx);
-for (const f of ['js/data.js', 'js/covers.js', 'js/art.js', 'js/icons.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-const { WH, WH_ART, WH_COVERS } = ctx;
+for (const f of ['js/data.js', 'js/covers.js', 'js/art.js', 'js/icons.js', 'js/marks.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
+const { WH, WH_ART, WH_COVERS, WH_MARK } = ctx;
 const ICON = vm.runInContext('I', ctx);
 
 // Learnings has no photo to make a mosaic from: a light bulb, drawn here on the same 44 by 29 grid.
@@ -53,17 +53,18 @@ const SHELVES = [
 
 for (const f of SHELVES) fs.writeFileSync(path.join(ROOT, `landing/img/sleeve-${f.id}.svg`), WH_ART.svg({ ...f, id: f.art || f.id }).replace(/\n\s*/g, '') + '\n');
 
-const sleeve = (f, i) => `<span class="sleeve" style="--i:${i}"><span class="cover" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}"><img src="/landing/img/sleeve-${f.id}.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">${f.name}</b><span class="cover__m"><i>${String(i + 1).padStart(2, '0')}</i><i class="cover__lead"></i><i>shelf</i></span></span></span>`;
+// n: the shelf's number, 01 to 09 across the wall; i: its place on its plank, for the drop's stagger
+const sleeve = (f, n, i) => `<span class="sleeve" style="--i:${i}"><span class="cover" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}"><img src="/landing/img/sleeve-${f.id}.svg" alt="" width="44" height="44" decoding="async"><b class="cover__t">${f.name}</b><span class="cover__m"><i>${String(n + 1).padStart(2, '0')}</i><i class="cover__lead"></i><i>shelf</i></span></span></span>`;
 const wall = (per) => {
   const rows = [];
   SHELVES.forEach((f, i) => (rows[Math.floor(i / per)] ||= []).push([f, i]));
   return `<div class="shelves lp-shelf-set lp-shelf-set--${per}" style="--per:${per}">\n${rows.map((row) => `      <div class="shelf" style="--n:${row.length}" data-drop>
-        <div class="shelf__row">${row.map(([f, i]) => sleeve(f, i % per)).join('')}</div>
+        <div class="shelf__row">${row.map(([f, i]) => sleeve(f, i, i % per)).join('')}</div>
         <span class="plank"></span>
         <div class="shelf__labels">${row.map(([f]) => `<p class="label"><span class="label__n">${f.name}</span></p>`).join('')}</div>
       </div>`).join('\n')}\n    </div>`;
 };
-const icon = (k) => ICON[k].replace('<svg ', '<svg aria-hidden="true" ');
+const icon = (k) => (/aria-hidden/.test(ICON[k]) ? ICON[k] : ICON[k].replace('<svg ', '<svg aria-hidden="true" '));
 const BLOCKS = {
   walls: `${wall(5)}\n    ${wall(3)}`,
   shelves: `<ul class="lp-nine">\n${SHELVES.map((f) => `      <li class="lp-nine__i" data-stagger><span class="lp-nine__ic" style="--g:${WH.INK[f.ground]}">${icon(f.icon)}</span><span><b>${f.name}</b><span>${f.line}</span></span></li>`).join('\n')}\n    </ul>`,
@@ -75,5 +76,7 @@ for (const [k, v] of Object.entries(BLOCKS)) {
   if (!re.test(html)) throw new Error(`no build:${k} block in landing/index.html`);
   html = html.replace(re, `$1\n    ${v}\n    $2`);
 }
+// marks (Claude's, Instagram's…) written into each <span data-mark="…"> so they show without JavaScript
+html = html.replace(/(<span data-mark="([\w-]+)">)[\s\S]*?(<\/span>)/g, (_, a, k, b) => a + WH_MARK[k] + b);
 fs.writeFileSync(file, html);
 console.log('wrote 9 sleeves and', Object.keys(BLOCKS).join(', '));

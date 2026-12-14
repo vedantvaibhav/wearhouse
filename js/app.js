@@ -86,7 +86,9 @@
   const A = (k, cls = 'is-in') => (anim.has(k) ? ' ' + cls : '');
   const save = () => { store.set('wh-user', S.user ? '1' : '0'); store.set('wh-ready', S.ready ? '1' : '0'); store.set('wh-conn', S.apps.join(',')); };
   // /?demo=olio (the landing page's "Look around Olio's demo"): signed in and set up for this session, straight to the shelves
-  if (Q.get('demo') === 'olio') { S.user = true; S.ready = true; save(); history.replaceState(null, '', '/#/'); }
+  // A demo visitor isn't the seeded owner, so the home greets them without a name.
+  if (Q.get('demo') === 'olio') { S.user = true; S.ready = true; save(); store.set('wh-demo', '1'); history.replaceState(null, '', '/#/'); }
+  const DEMO = store.get('wh-demo') === '1';
 
   const folder = (id) => WH.FOLDERS.find((f) => f.id === id);
   const filesIn = (id) => S.files.filter((f) => f.folder === id && f.kind !== 'readme');   // a folder's README sits above its files, not among them
@@ -668,7 +670,7 @@
     const hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
     return `<main class="wall${A('arrive', 'is-arriving')}">
       <section class="hero">
-        <h1>${hello}, ${h(WH.USER.name.split(' ')[0])}</h1>
+        <h1>${DEMO ? hello : `${hello}, ${h(WH.USER.name.split(' ')[0])}`}</h1>
         ${searchBtn('hero__search', 'lg')}
         ${actions()}
       </section>
