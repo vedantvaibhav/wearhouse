@@ -124,7 +124,7 @@
     seen: new Set(),                              // folders already opened this session (they load once)
     read: null,                                   // the live read during set-up
     imp: {},                                      // what was imported, by source: 'run' or 'done'
-    next: store.get('wh-next') === 'seen' ? 'strip' : 'open',   // the next step after set-up: a panel the first time, then a strip
+    next: localStorage.getItem('wh-next') === 'seen' ? 'strip' : 'open',   // the next step after set-up: a panel the first time, then a strip
     flow: null,
     ui: { key: null, menu: null, tr: 'all', scope: 'all', procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null, brief: newBrief(), attq: '', se: null },
   };
@@ -387,7 +387,7 @@
   // a route was just entered: reset what belongs to the old one and start what the new one loads
   function enter(r) {
     if (!S.ui.keep) Object.assign(S.ui, { menu: null, search: '', drag: false });
-    if (r.name !== 'home' && S.next === 'open' && S.ui.nextSeen) { S.next = 'strip'; store.set('wh-next', 'seen'); }   // seen once: a strip from now on
+    if (r.name !== 'home' && S.next === 'open' && S.ui.nextSeen) { S.next = 'strip'; localStorage.setItem('wh-next', 'seen'); }   // seen once: a strip from now on
     S.ui.keep = false;
     anim.add('view');
     if (r.name === 'f') { S.ui.grp = S.ui.grpNext || 'all'; S.ui.grpNext = null; }
@@ -810,12 +810,12 @@
     const dashBtn = (o = {}) => (d ? btn('Open your dashboard', { kind: o.kind || 'primary', size: o.size ?? 'lg', act: 'dash-open', after: 'out', attrs: `aria-label="Open your dashboard: ${h(d.name)}, in ${h(d.tool)}"` }) : btn('Add your dashboard', { kind: 'primary', size: 'lg', act: 'nav', id: '/f/dashboards', icon: 'plus' }));
     const card = S.next === 'open' ? `<section class="nextcard${A('next', ' is-in')}" aria-labelledby="next-h">
         <div class="nextcard__head"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h2 id="next-h">Your Warehouse is set up</h2><p>ShopOS has also set up your skills, routines and workflows. And here is your dashboard.</p></div></div>
-        <ul class="nextcard__list">${items.map((f) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${count(f, n(f))} ready</span></span>${ic('right')}</a></li>`).join('')}</ul>
+        <ul class="nextcard__list">${items.map((f) => `<li><a class="nextitem" href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}"><span class="nextitem__ic" aria-hidden="true">${ic(f.icon)}</span><span class="nextitem__t"><b>${h(f.name)}</b><span>${n(f) ? `${count(f, n(f))} ready` : 'None yet'}</span></span>${ic('right')}</a></li>`).join('')}</ul>
         <div class="nextcard__foot">${btn('Hide this', { kind: 'tertiary', act: 'next-hide', attrs: 'aria-describedby="next-h"' })}${dashBtn()}</div>
       </section>`
       : `<section class="nextstrip${A('next', ' is-in')}" aria-label="Your Warehouse is set up">
         <span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span>
-        <p class="nextstrip__t"><b>Your Warehouse is set up.</b> <span>ShopOS set up ${items.map((f) => `<a href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}">${count(f, n(f))}</a>`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span></p>
+        <p class="nextstrip__t"><b>Your Warehouse is set up.</b> <span>ShopOS set up ${items.map((f) => `<a href="#/f/${f.id}" data-act="nav" data-id="/f/${f.id}">${n(f) ? count(f, n(f)) : `no ${f.name.toLowerCase()}`}</a>`).join(', ').replace(/, ([^,]*)$/, ' and $1')}.</span></p>
         <span class="nextstrip__acts">${btn('Show more', { kind: 'tertiary', act: 'next-show', attrs: 'aria-expanded="false"' })}${dashBtn({ kind: 'secondary', size: '' })}</span>
       </section>`;
     if (S.next === 'open') S.ui.nextSeen = true;
@@ -827,6 +827,7 @@
     if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(studioName(b.studio))}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
     const busy = b.state === 'sending';
     const err = (k) => (e[k] ? `<p class="ds-hint fld__err${A('err')}" id="note-${k}" role="alert">${h(e[k])}</p>` : '');
+    b.files = b.files.filter((id) => fileById(id));   // a file deleted since it was attached drops out
     const chips = b.files.map((id) => { const x = fileById(id); return x ? `<li class="attch"><span class="attch__n">${h(x.name)}</span><button type="button" class="attch__x" data-act="brief-unattach" data-id="${x.id}" aria-label="Remove ${h(x.name)}">${ic('x')}</button></li>` : ''; }).join('');
     return `<section class="brief" aria-labelledby="brief-h">
       <h2 class="brief__h" id="brief-h">Brief a creative studio</h2>
@@ -834,7 +835,7 @@
         <div class="ds-field fld brief__need ${e.bneed ? 'is-error' : ''}"><label class="ds-label" for="in-bneed">What do you need?</label><div class="ds-input ds-input--lg"><input id="in-bneed" type="text" value="${h(b.text)}" placeholder="A reel for the Friday offer" data-bind="brief.text" data-err="bneed" data-enter="brief-send" ${e.bneed ? 'aria-invalid="true" aria-describedby="note-bneed"' : ''} ${busy ? 'disabled' : ''} autocomplete="off" maxlength="140"></div>${err('bneed')}</div>
         <div class="ds-field fld brief__studio ${e.bstudio ? 'is-error' : ''}"><label class="ds-label" for="in-bstudio">Studio</label><div class="ds-select"><select id="in-bstudio" data-bind="brief.studio" data-err="bstudio" ${e.bstudio ? 'aria-invalid="true" aria-describedby="note-bstudio"' : ''} ${busy ? 'disabled' : ''}><option value="" ${b.studio ? '' : 'selected'}>Pick a studio</option>${WH.STUDIOS.map((st) => `<option value="${st.id}" ${b.studio === st.id ? 'selected' : ''}>${h(st.name)}: ${h(st.does)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div>${err('bstudio')}</div>
         <div class="brief__att">${chips ? `<ul class="attchs" aria-label="Attached from the Warehouse">${chips}</ul>` : ''}${btn(b.files.length ? 'Attach more' : 'Attach from the Warehouse', { kind: 'tertiary', icon: 'clip', act: 'brief-attach', disabled: busy, attrs: 'aria-haspopup="dialog"' })}<span class="brief__opt">Optional</span></div>
-        <div class="brief__send">${btn(busy ? 'Sending' : 'Send', { kind: 'secondary', size: 'lg', act: 'brief-send', icon: busy ? '' : 'send', loading: busy })}</div>
+        <div class="brief__send">${btn(busy ? 'Sending' : 'Send', { kind: 'secondary', size: 'lg', act: 'brief-send', disabled: busy, icon: busy ? '' : 'send', loading: busy })}</div>
       </form>
     </section>`;
   }
@@ -1770,7 +1771,7 @@
     'setup-finish': () => {
       const gone = S.read ? S.read.src.filter((s) => s.state !== 'done').map((s) => SRC_FILE[s.id]) : [];
       S.files = WH.FILES.map((f) => ({ ...f })).filter((f) => !gone.includes(f.source) && f.source !== 'Added by you');   // a new Warehouse has nothing of the user's yet
-      S.ready = true; S.ui.booted = false; S.seen.clear(); S.next = 'open'; S.ui.nextSeen = false; store.set('wh-next', 'new'); save(); go('/'); return false;
+      S.ready = true; S.ui.booted = false; S.seen.clear(); S.next = 'open'; S.ui.nextSeen = false; localStorage.setItem('wh-next', 'new'); save(); go('/'); return false;
     },
     // import
     'imp-go': (el) => {
@@ -1879,7 +1880,7 @@
       toast(`Opening ${d.name} in ${d.tool}`);
     },
     // the next step: hide it to a strip, or show it again
-    'next-hide': () => { S.next = 'strip'; store.set('wh-next', 'seen'); anim.add('next'); S.ui.focus = '[data-act="next-show"]'; },
+    'next-hide': () => { S.next = 'strip'; localStorage.setItem('wh-next', 'seen'); anim.add('next'); S.ui.focus = '[data-act="next-show"]'; },
     'next-show': () => { S.next = 'open'; anim.add('next'); S.ui.focus = '[data-act="next-hide"]'; },
     // the brief: attach, send, and start another
     'brief-attach': () => { Object.assign(S.ui, { modal: 'attach', attq: '', attSel: S.ui.brief.files.slice(), errs: {} }); },
@@ -1894,7 +1895,7 @@
       if (S.ui.errs.bneed || S.ui.errs.bstudio) return;
       b.state = 'sending';
       clearTimeout(T.brief);
-      T.brief = setTimeout(() => { b.state = 'sent'; anim.add('brief'); S.ui.focus = '#brief-h'; render(); }, 1200);
+      T.brief = setTimeout(() => { b.state = 'sent'; anim.add('brief'); if (!S.ui.modal && (lost() || document.activeElement.closest('.brief'))) S.ui.focus = '#brief-h'; render(); }, 1200);   // not if someone moved on, say into search
     },
     'brief-again': () => { S.ui.brief = newBrief(); S.ui.focus = '#in-bneed'; },
     'rule-new': () => { Object.assign(S.ui, { modal: 'rule', menu: null, errs: {}, rname: '', rtext: '', rapp: 'all' }); },
@@ -2071,7 +2072,7 @@
       else if (fs.length && !e.shiftKey && (i === -1 || i === fs.length - 1)) { e.preventDefault(); fs[0].focus(); }
       return;
     }
-    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && S.user && S.ready) { e.preventDefault(); if (S.ui.modal !== 'search') { ACT['search-open'](); render(); } return; }
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && S.user && S.ready) { e.preventDefault(); if (!S.ui.modal) { ACT['search-open'](); render(); } return; }
     if (e.key === 'Enter' && e.target.dataset && e.target.dataset.enter) { e.preventDefault(); if (ACT[e.target.dataset.enter](e.target, e) !== false) render(); return; }
     if (e.key === 'Escape') {
       if (S.ui.modal) return closeModal();
