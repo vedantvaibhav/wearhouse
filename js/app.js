@@ -199,17 +199,29 @@
 
   /* ================= paint ================= */
   const last = {};
+  // What has focus, as a selector that finds the same control after a repaint: its id, or its action and item.
+  const focusSel = (a) => !a || a === document.body ? null : /^H[12]$/.test(a.tagName) && a.tabIndex === -1 ? a.tagName.toLowerCase() : a.id ? '#' + CSS.escape(a.id) : a.dataset && a.dataset.act ? `[data-act="${CSS.escape(a.dataset.act)}"]${a.dataset.id != null ? `[data-id="${CSS.escape(a.dataset.id)}"]` : ':not([data-id])'}` : null;
+  const lost = () => !document.activeElement || document.activeElement === document.body;
+  const focusOn = (q) => { const n = q && $(q); if (n) n.focus({ preventScroll: !n.closest('#modal') && n.getBoundingClientRect().top > 0 && n.getBoundingClientRect().bottom < innerHeight }); return !!n; };
+  const focusHead = (q) => { const n = $(q); if (!n) return false; n.tabIndex = -1; n.focus(); return true; };   // a page's or a panel's heading, so the next Tab starts there
+  let back = null;   // the last control focused outside dialogs and the panel: focus goes back to it when they close
+  document.addEventListener('focusin', (e) => { if (!e.target.closest('#modal, #panel')) back = focusSel(e.target) || back; });
+  // One polite live region for counts that change as you type or tick (the search, the attach dialog).
+  const live = document.createElement('div');
+  live.className = 'ds-sr-only'; live.setAttribute('aria-live', 'polite');
+  document.body.appendChild(live);
+  const say = (t) => { clearTimeout(T.say); T.say = setTimeout(() => { if (live.textContent !== t) live.textContent = t; }, 450); };
   function paint(id, html) {
     if (last[id] === html) return;
     last[id] = html;
     const el = document.getElementById(id);
     const a = document.activeElement;
-    const keep = a && a.id && el.contains(a) ? { id: a.id, s: a.selectionStart, e: a.selectionEnd } : null;
+    const keep = a && el.contains(a) && focusSel(a) ? { q: focusSel(a), s: a.selectionStart, e: a.selectionEnd } : null;
     const sc = $('[data-scroll]', el); const top = sc ? sc.scrollTop : 0;
     el.innerHTML = html;
     if (html.includes('class="pix"')) pixStart();
     if (sc) { const n = $('[data-scroll]', el); if (n) n.scrollTop = top; }
-    if (keep) { const n = document.getElementById(keep.id); if (n) { n.focus(); try { n.setSelectionRange(keep.s, keep.e); } catch (e) { /* not a text field */ } } }
+    if (keep) { const n = $(keep.q, el); if (n) { if (/^h[12]$/.test(keep.q)) n.tabIndex = -1; n.focus(); try { n.setSelectionRange(keep.s, keep.e); } catch (e) { /* not a text field */ } } }
   }
   function render() {
     const r = route();
@@ -237,8 +249,9 @@
         if (S.ui.wasModal !== 'search') delete last['pal-body'];
         const box = $('#pal-in'); if (box && box.value !== S.ui.search) box.value = S.ui.search;   // typing sets S.ui.search first, so this only fills in a search set from elsewhere
         paint('pal-body', palBody());
+        const cnt = $('#pal-count'); if (cnt) say(cnt.textContent);
         const on = $('.pal__row.is-on'), inp = $('#pal-in');
-        if (inp) { if (on) inp.setAttribute('aria-activedescendant', on.id); else inp.removeAttribute('aria-activedescendant'); }
+        if (inp) { if (on) inp.setAttribute('aria-activedescendant', on.id); else inp.removeAttribute('aria-activedescendant'); inp.setAttribute('aria-expanded', String(!!$('#pal-list'))); }   // no list when nothing matches
         if (S.ui.palKey) { const ls = $('.pal__list'); if (ls && S.ui.sel === 0) ls.scrollTop = 0; else if (on) on.scrollIntoView({ block: 'nearest' }); }
         S.ui.palKey = false;
       }
@@ -255,7 +268,22 @@
       if (r.name === 'setup' && r.a === 'read') paintRead(true);
       const touch = matchMedia('(pointer: coarse)').matches;
       if (fresh && !touch) { const af = $('[data-autofocus]'); if (af) af.focus(); }
+      // a menu that opens takes focus on its first item; one that closes gives it back to its button
+      if (S.ui.menu !== S.ui.wasMenu) {
+        const was = S.ui.wasMenu; S.ui.wasMenu = S.ui.menu;
+        if (S.ui.menu) { const m = $('.has-pop [role="menu"] [role^="menuitem"]'); if (m) m.focus(); }
+        else if (was && lost()) focusOn(`[data-act="menu"][data-id="${CSS.escape(was)}"]`);
+      }
+      // a file that opens in the panel: focus its name; the panel closing: back to what opened it; a new page: its heading
+      const fileNow = open ? r.b : null;
+      if (fileNow !== S.ui.wasFile) {
+        const had = S.ui.wasFile; S.ui.wasFile = fileNow;
+        if (fileNow && !S.ui.modal) focusHead('#panel .drawer h2');
+        else if (had && !fileNow && lost()) focusOn(back);
+      }
+      if (fresh && lost() && !S.ui.modal) focusHead('#app h1');
       if (S.ui.modal !== S.ui.wasModal) {
+        if (!S.ui.modal && S.ui.wasModal && lost() && !focusOn(back)) focusHead('#app h1');   // a dialog closed: back to what opened it
         S.ui.wasModal = S.ui.modal;
         const ov = $('#modal > .ds-overlay');
         if (ov) ov.classList.add('is-in');     // a dialog eases in when it opens, not each time its contents change
@@ -684,7 +712,7 @@
     const u = S.ui;
     const res = found(), list = flat(res), q = res.q;
     const say = q ? (list.length ? `${plural(list.length, 'result')} in ${plural(res.groups.length, 'group')}` : 'No results') : `${WH.FOLDERS.length} folders. Type to search them all.`;
-    const live = `<p class="ds-sr-only" id="pal-count" aria-live="polite">${say}</p>`;
+    const live = `<p class="ds-sr-only" id="pal-count">${say}</p>`;
     if (!list.length) return `${live}<div class="pal__none" role="status">${ic('search')}<b>Nothing matches “${h(u.search.trim())}”</b><span>Check the spelling, or try a folder name, a kind of file like “logo”, or a word from it.</span>${btn('Clear the search', { size: 'sm', act: 'pal-clear' })}</div>`;
     const sel = Math.max(0, Math.min(u.sel, list.length - 1));
     const cur = list[sel];
@@ -753,7 +781,7 @@
   function label(f, i) {
     const fs = filesIn(f.id);
     const up = fs.filter((x) => x.state === 'up').length;
-    return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? '<span class="shoptag">ShopOS</span>Set up for you' : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
+    return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? `<span class="ds-badge shoptag">ShopOS</span>${h(f.inside)}` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
   }
   // What you can do from the overview: four labelled pills under the search.
   function actions() {
@@ -789,7 +817,7 @@
   // A small brief to one of the ShopOS studios: what you need, which studio, and files from the Warehouse if you like
   function briefBox() {
     const b = S.ui.brief, e = S.ui.errs;
-    if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><span class="nextcard__ok" aria-hidden="true">${ic('tick')}</span><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(b.to)}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
+    if (b.state === 'sent') return `<section class="brief brief--sent" aria-labelledby="brief-h"><div class="brief__done${A('brief', ' is-in')}" role="status"><div><h2 id="brief-h" tabindex="-1">Brief sent to ${h(b.to)}</h2><p>They usually reply within a working day, by email to ${h(WH.USER.email)}.</p></div></div>${btn('Write another brief', { act: 'brief-again' })}</section>`;
     const busy = b.state === 'sending';
     const err = (k) => (e[k] ? `<p class="ds-hint fld__err${A('err')}" id="note-${k}" role="alert">${h(e[k])}</p>` : '');
     const chips = b.files.map((id) => { const x = fileById(id); return x ? `<li class="attch"><span class="attch__n">${h(x.name)}</span><button type="button" class="attch__x" data-act="brief-unattach" data-id="${x.id}" aria-label="Remove ${h(x.name)}">${ic('x')}</button></li>` : ''; }).join('');
@@ -799,7 +827,7 @@
         <div class="ds-field fld brief__need ${e.bneed ? 'is-error' : ''}"><label class="ds-label" for="in-bneed">What do you need?</label><div class="ds-input ds-input--lg"><input id="in-bneed" type="text" value="${h(b.text)}" placeholder="A reel for the Friday offer" data-bind="brief.text" data-err="bneed" data-enter="brief-send" ${e.bneed ? 'aria-invalid="true" aria-describedby="note-bneed"' : ''} ${busy ? 'disabled' : ''} autocomplete="off" maxlength="140"></div>${err('bneed')}</div>
         <div class="ds-field fld brief__studio ${e.bstudio ? 'is-error' : ''}"><label class="ds-label" for="in-bstudio">Studio</label><div class="ds-select"><select id="in-bstudio" data-bind="brief.studio" data-err="bstudio" ${e.bstudio ? 'aria-invalid="true" aria-describedby="note-bstudio"' : ''} ${busy ? 'disabled' : ''}><option value="" ${b.studio ? '' : 'selected'}>Pick a studio</option>${WH.STUDIOS.map((st) => `<option value="${st.id}" ${b.studio === st.id ? 'selected' : ''}>${h(st.name)}: ${h(st.does)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div>${err('bstudio')}</div>
         <div class="brief__att">${chips ? `<ul class="attchs" aria-label="Attached from the Warehouse">${chips}</ul>` : ''}${btn(b.files.length ? 'Attach more' : 'Attach from the Warehouse', { kind: 'tertiary', icon: 'clip', act: 'brief-attach', disabled: busy, attrs: 'aria-haspopup="dialog"' })}<span class="brief__opt">Optional</span></div>
-        <div class="brief__send">${btn(busy ? 'Sending' : 'Send', { kind: 'primary', size: 'lg', act: 'brief-send', icon: busy ? '' : 'send', loading: busy })}</div>
+        <div class="brief__send">${btn(busy ? 'Sending' : 'Send', { kind: 'secondary', size: 'lg', act: 'brief-send', icon: busy ? '' : 'send', loading: busy })}</div>
       </form>
     </section>`;
   }
@@ -1069,7 +1097,7 @@
   const SHOP_COLS = {
     skill: [['Skill'], ['Updated', 'sm']],
     routine: [['Routine'], ['Runs', 'sm'], ['Last run', 'sm'], ['Next run']],
-    dashboard: [['Dashboard'], ['Where', 'sm'], ['']],
+    dashboard: [['Dashboard'], ['Where', 'sm'], ['Open']],
     workflow: [['Workflow'], ['Steps', 'sm']],
   };
   function shopMenu(x, cls = '') {
@@ -1088,13 +1116,13 @@
       if (x.kind === 'skill') return [`<span class="rt__sm muted" role="cell">${ago(x.added)}</span>`];
       if (x.kind === 'routine') return [`<span class="rt__sm" role="cell">${h(schedText(x.sched))}</span>`, `<span class="rt__sm muted" role="cell">${when(runAt(x.sched, -1))}</span>`, `<span role="cell" class="rt__next">${when(runAt(x.sched, 1))}</span>`];
       if (x.kind === 'dashboard') return [`<span class="rt__sm muted" role="cell">${h(x.tool)}</span>`, `<span role="cell">${btn('Open', { size: 'sm', act: 'dash-open', id: x.id, after: 'out', attrs: `aria-label="Open ${h(x.name)} in ${h(x.tool)}"` })}</span>`];
-      return [`<span class="rt__sm" role="cell"><ol class="wsteps wsteps--inline">${x.steps.slice(0, 3).map((t, i) => `<li><span class="wsteps__n">${i + 1}</span>${h(t)}</li>`).join('')}${x.steps.length > 3 ? `<li class="wsteps__more">and ${x.steps.length - 3} more</li>` : ''}</ol></span>`];
+      return [`<span class="rt__sm rt__steps" role="cell"><b>${plural(x.steps.length, 'step')}:</b> ${h(x.steps.join(', '))}</span>`];
     };
     return `<div class="rtable rtable--shop rtable--${f.kind}${A('grid', ' ds-appear')}" role="table" aria-label="${h(f.name)}">
       <div class="rt__row rt__head" role="row">${cols.map(([n, c]) => `<span role="columnheader" class="${c === 'sm' ? 'rt__sm' : ''}">${n}</span>`).join('')}<span role="columnheader"><span class="ds-sr-only">Actions</span></span></div>
       ${list.map((x) => { const open = S.ui.menu === 'row:' + x.id; return `<div class="rt__row${x.id === cur ? ' is-on' : ''}${x.isNew ? ' is-new' : ''}${open ? ' is-menu' : ''}" role="row">
         <span role="cell" class="rt__main"><button type="button" class="rt__open" data-act="open-file" data-id="${x.id}"><span class="rt__ic">${ic(f.icon)}</span><span class="rt__t"><span class="strong rt__n">${h(x.name)}</span><span class="rt__f">${h(x.desc)}</span></span></button></span>
-        ${cell(x).join('')}
+        ${cell(x).map((c, k) => c.replace('role="cell"', `role="cell" data-l="${cols[k + 1][0]}"`)).join('')}
         <span role="cell"><div class="has-pop">${iconbtn('more', `Actions for ${x.name}`, 'menu', `data-id="row:${x.id}" aria-expanded="${open}" aria-haspopup="menu"`)}${open ? shopMenu(x, 'pop--right' + (S.ui.menuUp ? ' pop--up' : '')) : ''}</div></span></div>`; }).join('')}
     </div>`;
   }
@@ -1177,7 +1205,7 @@
     else if (!all.length) body = `<div class="empty${A('grid', 'ds-appear')}">
         ${glitter()}
         <h2>Nothing in ${h(f.name)} yet</h2>
-        <p>${f.by ? `ShopOS sets ${h(f.name.toLowerCase())} up for you. You can add your own too.` : f.id === 'inspiration' ? 'Pictures and links for Claude and ChatGPT to follow.' : f.id === 'competitors' ? 'Add a competitor by name and website. We read what they post.' : `Drop files here and they’ll be ready for Claude and ChatGPT straight away.`}</p>
+        <p>${f.by ? `${h(f.blurb)} ${h(f.add)} to start.` : f.id === 'inspiration' ? 'Pictures and links for Claude and ChatGPT to follow.' : f.id === 'competitors' ? 'Add a competitor by name and website. We read what they post.' : `Drop files here and they’ll be ready for Claude and ChatGPT straight away.`}</p>
         <div class="row">${acts}</div></div>`;
     else if (S.ui.grp === 'proc') body = procPanel();
     else if (!list.length) body = `<p class="none${A('grid', ' ds-appear')}">Nothing here yet.</p>`;
@@ -1188,7 +1216,7 @@
       <a class="back" href="#/" data-act="home">${ic('left')}Warehouse</a>
       <div class="fhead${A('view', 'enter')}">
         ${cover(f, true)}
-        <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? '<p class="fhead__by"><span class="shoptag">ShopOS</span>Set up for you by ShopOS</p>' : useChip(f)}</div>
+        <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? '<p class="fhead__by"><span class="ds-badge shoptag">ShopOS</span>Set up for you</p>' : useChip(f)}</div>
         ${all.length || loading ? `<div class="fhead__tools"><div class="fhead__more">
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
           ${more}</div>${acts}</div>` : ''}
@@ -1253,7 +1281,7 @@
     return `<aside class="drawer" aria-label="${h(KIND[x.kind])} details">
       <div class="drawer__bar">${iconbtn('left', 'Previous', 'step-file', `data-id="-1" ${i <= 0 ? 'disabled' : ''}`)}${iconbtn('right', 'Next', 'step-file', `data-id="1" ${i < 0 || i >= list.length - 1 ? 'disabled' : ''}`)}<span class="xs muted num grow">${i >= 0 ? `${i + 1} of ${list.length}` : ''}</span>${iconbtn('x', 'Close', 'close-file')}</div>
       <div class="drawer__body${A('step', 'is-step')}">
-        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span><span class="shoptag">ShopOS</span></div>
+        <div class="drawer__kind"><span class="rt__ic" aria-hidden="true">${ic(f.icon)}</span><span class="ds-badge shoptag">ShopOS</span></div>
         <div class="drawer__name"><h2>${h(x.name)}</h2></div>
         <p class="drawer__desc">${h(x.desc)}</p>
         ${steps}
@@ -1306,7 +1334,7 @@
       const list = groups.length ? groups.map(([o, l]) => `<fieldset class="attgrp"><legend>${h(o.name)}</legend>${l.map((x) => `<label class="attrow" for="att-${x.id}"><input type="checkbox" id="att-${x.id}" data-act="att-tog" data-id="${x.id}" ${picked.includes(x.id) ? 'checked' : ''}><span class="attrow__th" aria-hidden="true">${thumb(x)}</span><span class="attrow__t"><span class="attrow__n">${h(x.name)}</span><span class="attrow__k">${KIND[x.kind]}</span></span></label>`).join('')}</fieldset>`).join('')
         : `<p class="none">Nothing matches “${h(S.ui.attq.trim())}”.</p>`;
       return shellOf({ size: 'lg', title: 'Attach from the Warehouse', sub: 'The studio gets a link to each file you pick.', body: `<div class="attdlg">${field('Find a file', 'attq', { bind: 'ui.attq', value: S.ui.attq, icon: 'search', ph: 'logo, menu, reel…', focus: true }).replace('data-bind="ui.attq"', 'data-bind="ui.attq" data-live')}<div class="attlist" data-scroll>${list}</div></div>`,
-        foot: `<span class="attdlg__n" aria-live="polite">${picked.length ? plural(picked.length, 'file') + ' picked' : 'None picked'}</span>${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn(picked.length ? `Attach ${plural(picked.length, 'file')}` : 'Attach', { kind: 'primary', size: 'lg', act: 'att-save' })}` });
+        foot: `<span class="attdlg__n">${picked.length ? plural(picked.length, 'file') + ' picked' : 'None picked'}</span>${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn(picked.length ? `Attach ${plural(picked.length, 'file')}` : 'Attach', { kind: 'primary', size: 'lg', act: 'att-save' })}` });
     }
     if (m === 'wh-delete') return shellOf({ title: `Delete ${h(S.brand.name)}’s Warehouse?`, sub: 'Every file goes with it, for everyone. This can’t be undone.', body: '', foot: `${btn('Keep it', { size: 'lg', act: 'close-modal' })}${btn('Delete the Warehouse', { kind: 'primary', size: 'lg', act: 'wh-delete-yes', cls: 'ds-btn--destructive' })}` });
     // The README: one page for the whole Warehouse. Its folders sit on the left as a tree (a folder with groups
@@ -1314,7 +1342,7 @@
     if (m === 'readme') {
       const sel = S.ui.rdm, [fid, grp] = sel.split(':'), f = sel === 'all' ? null : folder(fid);
       const row = (id, cls, inner) => `<button type="button" class="rdm__item ${cls}" role="tab" aria-selected="${sel === id}" aria-controls="rdm-pane" data-act="rdm-pick" data-id="${id}">${inner}</button>`;
-      const tag = (o) => (o.by ? '<span class="shoptag rdm__tag">ShopOS</span>' : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
+      const tag = (o) => (o.by ? '<span class="ds-badge shoptag rdm__tag">ShopOS</span>' : useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
       const inGrp = (o, g) => filesIn(o.id).filter((x) => groupOf(x) === g);
       const tree = WH.FOLDERS.map((o) => {
         const open = S.ui.rdmOpen === o.id && GROUPS[o.id];   // one folder open at a time; its chevron opens and closes it
@@ -1822,7 +1850,7 @@
       if (!desc) S.ui.errs.sedesc = f.kind === 'dashboard' ? 'Say what it tracks, in a few words.' : 'Say what it does, in a few words.';
       if ((f.kind === 'skill' || f.kind === 'workflow') && !steps.length) S.ui.errs.sesteps = 'Add at least one step.';
       if (f.kind === 'dashboard' && !/^[^\s.]+\.[^\s]+$/.test(url)) S.ui.errs.seurl = url ? 'That doesn’t look like a link.' : 'Paste the link to the dashboard.';
-      if (Object.keys(S.ui.errs).length) { anim.add('err'); return; }
+      if (Object.keys(S.ui.errs).length) { anim.add('err'); setTimeout(() => { const n = $('#in-' + Object.keys(S.ui.errs)[0]); if (n) n.focus(); }); return; }
       const fields = { name, desc };
       if (f.kind === 'skill') Object.assign(fields, { steps, text: `# ${name}\n\n${desc}\n\n## Steps\n${steps.map((t, i) => `${i + 1}. ${t}`).join('\n')}` });
       if (f.kind === 'workflow') Object.assign(fields, { steps, size: plural(steps.length, 'step') });
@@ -1852,7 +1880,7 @@
     'next-show': () => { S.next = 'open'; anim.add('next'); setTimeout(() => { const b = $('[data-act="next-hide"]'); if (b) b.focus(); }); },
     // the brief: attach, send, and start another
     'brief-attach': () => { Object.assign(S.ui, { modal: 'attach', attq: '', attSel: S.ui.brief.files.slice(), errs: {} }); },
-    'att-tog': (el) => { const id = el.dataset.id, l = S.ui.attSel, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); },
+    'att-tog': (el) => { const id = el.dataset.id, l = S.ui.attSel, i = l.indexOf(id); if (i < 0) l.push(id); else l.splice(i, 1); say(l.length ? `${plural(l.length, 'file')} picked` : 'None picked'); },
     'att-save': () => { S.ui.brief.files = S.ui.attSel.slice(); S.ui.modal = null; setTimeout(() => { const b = $('[data-act="brief-attach"]'); if (b) b.focus(); }); },
     'brief-unattach': (el) => { S.ui.brief.files = S.ui.brief.files.filter((id) => id !== el.dataset.id); setTimeout(() => { const b = $('[data-act="brief-attach"]'); if (b) b.focus(); }); },
     'brief-send': () => {
@@ -2022,6 +2050,22 @@
       e.preventDefault();
       const n = flat(found()).length;
       if (n) { S.ui.sel = (Math.min(S.ui.sel, n - 1) + (e.key === 'ArrowDown' ? 1 : n - 1)) % n; S.ui.palKey = true; render(); }
+      return;
+    }
+    const menu = e.target.closest && e.target.closest('[role="menu"]');
+    if (menu && ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const items = [...menu.querySelectorAll('[role^="menuitem"]:not([disabled])')], i = items.indexOf(e.target), n = items.length;
+      items[e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (i + (e.key === 'ArrowDown' ? 1 : n - 1)) % n].focus();
+      return;
+    }
+    if (menu && e.key === 'Tab') { e.preventDefault(); S.ui.menu = null; render(); return; }
+    if (e.key === 'Tab' && S.ui.modal) {   // a dialog keeps focus inside it
+      const box = $('#modal');
+      const fs = [...box.querySelectorAll('button:not([disabled]), [href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((n) => n.getClientRects().length);
+      const i = fs.indexOf(document.activeElement);
+      if (fs.length && e.shiftKey && i <= 0) { e.preventDefault(); fs[fs.length - 1].focus(); }
+      else if (fs.length && !e.shiftKey && (i === -1 || i === fs.length - 1)) { e.preventDefault(); fs[0].focus(); }
       return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k' && S.user && S.ready) { e.preventDefault(); if (S.ui.modal !== 'search') { ACT['search-open'](); render(); } return; }

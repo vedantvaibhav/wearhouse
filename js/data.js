@@ -62,10 +62,10 @@ WH.FOLDERS = [
   // Set up for the brand by ShopOS, not filed from the brand's own sources. They share the sleeve, the shelf and
   // the page with the folders above; what tells them apart is their colour (ink, like the ShopOS logo) and a
   // "ShopOS" tag. `kind` is what one item is, `one`/`many` how to count them, `add` the label of the add button.
-  { id: 'skills', by: 'shopos', ground: 'D', ink: 'W', name: 'Skills', icon: 'spark', kind: 'skill', one: 'skill', add: 'Add a skill', blurb: 'Skill files ShopOS set up for you. Claude and ChatGPT use them to do a job your way.', inside: 'Set up by ShopOS' },
-  { id: 'routines', by: 'shopos', ground: 'D', ink: 'W', name: 'Routines', icon: 'cal', kind: 'routine', one: 'routine', add: 'Add a routine', blurb: 'Jobs that run on a schedule, like the Monday plan and the Friday review.', inside: 'Set up by ShopOS' },
-  { id: 'dashboards', by: 'shopos', ground: 'D', ink: 'W', name: 'Dashboards', icon: 'chart', kind: 'dashboard', one: 'dashboard', add: 'Add a dashboard', blurb: 'Links to your own dashboards and trackers. They open where they live.', inside: 'Set up by ShopOS' },
-  { id: 'workflows', by: 'shopos', ground: 'D', ink: 'W', name: 'Workflows', icon: 'flow', kind: 'workflow', one: 'workflow', add: 'Add a workflow', blurb: 'Plans in steps, from setting up to your first win.', inside: 'Set up by ShopOS' },
+  { id: 'skills', by: 'shopos', ground: 'D', ink: 'W', name: 'Skills', icon: 'spark', kind: 'skill', one: 'skill', add: 'Add a skill', blurb: 'Skill files ShopOS set up for you. Claude and ChatGPT use them to do a job your way.', inside: 'Jobs done your way' },
+  { id: 'routines', by: 'shopos', ground: 'D', ink: 'W', name: 'Routines', icon: 'cal', kind: 'routine', one: 'routine', add: 'Add a routine', blurb: 'Jobs that run on a schedule, like the Monday plan and the Friday review.', inside: 'Jobs on a schedule' },
+  { id: 'dashboards', by: 'shopos', ground: 'D', ink: 'W', name: 'Dashboards', icon: 'chart', kind: 'dashboard', one: 'dashboard', add: 'Add a dashboard', blurb: 'Links to your own dashboards and trackers. They open where they live.', inside: 'Your numbers' },
+  { id: 'workflows', by: 'shopos', ground: 'D', ink: 'W', name: 'Workflows', icon: 'flow', kind: 'workflow', one: 'workflow', add: 'Add a workflow', blurb: 'Plans in steps, from setting up to your first win.', inside: 'Plans in steps' },
 ];
 
 /* The studios on ShopOS, from the studios on shopos.ai. A brief from the overview goes to one of them. */
