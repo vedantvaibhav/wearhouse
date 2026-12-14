@@ -63,7 +63,7 @@ WH.FOLDERS = [
 
 /* What onboarding reads, in order, and which folders each source fills. */
 WH.SOURCES = [
-  { id: 'website', name: 'Website', icon: 'globe', field: 'website', fills: { 'brand-kit': 9, images: 14, playbook: 5 } },
+  { id: 'website', name: 'Website', icon: 'globe', field: 'website', fills: { 'brand-kit': 15, images: 14, playbook: 5 } },
   { id: 'instagram', name: 'Instagram', icon: 'm-instagram', field: 'instagram', fills: { images: 15 } },
   { id: 'youtube', name: 'YouTube', icon: 'm-youtube', field: 'youtube', fills: { images: 3 } },
   { id: 'ads', name: 'Meta ad library', icon: 'm-meta', field: 'ads', fills: { ads: 12, competitors: 7 } },
@@ -90,12 +90,159 @@ WH.SOURCES = [
   }
 
   // Brand kit
+  // The website, as Claude sees it best: a recording of the whole page and a screenshot of each part. Every read makes them again.
+  const SITE = { source: 'oliopizza.com', website: true, tags: ['website'] };
+  add('brand-kit', 'website-recording.mp4', 'video', { ...SITE, img: 'assets/olio/site-recording.jpg?v=2', src: 'assets/olio/site-recording.mp4?v=2', duration: '0:13', size: '2.8 MB' });
+  add('brand-kit', 'website-home.png', 'image', { ...SITE, img: 'assets/olio/site-home.jpg', size: '1.2 MB', page: 'Home' });
+  add('brand-kit', 'website-menu.png', 'image', { ...SITE, img: 'assets/olio/site-menu.jpg', size: '1.4 MB', page: 'Menu' });
+  add('brand-kit', 'website-oven.png', 'image', { ...SITE, img: 'assets/olio/site-oven.jpg', size: '1.3 MB', page: 'Our oven' });
+  add('brand-kit', 'website-stores.png', 'image', { ...SITE, img: 'assets/olio/site-stores.jpg', size: '1.1 MB', page: 'Stores' });
+  add('brand-kit', 'website-phone.png', 'image', { ...SITE, img: 'assets/olio/site-mobile.jpg?v=2', size: '0.9 MB', page: 'On a phone', device: 'phone' });
   add('brand-kit', 'logo-primary.svg', 'logo', { size: '14 KB', variant: 'ink', tags: ['logo'] });
   add('brand-kit', 'logo-reversed.svg', 'logo', { size: '14 KB', variant: 'reversed', tags: ['logo'] });
   add('brand-kit', 'logo-mark.svg', 'logo', { size: '6 KB', variant: 'mark', tags: ['logo'] });
   add('brand-kit', 'colours.json', 'palette', { size: '1 KB', tags: ['colour'] });
   add('brand-kit', 'type.md', 'doc', { size: '2 KB', tags: ['type'], text: '# Type\n\nHeadlines are set in Recoleta, tight, sentence case.\nEverything else is Manrope at 400 and 500.\n\n- Never set body copy in Recoleta.\n- Prices are always Manrope, tabular figures.\n- One exclamation mark per poster, at most.' });
-  add('brand-kit', 'design.md', 'doc', { size: '6 KB', tags: ['guide'], text: '# Olio Pizza · design notes\n\nWarm, loud, a little cheeky. Photographs do the talking: one pizza, shot from above, on dough-coloured paper.\n\n## Colour\nOven red leads. Dough is the page. Basil and Crust are accents, never backgrounds for body copy.\n\n## Layout\nBig headline top-left, price bottom-right, logo mark in a corner at 8% of the width.\n\n## Do not\nNo stock photos of people laughing at salad. No drop shadows on the logo.' });
+  add('brand-kit', 'DESIGN.md', 'doc', { size: '5 KB', tags: ['guide'], spec: true, text: `---
+version: alpha
+name: Olio Pizza
+description: A wood-fired pizzeria in Bengaluru. Warm, loud, a little cheeky.
+colors:
+  primary: "#C8402A"
+  on-primary: "#FFFFFF"
+  neutral: "#F1E4CF"
+  surface: "#FBF4E8"
+  ink: "#2A1712"
+  ink-muted: "#6B4A3D"
+  secondary: "#2F5D3A"
+  tertiary: "#E7A94F"
+  on-tertiary: "#7A2D1C"
+  char: "#7A2D1C"
+typography:
+  display:
+    fontFamily: Recoleta
+    fontSize: 5.75rem
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: -0.035em
+  headline:
+    fontFamily: Recoleta
+    fontSize: 3.75rem
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: -0.03em
+  title:
+    fontFamily: Recoleta
+    fontSize: 1.375rem
+    fontWeight: 700
+    lineHeight: 1.1
+  body:
+    fontFamily: Manrope
+    fontSize: 1.0625rem
+    fontWeight: 400
+    lineHeight: 1.55
+  label-caps:
+    fontFamily: Manrope
+    fontSize: 0.8125rem
+    fontWeight: 700
+    letterSpacing: 0.14em
+  price:
+    fontFamily: Manrope
+    fontSize: 1rem
+    fontWeight: 700
+    fontFeature: "tnum"
+rounded:
+  sm: 12px
+  md: 22px
+  lg: 28px
+  full: 999px
+spacing:
+  xs: 8px
+  sm: 12px
+  md: 24px
+  lg: 56px
+  xl: 96px
+motion:
+  hover:
+    duration: 150ms
+    timingFunction: ease-out
+  reveal:
+    duration: 400ms
+    timingFunction: cubic-bezier(0.2, 0.8, 0.2, 1)
+components:
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
+    typography: "{typography.price}"
+    rounded: "{rounded.full}"
+    height: 50px
+    padding: 0 26px
+  button-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.ink}"
+    rounded: "{rounded.full}"
+    height: 50px
+    padding: 0 26px
+  card-menu:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.md}"
+    padding: 20px
+  badge-offer:
+    backgroundColor: "{colors.tertiary}"
+    textColor: "{colors.on-tertiary}"
+    rounded: "{rounded.full}"
+    size: 132px
+  section-dark:
+    backgroundColor: "{colors.char}"
+    textColor: "{colors.neutral}"
+---
+
+## Overview
+
+Olio feels like the oven: warm, loud and a little cheeky. Pages sit on Dough, the colour of the paper the pizzas are served on. One big serif headline does the shouting; the photographs do the rest. Every screen should make someone hungry within a second.
+
+## Colors
+
+- **Oven red (#C8402A):** the brand. Headlines, prices, and every button that orders food. White text on it passes AA (4.97:1).
+- **Dough (#F1E4CF):** the page. Body text on it is Ink (13.6:1). Oven red text on Dough is for 24px and up only (3.96:1).
+- **Basil (#2F5D3A):** small labels and eyebrows. Never a background.
+- **Crust (#E7A94F):** offers and badges, with Char text on top (4.59:1).
+- **Char (#7A2D1C):** the one dark section per page, with Dough text (7.54:1).
+
+## Typography
+
+Headlines are Recoleta, bold, tight and in sentence case. Everything else is Manrope at 400 and 700. Prices are always Manrope with tabular figures. Eyebrows are Manrope caps, tracked out, in Basil.
+
+## Layout
+
+A 1240px column with 32px gutters. Sections breathe: 96px top and bottom. The hero is text on the left and one round pizza on the right. Menus are four across on desktop and one on phones.
+
+## Shapes
+
+Soft and round, like dough. Cards 22px, photos 28px, buttons fully round. No sharp corners anywhere.
+
+## Motion & Micro-interaction
+
+Quick and warm. Hovers take 150ms. Sections fade up once as they arrive, in 400ms. Nothing loops except the oven video.
+
+## Voice & Content Strategy
+
+Short, proud and a bit playful. Say the number: 485°C, 90 seconds, 30 minutes. One exclamation mark per page, at most. Talk about the oven and the dough, never about "quality ingredients".
+
+## Components
+
+- **Buttons:** button-primary for ordering ("Order now", "Grab the deal"), button-secondary for everything else.
+- **Menu cards:** card-menu, a square photo on top, the name in Recoleta and the price in Oven red.
+- **Offer badge:** badge-offer, round and tilted -12°, with one number in it.
+
+## Do's and Don'ts
+
+- Do shoot one pizza from above, on Dough-coloured paper.
+- Do put the price bottom right.
+- Don't use stock photos of people laughing at salad.
+- Don't put a drop shadow on the logo, or set body copy in Recoleta.
+- Don't use Basil or Crust as the background for body text.` });
   add('brand-kit', 'brand-guidelines.pdf', 'pdf', { size: '4.2 MB', tags: ['guide'], cover: 'guide' });
   add('brand-kit', 'pattern-checker.svg', 'image', { size: '9 KB', tags: ['pattern'], pattern: true });
   add('brand-kit', 'menu-template.pdf', 'pdf', { size: '1.1 MB', tags: ['template'], cover: 'menu' });
@@ -194,7 +341,7 @@ WH.SOURCES = [
 
   // Every folder has a README: what goes in it, and how Claude and ChatGPT use it. It stays at the top.
   const README = {
-    'brand-kit': 'Brand kit\n\nThe logo, the colours, the type, and what pictures are made with: characters, poses and backgrounds.\n\n- Claude and ChatGPT read the kit before every picture or line of copy.\n- Change a colour here and it changes everywhere.\n- Only owners can change the logo.',
+    'brand-kit': 'Brand kit\n\nThe logo, the colours, the type, and what pictures are made with: characters, poses and backgrounds.\n\n- The website is always here: a recording of the whole site and a screenshot of each page, made again on every read.\n- DESIGN.md holds the colours, type and components as tokens, in Google’s DESIGN.md format.\n- Claude and ChatGPT read the kit before every picture or line of copy.\n- Change a colour here and it changes everywhere.\n- Only owners can change the logo.',
     images: 'Media\n\nEvery picture and clip of Olio Pizza, and how it sounds: product shots, the oven, the team, reels, voice-overs.\n\n- Voice holds the tone of voice, the words we use and avoid, and the voice-overs.\n- Pictures marked Good example show what good looks like. Bad example shows what to avoid.\n- A picture added through Claude waits for an owner before the AI uses it.\n- Licensed photos are kept here but never given to the AI.',
     ads: 'Ads\n\nEvery ad that has run on Meta, with how it did.\n\n- Winners are the ads to learn from: one pizza, one price, one line.\n- The AI reads these when it writes or designs a new ad.',
     competitors: 'Competitors\n\nWho else sells pizza in Bengaluru and what they post.\n\n- Add a competitor with its name and website. We read what they post.\n- This folder is Search only: you can search it, but Claude and ChatGPT do not load it when they make something.\n- Use it to find gaps, not to copy.',
@@ -202,8 +349,8 @@ WH.SOURCES = [
     inspiration: 'Moodboards\n\nLooks to follow, made from our own pictures and links we like.\n\n- The AI reads three things from a board: the mood, the pose type and the palette.\n- Start a board with New moodboard, or drop pictures here.',
     playbook: 'Rules\n\nWhat Claude and ChatGPT read first, before they make anything. How the brand sounds lives in Media › Voice.\n\n- Read this first stays at the top. Keep it short.\n- A rule applies to the whole brand or to one folder.\n- The AI reads the approved version. A draft or a rule added via Claude waits for an owner.\n- Notes need no approval.',
   };
-  WH.README = '# Olio Pizza’s Warehouse\n\nEverything Claude and ChatGPT know about Olio Pizza, in seven folders. They read this page first, then the folders it points to.\n\n- Anyone you invite can add files. What Claude adds waits for an owner.\n- Share the MCP link to give someone’s Claude or ChatGPT the whole Warehouse.\n\n'
-    + WH.FOLDERS.map((fo) => { const [name, ...rest] = README[fo.id].split('\n'); return `## ${name}\n${rest.join('\n')}`; }).join('\n\n');
+  WH.READMES = README;   // one section per folder: the README page lists them on the left
+  WH.README_INTRO = '# Olio Pizza’s Warehouse\n\nEverything Claude and ChatGPT know about Olio Pizza, in seven folders. They read this page first, then the folders it points to.\n\n- Anyone you invite can add files. What Claude adds waits for an owner.\n- Share the MCP link to give someone’s Claude or ChatGPT the whole Warehouse.';
 
   // when each was filed: spread over the last day, in a fixed shuffled order
   files.forEach((f) => { f.added = mins(4 + Math.round(rnd() * 1380)); });

@@ -21,9 +21,12 @@
     'm-meta': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0866FF" d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg>',
     'm-claude': `<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#D97757" stroke-width="2.3" stroke-linecap="round">${[10.4, 7.6, 9.4, 8, 10.8, 7.2, 9.8, 8.4, 10.2, 7.4, 9, 8.2].map((r, k) => { const a = (k * 30 - 90) * Math.PI / 180; return `<path d="M12 12L${(12 + Math.cos(a) * r).toFixed(2)} ${(12 + Math.sin(a) * r).toFixed(2)}"/>`; }).join('')}</g></svg>`,
     'm-chatgpt': '<svg class="mark mark--ink" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>',
+    'm-figma': '<svg class="mark" viewBox="0 0 38 57" aria-hidden="true"><path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/><path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/><path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/><path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/><path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/></svg>',
+    'm-notion': '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="2.5" width="18" height="19" rx="3.2" fill="#fff" stroke="#111" stroke-width="1.7"/><path d="M8.6 16.6V7.6l6.8 8.9V7.4" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   };
   // icons this app needs that the icon set does not have, built the same way (so they animate the same way)
   const MORE = {
+    folder: '<svg class="ds-icon" data-icon="folder" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" pathLength="1"/></g></svg>',
     slash: '<svg class="ds-icon" data-icon="slash-square" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m14.5 7.5-5 9"/></svg>',
     md: '<svg class="ds-icon" data-icon="markdown" data-motion="pop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M6 15V9l2.5 3L11 9v6"/><path d="M17 9v6"/><path d="m14.5 12.5 2.5 2.5 2.5-2.5"/></svg>',
     filter: '<svg class="ds-icon" data-icon="list-filter" data-motion="draw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="ds-icon__a"><path d="M3 6h18" pathLength="1" style="--i:0"/><path d="M7 12h10" pathLength="1" style="--i:1"/><path d="M10 18h4" pathLength="1" style="--i:2"/></g></svg>',
@@ -82,8 +85,9 @@
     ...seed(),
     seen: new Set(),                              // folders already opened this session (they load once)
     read: null,                                   // the live read during set-up
+    imp: {},                                      // what was imported, by source: 'run' or 'done'
     flow: null,
-    ui: { key: null, menu: null, att: 'all', tr: 'all', scope: 'all', pedit: false, ptext: '', compare: null, procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' } },
+    ui: { key: null, menu: null, att: 'all', tr: 'all', scope: 'all', pedit: false, ptext: '', compare: null, procText: '', grpNext: null, modal: null, fileId: null, rename: '', sort: 'new', kit: 'files', grp: 'all', search: '', sel: 0, kind: 'all', email: '', code: '', resent: false, inv: '', invRole: 'editor', wname: '', uname: '', sign: null, magic: false, errs: {}, boot: null, booted: false, loading: null, drag: false, copied: '', link: '', bname: '', bitems: [], btab: 'upload', blink: '', morph: null, vt: false, hold: false, keep: false, failAt: null, conn: { tab: 'claude', state: 'idle' }, impApp: 'chatgpt', impText: '', impFiles: 0, rdm: 'all', rdmOpen: null },
   };
   if (S.apps.length) S.ui.conn = { tab: S.apps[0], state: 'ok' };
   const T = {};                                   // timers
@@ -113,7 +117,7 @@
   }
   function guard(r) {
     if (!S.user) return r.name === 'signin' ? null : '/signin';
-    if (!S.ready) return r.name === 'setup' && ['brand', 'read', 'connect'].includes(r.a) ? null : '/setup/brand';
+    if (!S.ready) return r.name === 'setup' && ['brand', 'read', 'import', 'connect'].includes(r.a) ? null : '/setup/brand';
     if (r.name === 'home') return null;
     if (r.name === 'settings') return SET.some(([id]) => id === r.a) ? null : '/settings/people';
     // LATER (2026-12-13): Needs attention, What the AI sees and Trash are switched off until the folders are signed off.
@@ -302,7 +306,7 @@
   }
   function view(r) {
     if (r.name === 'signin') return viewSignin();
-    if (r.name === 'setup') return r.a === 'brand' ? setupBrand() : r.a === 'read' ? setupRead() : setupConnect();
+    if (r.name === 'setup') return r.a === 'brand' ? setupBrand() : r.a === 'read' ? setupRead() : r.a === 'import' ? setupImport() : setupConnect();
     const page = { f: viewFolder, settings: viewSettings /* LATER: attention: viewAttention, ai: viewAI, trash: viewTrash */ }[r.name] || viewHome;
     return shell(page(r), r);
   }
@@ -394,12 +398,12 @@
       <form class="auth__card${A('block', 'is-draw')}" novalidate>${body}</form></div></div>`;
   }
 
-  /* ================= set-up: brand → read → connect ================= */
+  /* ================= set-up: brand → read → import → connect ================= */
   function setupShell(step, body) {
-    const steps = ['brand', 'read', 'connect'];
+    const steps = ['brand', 'read', 'import', 'connect'];
     const i = steps.indexOf(step);
     return `<div class="setup">
-      <header class="setup__top">${logo()}<div class="setup__dots" role="img" aria-label="Step ${i + 1} of 3">${steps.map((s, k) => `<i class="${k === i ? 'is-on' : k < i ? 'is-done' : ''}"></i>`).join('')}</div><div class="setup__right">${appearance()}</div></header>
+      <header class="setup__top">${logo()}<div class="setup__dots" role="img" aria-label="Step ${i + 1} of ${steps.length}">${steps.map((s, k) => `<i class="${k === i ? 'is-on' : k < i ? 'is-done' : ''}"></i>`).join('')}</div><div class="setup__right">${appearance()}</div></header>
       <main class="setup__main${anim.has('block') ? ' is-draw' : A('view', 'enter')}">${body}</main></div>`;
   }
   function setupBrand() {
@@ -437,14 +441,47 @@
         <span class="src__meta"></span>
         <span class="src__fix">${btn('Skip', { size: 'sm', kind: 'tertiary', act: 'read-skip', id: s.id })}${btn('Try again', { size: 'sm', act: 'read-retry', id: s.id })}</span>
         <span class="src__end">${cells()}<span class="src__tick">${ic('tick')}</span></span></li>`).join('')}</ul>
-      <div class="setup__foot">${btn('Back', { kind: 'tertiary', size: 'lg', act: 'setup-back', id: 'brand', icon: 'left' })}${btn('Continue', { kind: 'primary', size: 'lg', act: 'nav', id: '/setup/connect', disabled: !done, after: 'right', cls: A('done', 'popin') })}</div>`);
+      <div class="setup__foot">${btn('Back', { kind: 'tertiary', size: 'lg', act: 'setup-back', id: 'brand', icon: 'left' })}${btn('Continue', { kind: 'primary', size: 'lg', act: 'nav', id: '/setup/import', disabled: !done, after: 'right', cls: A('done', 'popin') })}</div>`);
   }
+  // Importing to the Warehouse: what the brand already keeps elsewhere, the way Wabi's onboarding asks for email,
+  // calendar and ChatGPT or Claude memories.
+  const IMPORTS = [
+    { id: 'ai', name: 'Your AI assistants', mark: 'm-claude', sub: 'ChatGPT, Claude, Muse, Instinct and others', verb: 'Import', got: 'Filed into Rules and Brand kit' },
+    { id: 'google', name: 'Google Drive and Gmail', sub: 'Brand decks, photo folders and agency briefs', mark: 'm-google', verb: 'Connect', got: '46 files' },
+    { id: 'notion', name: 'Notion', sub: 'Brand book, tone of voice and playbooks', mark: 'm-notion', verb: 'Connect', got: '9 pages' },
+    { id: 'figma', name: 'Figma', sub: 'Logos, type and brand components', mark: 'm-figma', verb: 'Connect', got: '14 components' },
+    { id: 'files', name: 'Files on this computer', sub: 'Logos, fonts, photos and PDFs', icon: 'upload', verb: 'Upload' },
+  ];
+  // The assistants a brand may already have taught: the two with logos, then the rest by name
+  const IMP_APPS = { chatgpt: 'ChatGPT', claude: 'Claude', muse: 'Muse', instinct: 'Instinct', other: 'Other' };
+  const impName = () => (S.ui.impApp === 'other' ? 'your assistant' : IMP_APPS[S.ui.impApp]);
+  const impMark = (id) => ic('m-' + id) || (id === 'other' ? `<span class="mark mark--ic">${ic('more')}</span>` : `<span class="mark mark--letter" aria-hidden="true">${IMP_APPS[id][0]}</span>`);
+  function impList() {
+    return `<ul class="imps">${IMPORTS.map((x) => {
+      const st = S.imp[x.id];
+      const mark = `<span class="imp__ic">${ic(x.mark || x.icon)}</span>`;
+      const end = st === 'done' ? `<span class="imp__got">${h(x.id === 'files' ? plural(S.ui.impFiles, 'file') : x.got)}</span><span class="connstate__ic is-ok imp__tick${A('imp-' + x.id, ' popin')}">${ic('tick')}</span>`
+        : st === 'run' ? `<span class="imp__got shimmer">${x.verb === 'Connect' ? 'Connecting' : 'Importing'}…</span>${cells()}`
+        : btn(x.verb, { size: 'sm', act: 'imp-go', id: x.id, attrs: `aria-label="${x.verb} ${h(x.name)}"` });
+      return `<li class="imp" data-state="${st || 'idle'}">${mark}<span class="imp__t"><span class="strong">${h(x.name)}</span><span class="xs muted">${h(x.sub)}</span></span><span class="imp__end">${end}</span></li>`;
+    }).join('')}</ul><input type="file" id="imp-files" multiple hidden accept="image/*,.pdf,.svg,.ttf,.otf,.woff,.woff2">`;
+  }
+  function setupImport() {
+    const any = IMPORTS.some((x) => S.imp[x.id] === 'done');
+    return setupShell('import', `
+      <h1>Import to your Warehouse</h1>
+      <p class="lead">Bring in what ${h(S.brand.name)} already keeps elsewhere. You choose what Warehouse can see.</p>
+      ${impList()}
+      <div class="setup__foot">${btn('Back', { kind: 'tertiary', size: 'lg', act: 'setup-back', id: 'read', icon: 'left' })}<span class="row">${any ? '' : btn('Skip for now', { kind: 'tertiary', size: 'lg', act: 'nav', id: '/setup/connect' })}${btn('Continue', { kind: 'primary', size: 'lg', act: 'nav', id: '/setup/connect', after: 'right' })}</span></div>`);
+  }
+  // What to paste into ChatGPT or Claude so it writes down what it knows (like Wabi's "Copy the prompt")
+  const impPrompt = () => `I’m setting up Warehouse, where my AI tools keep what they know about ${S.brand.name}. Write down everything you remember about ${S.brand.name}, in Markdown, under these headings: ## Voice and tone, ## Rules we follow, ## Products, ## People and partners, ## Work in progress. Use my own words where you have them. Leave out passwords, logins and anything private.`;
   function setupConnect() {
     return setupShell('connect', `
       <h1>Add it to Claude or ChatGPT</h1>
       <p class="lead">One link and one ID, and they work from ${h(S.brand.name)}’s folders.</p>
       ${connectBody()}
-      <div class="setup__foot">${btn('Back', { kind: 'tertiary', size: 'lg', act: 'setup-back', id: 'read', icon: 'left' })}<span class="row">${S.apps.length ? '' : btn('I’ll do this later', { kind: 'tertiary', size: 'lg', act: 'setup-finish' })}${btn('Open my Warehouse', { kind: 'primary', size: 'lg', act: 'setup-finish', after: 'right' })}</span></div>`);
+      <div class="setup__foot">${btn('Back', { kind: 'tertiary', size: 'lg', act: 'setup-back', id: 'import', icon: 'left' })}<span class="row">${S.apps.length ? '' : btn('I’ll do this later', { kind: 'tertiary', size: 'lg', act: 'setup-finish' })}${btn('Open my Warehouse', { kind: 'primary', size: 'lg', act: 'setup-finish', after: 'right' })}</span></div>`);
   }
 
   // The shelf in the read holds only the folders a source can fill (Moodboards is the brand's own).
@@ -906,6 +943,7 @@
         ${sec('People', `<ul class="members">${S.team.map(person).join('')}</ul>`, S.team.length)}`,
       warehouse: () => `${sec('Brand name', `<form class="invite" novalidate>${field('Brand name', 'wname', { bind: 'ui.wname', value: u.wname, enter: 'wname-save', auto: 'organization' })}${btn('Save', { kind: 'primary', size: 'lg', act: 'wname-save' })}</form>`)}
         ${sec('Warehouse ID', copyRow(S.brand.whId))}
+        ${sec('Import', `<p class="set__val">Bring in what ${h(S.brand.name)} keeps elsewhere. You choose what Warehouse can see.</p>${impList()}`)}
         ${sec('What we read', `<dl class="meta">${[['Website', S.brand.website], ['Instagram', S.brand.instagram], ['YouTube', S.brand.youtube], ['Meta ad library', S.brand.ads]].map(([k, v]) => `<div><dt>${k}</dt><dd>${v ? h(v) : '<span class="muted">Not added</span>'}</dd></div>`).join('')}</dl>
           <div class="set__acts">${btn('Read the brand again', { icon: 'sync', act: 'setup-again' })}</div>`)}
         <div class="set__acts">${btn('Delete this Warehouse', { icon: 'trash', act: 'modal', id: 'wh-delete', cls: 'ds-btn--destructive' })}</div>`,
@@ -973,10 +1011,36 @@
   }
   // Brand kit has tabs: its files, then its colours, type and logo, and what pictures are made with
   // (characters, poses, backgrounds), each on its own.
-  const KIT = [['files', 'Files'], ['identity', 'Identity'], ['colours', 'Colours'], ['type', 'Type'], ['logo', 'Logo'], ['characters', 'Characters'], ['poses', 'Poses'], ['backgrounds', 'Backgrounds']];
+  const KIT = [['files', 'Files'], ['identity', 'Identity'], ['website', 'Website'], ['colours', 'Colours'], ['type', 'Type'], ['logo', 'Logo'], ['characters', 'Characters'], ['poses', 'Poses'], ['backgrounds', 'Backgrounds']];
   const kitTabs = () => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="Brand kit">${KIT.map(([id, n]) => `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.kit === id}" data-act="kit" data-id="${id}">${n}</button>`).join('')}</div>`;
+  // Brand kit › Website: the recording and the page screenshots every read leaves behind
+  function sitePanel() {
+    const site = S.files.filter((x) => x.website), rec = site.find((x) => x.kind === 'video');
+    const pages = site.filter((x) => x.kind === 'image'), phone = pages.find((x) => x.device === 'phone'), desk = pages.filter((x) => x !== phone);
+    const url = h(S.brand.website);
+    if (!rec) return '';
+    const chip = (t) => `<span class="web__chip">${t}</span>`;   // labels sit on the pictures, not under them
+    const shot = (x, cls, label = x.page) => `<button type="button" class="web__shot ${cls}" data-act="open-file" data-id="${x.id}" aria-label="Open the ${h(label)} screenshot"><img src="${h(small(x.img))}" alt="" loading="lazy" decoding="async">${chip(h(label))}</button>`;
+    return `<div class="kit kit--web${A('grid', ' ds-appear')}">
+      <div class="web">
+        <button type="button" class="web__rec" data-act="open-file" data-id="${rec.id}" aria-label="Open the recording of ${url}">
+          <video src="${h(rec.src)}" poster="${h(rec.img)}" muted loop playsinline ${REDUCED.matches ? '' : 'autoplay'} preload="metadata" aria-hidden="true" tabindex="-1"></video>
+          ${chip('Web')}<span class="web__chip web__chip--end">${ic('play')}${h(rec.duration)}</span>
+        </button>
+        ${phone ? shot(phone, 'web__phone', 'Phone') : ''}
+        <div class="web__pages">${desk.map((x) => shot(x, '')).join('')}</div>
+      </div>
+      <div class="web__info">
+        <h2>The website</h2>
+        <p>Recorded and screenshotted on every read, so Claude and ChatGPT watch the real site before they design anything.</p>
+        <dl><div><dt>Site</dt><dd>${url}</dd></div><div><dt>Recorded</dt><dd>Dec 8</dd></div><div><dt>Length</dt><dd class="num">${h(rec.duration)}</dd></div><div><dt>Screenshots</dt><dd class="num">${pages.length}</dd></div></dl>
+      </div>
+    </div>`;
+  }
+
   function kitPanel(list, cur) {
     const b = S.brand;
+    if (S.ui.kit === 'website') return sitePanel();
     if (S.ui.kit === 'identity') return `<div class="kit kit--id${A('grid', ' ds-appear')}"><p class="idtext"><b>${h(b.name)}</b> is a wood-fired pizzeria in Bengaluru. Its line is <b>“Proper pizza, properly hot.”</b> It lives at <b>${h(b.website || 'its website')}</b>${b.instagram ? `, posts as <b>${h(b.instagram)}</b> on Instagram` : ''}${b.youtube ? ` and <b>${h(b.youtube)}</b> on YouTube` : ''}.</p><p class="xs muted">Last read from ${h(b.website || 'the website')} on Dec 8.</p><div class="set__acts">${btn('Read the brand again', { icon: 'sync', act: 'setup-again' })}</div></div>`;
     if (S.ui.kit === 'colours') return `<div class="kit kit--colours${A('grid', 'ds-appear-stagger')}">${b.palette.map((c) => `<button type="button" class="swatch ${S.ui.copied === c.hex ? 'is-done' : ''}" data-act="copy" data-id="${c.hex}" title="Copy ${c.hex}"><i style="background:${c.hex}">${S.ui.copied === c.hex ? ic('tick') : ''}</i><b>${h(c.name)}</b><span>${S.ui.copied === c.hex ? 'Copied' : c.hex}</span></button>`).join('')}</div>`;
     if (S.ui.kit === 'type') return `<div class="kit kit--type${A('grid', 'ds-appear-stagger')}">${b.fonts.map((f, i) => `<div class="face"><span class="face__aa ${i ? '' : 'face__aa--serif'}">Aa</span><div><b>${h(f.name)}</b><span>${h(f.use)}</span></div><span class="face__line ${i ? '' : 'face__aa--serif'}">${i ? 'Wood-fired, hand-stretched, delivered hot.' : 'Pizza worth the wait'}</span></div>`).join('')}</div>`;
@@ -1028,13 +1092,21 @@
   }
 
   /* ================= a file: the docked drawer ================= */
+  // Markdown, the little the Warehouse's documents use: headings, lists, **bold**, `code`, and a block of
+  // YAML tokens (a DESIGN.md's front matter) or a fenced block, shown as code
   function md(text) {
-    return text.split('\n').map((l) => {
-      if (/^# /.test(l)) return `<h3>${h(l.slice(2))}</h3>`;
-      if (/^## /.test(l)) return `<h4>${h(l.slice(3))}</h4>`;
-      if (/^(- |\d+\. )/.test(l)) return `<p class="li">${h(l.replace(/^- /, '• '))}</p>`;
-      return l.trim() ? `<p>${h(l)}</p>` : '';
-    }).join('');
+    const inl = (t) => h(t).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+    const out = [];
+    let code = null;
+    text.replace(/^---\n([\s\S]*?)\n---\n/, '```\n$1\n```\n').split('\n').forEach((l) => {   // front matter shows as a code block
+      if (/^```/.test(l)) { if (code) { out.push(`<pre class="doc__code">${h(code.join('\n'))}</pre>`); code = null; } else code = []; return; }
+      if (code) { code.push(l); return; }
+      if (/^# /.test(l)) out.push(`<h3>${inl(l.slice(2))}</h3>`);
+      else if (/^## /.test(l)) out.push(`<h4>${inl(l.slice(3))}</h4>`);
+      else if (/^(- |\d+\. )/.test(l)) out.push(`<p class="li">${inl(l.replace(/^- /, '• '))}</p>`);
+      else if (l.trim()) out.push(`<p>${inl(l)}</p>`);
+    });
+    return out.join('');
   }
   function panel(r) {
     const x = r.name === 'f' && r.b ? fileById(r.b) : null;
@@ -1045,7 +1117,7 @@
     return `<aside class="drawer" aria-label="File details">
       <div class="drawer__bar">${iconbtn('left', 'Previous file', 'step-file', `data-id="-1" ${i <= 0 ? 'disabled' : ''}`)}${iconbtn('right', 'Next file', 'step-file', `data-id="1" ${i < 0 || i >= list.length - 1 ? 'disabled' : ''}`)}<span class="xs muted num grow">${i >= 0 ? `${i + 1} of ${list.length}` : ''}</span>${iconbtn('x', 'Close', 'close-file')}</div>
       <div class="drawer__body${A('step', 'is-step')}">
-        ${x.text ? '' : x.kind === 'board' ? `<div class="board">${x.pics.map((p) => `<img src="${h(small(p))}" alt="" loading="lazy" decoding="async">`).join('')}</div>${(x.links || []).length ? `<div class="board__links">${x.links.map((u) => `<a class="board__ln" href="https://${h(u)}" target="_blank" rel="noopener">${ic('globe')}<span>${h(u)}</span></a>`).join('')}</div>` : ''}` : `<div class="drawer__pic drawer__pic--${x.kind}">${thumb(x, true)}</div>`}
+        ${x.text ? '' : x.kind === 'board' ? `<div class="board">${x.pics.map((p) => `<img src="${h(small(p))}" alt="" loading="lazy" decoding="async">`).join('')}</div>${(x.links || []).length ? `<div class="board__links">${x.links.map((u) => `<a class="board__ln" href="https://${h(u)}" target="_blank" rel="noopener">${ic('globe')}<span>${h(u)}</span></a>`).join('')}</div>` : ''}` : (x.src ? `<div class="drawer__pic drawer__pic--play"><video src="${h(x.src)}" poster="${h(x.img)}" controls playsinline preload="metadata"></video></div>` : `<div class="drawer__pic drawer__pic--${x.kind}">${thumb(x, true)}</div>`)}
         <div class="drawer__name"><h2>${h(x.name)}</h2>${iconbtn('edit', 'Rename', 'rename', `data-id="${x.id}"`)}</div>
         ${x.tags.length ? `<div class="tags">${x.tags.map((t) => `<span class="ds-tag">${h(t)}</span>`).join('')}</div>` : ''}
         ${approval(x)}
@@ -1078,10 +1150,44 @@
       <div class="ds-modal__header"><div class="ds-modal__text"><h3 class="ds-modal__title" id="mt">${o.title}</h3><p class="ds-modal__sub">${o.sub}</p></div></div>
       ${o.body ? `<div class="ds-modal__body">${o.body}</div>` : ''}${o.foot ? `<div class="ds-modal__footer ds-modal__footer--end">${o.foot}</div>` : ''}</div></div>`;
     if (m === 'wh-delete') return shellOf({ title: `Delete ${h(S.brand.name)}’s Warehouse?`, sub: 'Every file goes with it, for everyone. This can’t be undone.', body: '', foot: `${btn('Keep it', { size: 'lg', act: 'close-modal' })}${btn('Delete the Warehouse', { kind: 'primary', size: 'lg', act: 'wh-delete-yes', cls: 'ds-btn--destructive' })}` });
-    if (m === 'readme') return shellOf({ size: 'lg', title: 'README', sub: 'How this Warehouse works. Claude and ChatGPT read it before anything else.', body: `<div class="rdm"><div class="rdm__share"><span class="strong">MCP link</span><span class="xs muted">Share it so anyone’s Claude or ChatGPT can use the whole Warehouse.</span>${copyRow(mcpLink())}</div><div class="doc rdm__doc">${md(WH.README)}</div></div>`, foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
+    // The README: one page for the whole Warehouse. Its folders sit on the left as a tree (a folder with groups
+    // opens to show them); the README of the one picked reads on the right, with what is in it.
+    if (m === 'readme') {
+      const sel = S.ui.rdm, [fid, grp] = sel.split(':'), f = sel === 'all' ? null : folder(fid);
+      const row = (id, cls, inner) => `<button type="button" class="rdm__item ${cls}" role="tab" aria-selected="${sel === id}" aria-controls="rdm-pane" data-act="rdm-pick" data-id="${id}">${inner}</button>`;
+      const tag = (o) => (useOf(o.id) === 'search' ? '<span class="ds-badge ds-badge--gray rdm__tag">Search only</span>' : o.process ? '<span class="ds-badge ds-badge--success rdm__tag">Processed</span>' : '');
+      const inGrp = (o, g) => filesIn(o.id).filter((x) => groupOf(x) === g);
+      const tree = WH.FOLDERS.map((o) => {
+        const open = S.ui.rdmOpen === o.id && GROUPS[o.id];   // one folder open at a time; its chevron opens and closes it
+        const chev = GROUPS[o.id] ? `<span class="rdm__chev${open ? ' is-open' : ''}" data-act="rdm-tog" data-id="${o.id}" title="${open ? 'Close' : 'Open'} ${h(o.name)}">${ic('chevl')}</span>` : '<span class="rdm__chev"></span>';
+        return row(o.id, '', `${chev}${ic('folder')}<span>${h(o.name)}</span>${tag(o)}<b class="rdm__n num">${filesIn(o.id).length}</b>`)
+          + (open ? `<div class="rdm__kids${A('rdm-tree', ' is-in')}">${GROUPS[o.id].map(([g, n]) => row(`${o.id}:${g}`, 'rdm__item--sub', `${ic('folder')}<span>${h(n)}</span><b class="rdm__n num">${inGrp(o, g).length}</b>`)).join('')}</div>` : '');
+      }).join('');
+      const nav = `<nav class="rdm__nav" role="tablist" aria-orientation="vertical" aria-label="README sections"><p class="rdm__lbl">Warehouse</p>${row('all', '', `${ic('slash')}<span>Read me first</span>`)}<p class="rdm__lbl">Folders</p>${tree}</nav>`;
+      let pane;
+      if (f) {
+        const list = grp ? inGrp(f, grp) : filesIn(f.id);
+        const gname = grp ? GROUPS[f.id].find(([g]) => g === grp)[1] : '';
+        pane = `<div class="doc rdm__doc"><h3>${h(f.name)}${gname ? ` <span class="rdm__crumb">/ ${h(gname)}</span>` : ''}</h3>${md(WH.READMES[f.id].split('\n').slice(1).join('\n'))}</div>
+          <div class="rdm__files"><p class="rdm__fh"><b>Files</b><span class="num">${list.length}</span></p>${list.length ? `<ul>${list.slice(0, 30).map((x) => `<li>${ic({ video: 'videos', image: 'image', link: 'link' }[KIND_OF[x.kind]] || 'doc')}<span class="rdm__fn">${h(x.name)}</span><span class="xs muted">${KIND[x.kind] || 'File'}</span></li>`).join('')}</ul>${list.length > 30 ? `<p class="xs muted">and ${list.length - 30} more</p>` : ''}` : '<p class="xs muted">Nothing here yet.</p>'}</div>`;
+      } else pane = `<div class="doc rdm__doc">${md(WH.README_INTRO)}</div><div class="rdm__share"><span class="strong">MCP link</span><span class="xs muted">Share it so anyone’s Claude or ChatGPT can use the whole Warehouse.</span>${copyRow(mcpLink())}</div>`;
+      return shellOf({ size: 'xl', title: 'README', sub: 'How this Warehouse works. Claude and ChatGPT read it before anything else.',
+        body: `<div class="rdm">${nav}<div class="rdm__pane${A('rdm', ' is-step')}" id="rdm-pane" role="tabpanel">${pane}</div></div>`,
+        foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
+    }
+    if (m === 'import-ai') {
+      const app = S.ui.impApp, other = app === 'other', nm = impName(), err = S.ui.errs.imp;
+      return shellOf({ size: 'lg', title: 'Import from your AI assistants', sub: `Bring over what they already know about ${h(S.brand.name)}.`, body: `<div class="imp-dlg">
+        <div class="ds-tabs ds-tabs--underline conn__tabs" role="tablist" aria-label="Import from">${Object.keys(IMP_APPS).map((id) => `<button type="button" class="ds-tab" role="tab" aria-selected="${app === id}" data-act="imp-app" data-id="${id}">${impMark(id)}<span>${IMP_APPS[id]}</span></button>`).join('')}</div>
+        <ol class="steps">
+          <li><span class="steps__n">1</span><div><p class="strong">Copy the prompt</p>${copyRow(impPrompt())}</div></li>
+          <li><span class="steps__n">2</span><div><p class="strong">${other ? 'Paste it into a new chat with your assistant' : `Paste it into a new ${nm} chat`}</p><p class="muted">${other ? 'It' : nm} writes back what it remembers: the voice, the rules, the products and the people.</p></div></li>
+          <li><span class="steps__n">3</span><div><label class="strong" for="in-imp">Paste its answer here</label><textarea id="in-imp" class="ds-textarea imp-dlg__ta" rows="4" placeholder="## Voice and tone" data-bind="ui.impText" data-err="imp" ${err ? 'aria-invalid="true" aria-describedby="note-imp"' : ''} spellcheck="false">${h(S.ui.impText)}</textarea>${err ? `<p class="ds-hint fld__err${A('err')}" id="note-imp" role="alert">${h(err)}</p>` : ''}</div></li>
+        </ol></div>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Import', { kind: 'primary', size: 'lg', act: 'imp-save' })}` });
+    }
     if (m === 'ai-input') return shellOf({ title: 'The exact input', sub: `What Claude and ChatGPT get ${S.ui.scope === 'all' ? 'for the whole brand' : 'for ' + h(folder(S.ui.scope).name)}, word for word.`, body: `<pre class="aiin" tabindex="0">${h(aiInput())}</pre>`, foot: btn('Done', { kind: 'primary', size: 'lg', act: 'close-modal' }) });
     if (m === 'proc-edit') return shellOf({ title: 'What the AI pulls from each review', sub: 'New reviews use this from the moment you save. Reviews already read keep their tags.', body: `<form novalidate class="tfld"><label class="ds-label" for="in-proc">Instructions</label><textarea id="in-proc" class="ds-textarea prop__ta" rows="5" data-bind="ui.procText" data-autofocus>${h(S.ui.procText)}</textarea></form>`, foot: `${btn('Cancel', { size: 'lg', act: 'close-modal' })}${btn('Save', { kind: 'primary', size: 'lg', act: 'proc-save' })}` });
-    if (m === 'connect') return shellOf({ title: 'Use it in Claude or ChatGPT', sub: 'One link and one ID. That’s all they need.', body: connectBody(true) });
+    if (m === 'connect') return shellOf({ size: 'lg', title: 'Use it in Claude or ChatGPT', sub: 'One link and one ID. That’s all they need.', body: connectBody(true) });
     if (m === 'rename' || m === 'move') {
       const x = fileById(S.ui.fileId);
       if (!x) return '';
@@ -1198,6 +1304,9 @@
       ['Reading the sources', () => at('/setup/read', mid)],
       ['A source fails', () => at('/setup/read', () => { mid(); S.ui.failAt = 'instagram'; })],
       ['Everything read', () => at('/setup/read', () => { mid(); S.read = newRead(true); })],
+      ['Import what you have', () => at('/setup/import', () => { mid(); S.read = newRead(true); S.imp = {}; })],
+      ['Import from AI assistants', () => at('/setup/import', () => { mid(); S.read = newRead(true); S.imp = {}; S.ui.impText = ''; S.ui.modal = 'import-ai'; })],
+      ['Imported', () => at('/setup/import', () => { mid(); S.read = newRead(true); S.imp = { ai: 'done', google: 'done', notion: 'done' }; })],
       ['Add to Claude or ChatGPT', () => at('/setup/connect', () => { mid(); S.read = newRead(true); S.apps = []; S.ui.conn = { tab: 'claude', state: 'idle' }; })],
       ['Connected', () => at('/setup/connect', () => { mid(); S.read = newRead(true); S.apps = ['claude']; S.ui.conn = { tab: 'claude', state: 'ok' }; })],
     ] },
@@ -1234,7 +1343,7 @@
       // LATER: ['Editing a proposal', () => at('/attention/p1', inn, () => ACT['prop-edit']({ dataset: { id: 'p1' } }))],
       ['A draft rule waits', () => at(`/f/playbook/${WH.FILES.find((x) => x.draft).id}`, () => { inn(); S.seen.add('playbook'); S.ui.compare = WH.FILES.find((x) => x.draft).id; })],
       ['A picture waits', () => at(`/f/images/${WH.FILES.find((x) => x.status === 'waiting').id}`, () => { inn(); S.seen.add('images'); })],
-      ['The README', () => at('/', () => { inn(); S.ui.modal = 'readme'; })],
+      ['The README', () => at('/', () => { inn(); S.ui.modal = 'readme'; S.ui.rdm = 'all'; })],
       ['Rules as a table', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); })],
       ['Add a rule', () => at('/f/playbook', () => { inn(); S.seen.add('playbook'); ACT['rule-new'](); })],
       ['Voice in Media', () => at('/f/images', () => { inn(); S.seen.add('images'); S.ui.grpNext = 'voice'; })],
@@ -1296,6 +1405,12 @@
   function setPath(path, value) {
     const [root, key] = path.split('.');
     (root === 'brand' ? S.brand : S.ui)[key] = value;
+  }
+  // A source being imported: a moment of work, then what it brought in and a fuller meter
+  function impRun(id) {
+    S.imp[id] = 'run';
+    clearTimeout(T['imp-' + id]);
+    T['imp-' + id] = setTimeout(() => { S.imp[id] = 'done'; anim.add('imp-' + id); render(); }, 1400);
   }
   function closeFile() {
     const r = route();
@@ -1441,7 +1556,19 @@
       S.files = WH.FILES.map((f) => ({ ...f })).filter((f) => !gone.includes(f.source) && f.source !== 'Added by you');   // a new Warehouse has nothing of the user's yet
       S.ready = true; S.ui.booted = false; S.seen.clear(); save(); go('/'); return false;
     },
-    'setup-again': () => { S.ready = false; S.read = null; S.ui.menu = null; save(); go('/setup/brand'); return false; },
+    // import
+    'imp-go': (el) => {
+      const id = el.dataset.id;
+      if (id === 'ai') { Object.assign(S.ui, { modal: 'import-ai', impText: '', errs: {} }); return; }
+      if (id === 'files') { $('#imp-files').click(); return false; }
+      impRun(id);
+    },
+    'imp-app': (el) => { S.ui.impApp = el.dataset.id; },
+    'imp-save': () => {
+      if (!S.ui.impText.trim()) { S.ui.errs.imp = `Paste what ${impName()} wrote back.`; anim.add('err'); return; }
+      S.ui.modal = null; S.ui.errs = {}; impRun('ai');
+    },
+    'setup-again': () => { S.imp = {}; S.ui.impFiles = 0; S.ready = false; S.read = null; S.ui.menu = null; save(); go('/setup/brand'); return false; },
     // connect
     'conn-tab': (el) => { S.ui.conn = { tab: el.dataset.id, state: on(el.dataset.id) ? 'ok' : 'idle' }; anim.add('conn'); },
     'connect-open': (el) => { const t = el.dataset.id || S.apps[0] || 'claude'; S.ui.conn = { tab: t, state: on(t) ? 'ok' : 'idle' }; S.ui.modal = 'connect'; S.ui.menu = null; S.ui.errs = {}; },
@@ -1607,7 +1734,18 @@
       else S.files.push(t.file || { id: 'r' + Date.now(), folder: t.to, name: t.name, kind: /\.pdf$/.test(t.name) ? 'pdf' : /\.jpg$/.test(t.name) ? 'image' : 'doc', size: '1 KB', tags: [], added: Date.now(), source: 'Restored from the Trash', text: t.text, ...(t.kind === 'Rule' ? { group: 'rule', status: 'approved', ver: 1, applies: 'all' } : t.kind === 'Note' ? { group: 'note' } : {}) });
       toast(`Restored to ${goesTo(t)}`);
     },
-    modal: (el) => { S.ui.modal = el.dataset.id; S.ui.menu = null; S.ui.errs = {}; },
+    modal: (el) => { S.ui.modal = el.dataset.id; S.ui.menu = null; S.ui.errs = {}; S.ui.rdm = 'all'; S.ui.rdmOpen = null; },
+    'rdm-pick': (el) => {
+      const id = el.dataset.id, [fid, grp] = id.split(':');
+      if (!grp && GROUPS[fid] && S.ui.rdmOpen !== fid) { S.ui.rdmOpen = fid; anim.add('rdm-tree'); }   // picking a folder opens it and closes the other
+      if (S.ui.rdm === id) return;
+      S.ui.rdm = id; anim.add('rdm');
+    },
+    'rdm-tog': (el) => {
+      const fid = el.dataset.id;
+      if (S.ui.rdmOpen === fid) S.ui.rdmOpen = null;
+      else { S.ui.rdmOpen = fid; anim.add('rdm-tree'); }
+    },
     'close-modal': () => { closeModal(); return false; },
     overlay: (el, e) => { if (e.target === el) closeModal(); return false; },
     'toast-action': () => {
@@ -1695,7 +1833,7 @@
   window.addEventListener('dragover', (e) => { if (hasFiles(e)) e.preventDefault(); });
   window.addEventListener('dragleave', (e) => { if (!e.relatedTarget && S.ui.drag) { S.ui.drag = false; render(); } });
   window.addEventListener('drop', (e) => { if (!hasFiles(e)) return; e.preventDefault(); S.ui.drag = false; const r = route(); if (S.ui.modal !== 'board' && inApp() && r.name === 'f' && r.a === 'inspiration') ACT['board-new'](); else if (inApp() && r.name === 'f' && (r.a === 'competitors' || r.a === 'playbook')) { ACT[r.a === 'playbook' ? 'rule-new' : 'comp-new'](); render(); return; } if (S.ui.modal === 'board') boardFiles(e.dataTransfer.files); else if (inApp()) fileIn(e.dataTransfer.files); else render(); });
-  document.addEventListener('change', (e) => { if (e.target.id === 'in-rapp') S.ui.rapp = e.target.value; if (e.target.id === 'bfile') { boardFiles(e.target.files); e.target.value = ''; } });
+  document.addEventListener('change', (e) => { if (e.target.id === 'in-rapp') S.ui.rapp = e.target.value; if (e.target.id === 'bfile') { boardFiles(e.target.files); e.target.value = ''; } if (e.target.id === 'imp-files' && e.target.files.length) { S.ui.impFiles = e.target.files.length; e.target.value = ''; impRun('files'); render(); } });
   $('#file').addEventListener('change', (e) => { fileIn(e.target.files); e.target.value = ''; });
 
   let per = innerWidth > 620;
