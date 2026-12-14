@@ -1246,14 +1246,19 @@ a.arow__n:hover{text-decoration:underline}
 
 /* ================= the ShopOS panel: brief a studio, tickets, what ShopOS set up =================
    A button at the bottom right of the overview; it opens the side panel, the way a file does. */
-.hubfab{position:fixed;right:24px;bottom:24px;z-index:30;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 22px 0 18px;border:0;border-radius:var(--radius-full);background:var(--fg-primary);color:var(--bg-primary);font-size:var(--text-md);font-weight:var(--font-semibold);box-shadow:var(--shadow-elevation-3);cursor:pointer;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s,scale 150ms var(--motion-ease-out)}
+.hubfab{--sloosh:#fecc15;--sloosh-ink:#0a0a0a;--sloosh-eye:#fff;position:fixed;right:32px;bottom:32px;z-index:30;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:var(--radius-full);background:var(--sloosh);box-shadow:var(--shadow-elevation-3);cursor:pointer;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s,scale 150ms var(--motion-ease-out)}   /* Sloosh's yellow and ink: its brand mark, like the Claude and ChatGPT marks */
 .hubfab.is-in{animation:rise 360ms 200ms var(--motion-ease-out) both}
-.hubfab .ds-icon{width:18px;height:18px}
-.hubfab:active{scale:.97}
+.hubfab:active{scale:.94}
 .hubfab:focus-visible{outline:none;box-shadow:var(--ring),var(--shadow-elevation-3)}
-@media (hover:hover) and (pointer:fine){.hubfab:hover{background:color-mix(in srgb,var(--fg-primary) 86%,var(--bg-primary))}}
+.hubfab__eyes{display:flex;gap:5px}
+.hubfab__eyes i{display:grid;place-items:center;width:14px;height:16px;border-radius:50%;background:var(--sloosh-eye);transform-origin:center}
+.hubfab__eyes i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--sloosh-ink);transform:translate(calc(var(--lx,0) * 3px),calc(var(--ly,0) * 3.5px));transition:transform 120ms var(--motion-ease-out)}
+.hubfab__t{position:absolute;right:calc(100% + 10px);top:50%;padding:6px 12px;border-radius:var(--radius-full);background:var(--fg-primary);color:var(--bg-primary);font-size:var(--text-sm);line-height:var(--text-sm--lh);font-weight:var(--font-semibold);white-space:nowrap;pointer-events:none;opacity:0;transform:translate(6px,-50%);transition:opacity 150ms var(--motion-ease-standard),transform 200ms var(--motion-ease-out)}   /* says its name on hover */
+@media (hover:hover) and (pointer:fine){.hubfab:hover .hubfab__t{opacity:1;transform:translate(0,-50%)}.hubfab:hover .hubfab__eyes i{animation:blink 360ms 80ms var(--motion-ease-standard)}}
+.hubfab:focus-visible .hubfab__t{opacity:1;transform:translate(0,-50%)}
+@keyframes blink{40%{transform:scaleY(.1)}}
 .hubfab__dot,.hub__dot{flex:none;width:8px;height:8px;border-radius:var(--radius-full);background:var(--fg-brand-primary)}
-.hubfab__dot{position:absolute;top:6px;right:10px;box-shadow:0 0 0 2px var(--fg-primary)}
+.hubfab__dot{position:absolute;top:1px;right:1px;width:10px;height:10px;box-shadow:0 0 0 2px var(--bg-primary)}
 body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--motion-duration-fast) var(--motion-ease-standard),visibility 0s var(--motion-duration-fast)}   /* under the panel: out of the way and out of the tab order */
 .hub__bar h2{padding-left:8px}
 .hub__tabs{flex:none;padding:0 20px;gap:20px}
@@ -1269,7 +1274,7 @@ body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--mot
 .brief__ta{width:100%;min-height:104px;resize:vertical;font-size:var(--text-md)}
 .brief__att{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .brief__opt{color:var(--text-tertiary);font-size:var(--text-sm)}
-.ds-btn.brief__send{width:100%;justify-content:center}
+.hub__foot{grid-template-columns:minmax(0,1fr)}
 .attchs{display:flex;flex-wrap:wrap;gap:6px}
 .attch{display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 2px 0 12px;border-radius:var(--radius-full);background:var(--bg-tertiary);color:var(--text-primary);font-size:var(--text-sm);max-width:100%}
 .attch__n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1307,10 +1312,10 @@ body.panel-open .hubfab{opacity:0;visibility:hidden;transition:opacity var(--mot
 .nextitem__t span{font-size:var(--text-sm);line-height:var(--text-sm--lh);color:var(--text-secondary)}
 .ds-btn.hub__dash{width:100%;justify-content:center}
 @media (max-width:820px){
-  .hubfab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  .hubfab{right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   .hub .drawer__body{padding-bottom:32px}
 }
-@media (prefers-reduced-motion:reduce){.hubfab.is-in,.hub__sent.is-in,.ticket.is-new{animation:none}}
+@media (prefers-reduced-motion:reduce){.hubfab.is-in,.hub__sent.is-in,.ticket.is-new,.hubfab .hubfab__eyes i{animation:none}.hubfab__eyes i::after{transform:none}}
 
 /* ================= picking files for a brief ================= */
 .attdlg{display:flex;flex-direction:column;gap:12px}

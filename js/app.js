@@ -148,6 +148,9 @@
   // The folders ShopOS sets up (Skills, Routines, Dashboards, Workflows): one kind of item each, added and edited one at a time
   const shopOf = (id) => { const f = folder(id); return f && f.by === 'shopos' ? f : null; };
   const BRAND_FOLDERS = WH.FOLDERS.filter((f) => !f.by), SHOP_FOLDERS = WH.FOLDERS.filter((f) => f.by);
+  // The four ShopOS folders share one sleeve on the wall and one page, with a tab for each
+  const SHOP_CARD = { id: 'shopos', by: 'shopos', ground: 'D', ink: 'W', art: 'skills', name: 'Set up for you', inside: 'Skills, routines and more' };
+  const shopFiles = () => SHOP_FOLDERS.flatMap((x) => filesIn(x.id));
   const count = (f, n) => (f.one ? plural(n, f.one) : plural(n, 'file'));
   // When a routine runs: its days (0 is Sunday) and hour. Last and next are worked out from now.
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -233,7 +236,7 @@
     const r = route();
     const to = guard(r);
     if (to) { location.replace('#' + to); return; }
-    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : r.a}`;   // Settings is one place: its tabs do not re-enter it
+    const key = `${r.name}/${r.name === 'home' || r.name === 'settings' || r.name === 'ai' ? '' : shopOf(r.a) ? 'shopos' : r.a}`;   // the ShopOS tabs are one page too   // Settings is one place: its tabs do not re-enter it
     const fresh = key !== S.ui.key;
     if (fresh) { S.ui.key = key; enter(r); }
     const stage = r.name === 'signin' || r.name === 'setup' ? r.name : '';
@@ -407,7 +410,7 @@
     } else S.ui.boot = null;
     if (r.name === 'f' && !S.seen.has(r.a)) {
       S.ui.loading = r.a;
-      if (!S.ui.hold) T.load = setTimeout(() => { S.seen.add(r.a); S.ui.loading = null; anim.add('grid'); render(); }, 750);
+      if (!S.ui.hold) T.load = setTimeout(() => { (shopOf(r.a) ? SHOP_FOLDERS.map((x) => x.id) : [r.a]).forEach((id) => S.seen.add(id)); S.ui.loading = null; anim.add('grid'); render(); }, 750);
     } else { S.ui.loading = null; anim.add('grid'); }
     if (r.name === 'setup' && r.a === 'read') startRead(); else stopRead();
     S.ui.hold = false;
@@ -446,7 +449,7 @@
   }
   function cover(f, vt) {
     const no = String(WH.FOLDERS.indexOf(f) + 1).padStart(2, '0');
-    return `<span class="cover${f.by ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${count(f, filesIn(f.id).length)}</i></span></span>`;
+    return `<span class="cover${f.by ? ' cover--shop' : ''}" style="background:${WH.INK[f.ground]};color:${WH.INK[f.ink]}${vt ? ';view-transition-name:cover' : ''}" aria-hidden="true"><img src="${coverArt(f)}" alt="" decoding="async"><b class="cover__t">${h(f.name)}</b><span class="cover__m">${f.by ? '<i class="cover__by">ShopOS</i>' : `<i>${no}</i>`}<i class="cover__lead"></i><i>${f === SHOP_CARD ? plural(shopFiles().length, 'item') : count(f, filesIn(f.id).length)}</i></span></span>`;
   }
   // Grids and rows use the small copy of a picture (assets/olio/s); the drawer asks for the big one.
   const small = (src) => (src.startsWith('assets/olio/') ? src.replace('assets/olio/', 'assets/olio/s/') : src);
@@ -788,14 +791,13 @@
 
   /* ================= overview: the wall ================= */
   function sleeve(f, i) {
-    const fs = filesIn(f.id);
-    return `<a class="sleeve" href="#/f/${f.id}" data-act="open-folder" data-id="${f.id}" style="--i:${i}" aria-label="${h(f.name)}${f.by ? ', set up by ShopOS' : ''}, ${count(f, fs.length)}">
-      ${cover(f, S.ui.morph === f.id)}
+    const card = f === SHOP_CARD, fs = card ? shopFiles() : filesIn(f.id), to = card ? SHOP_FOLDERS[0].id : f.id;   // the ShopOS card opens on its first tab
+    return `<a class="sleeve" href="#/f/${to}" data-act="open-folder" data-id="${to}" style="--i:${i}" aria-label="${card ? `Set up for you by ShopOS: skills, routines, dashboards and workflows, ${plural(fs.length, 'item')}` : `${h(f.name)}, ${count(f, fs.length)}`}">
+      ${cover(f, S.ui.morph === to)}
       <span class="sleeve__pill">${fs.length ? 'Open' : f.add || 'Add the first file'}${ic('right')}</span></a>`;
   }
   function label(f, i) {
-    const fs = filesIn(f.id);
-    const up = fs.filter((x) => x.state === 'up').length;
+    const up = filesIn(f.id).filter((x) => x.state === 'up').length;
     return `<div class="label${f.by ? ' label--shop' : ''}" style="--i:${i}" aria-hidden="true"><span class="label__n">${h(f.name)}</span><span class="label__s${A('bump:' + f.id, 'bump')}">${up ? `Filing ${up}…` : f.by ? `${shopTag}${h(f.inside)}` : h(f.inside)}</span></div>`;   // what is in it; the count is on the sleeve (the sleeve's own label says all of this)
   }
   // What you can do from the overview: four labelled pills under the search.
@@ -812,7 +814,7 @@
   // A button at the bottom right of the overview opens it at the side, the way a file opens. A tab for each.
   const HUB = [['brief', 'New brief'], ['tickets', 'Tickets'], ['setup', 'Set up for you']];
   const TICKET = { sent: ['Sent', 'ds-badge--indigo'], reply: ['Replied', 'ds-badge--success'] };
-  const hubFab = () => `<button type="button" class="hubfab${A('arrive', ' is-in')}" data-act="hub-open" aria-expanded="${!!S.ui.hub}" aria-controls="hub">${ic('send')}<span>Brief a studio</span>${S.next === 'new' ? '<span class="hubfab__dot" aria-hidden="true"></span><span class="ds-sr-only">, and see what ShopOS set up for you</span>' : ''}</button>`;
+  const hubFab = () => `<button type="button" class="hubfab${A('arrive', ' is-in')}" data-act="hub-open" aria-label="Sloosh: brief a studio${S.next === 'new' ? ', and see what ShopOS set up for you' : ''}" aria-expanded="${!!S.ui.hub}" aria-controls="hub"><span class="hubfab__eyes" aria-hidden="true"><i></i><i></i></span><span class="hubfab__t" aria-hidden="true">Sloosh</span>${S.next === 'new' ? '<span class="hubfab__dot" aria-hidden="true"></span>' : ''}</button>`;
   function hubPanel() {
     const t = S.ui.hub, n = S.tickets.length;
     const body = t === 'tickets' ? ticketsTab() : t === 'setup' ? setupTab() : briefForm();
@@ -820,6 +822,7 @@
       <div class="drawer__bar hub__bar"><h2 id="hub-h" class="grow">ShopOS studios</h2>${iconbtn('x', 'Close', 'hub-close')}</div>
       <div class="ds-tabs ds-tabs--underline hub__tabs" role="tablist" aria-label="ShopOS studios">${HUB.map(([id, name]) => `<button type="button" class="ds-tab" role="tab" id="hubtab-${id}" aria-selected="${t === id}" aria-controls="hub-body" data-act="hub-tab" data-id="${id}">${name}${id === 'tickets' && n ? `<span class="tab__n num">${n}</span>` : ''}${id === 'setup' && S.next === 'new' ? '<span class="hub__dot" role="img" aria-label="new"></span>' : ''}</button>`).join('')}</div>
       <div class="drawer__body hub__body${A('hubtab', ' is-step')}" id="hub-body" role="tabpanel" aria-labelledby="hubtab-${t}">${body}</div>
+      ${t === 'brief' ? `<div class="drawer__foot hub__foot">${sendBtn()}</div>` : ''}
     </aside>`;
   }
   // A brief to one of the ShopOS studios: what you need, which studio, more if you like, and files from the Warehouse
@@ -835,9 +838,9 @@
         <div class="ds-field fld ${e.bstudio ? 'is-error' : ''}"><label class="ds-label" for="in-bstudio">Studio</label><div class="ds-select"><select id="in-bstudio" data-bind="brief.studio" data-err="bstudio" ${bad('bstudio')} ${busy ? 'disabled' : ''}><option value="" ${b.studio ? '' : 'selected'}>Pick a studio</option>${WH.STUDIOS.map((st) => `<option value="${st.id}" ${b.studio === st.id ? 'selected' : ''}>${h(st.name)}: ${h(st.does)}</option>`).join('')}</select>${ic('down').replace('class="ds-icon"', 'class="ds-icon ds-select__chevron"')}</div>${err('bstudio')}</div>
         <div class="tfld"><label class="ds-label" for="in-bmore">Anything else they should know <span class="fld__opt">Optional</span></label><textarea id="in-bmore" class="ds-textarea brief__ta" rows="4" data-bind="brief.more" placeholder="When you need it, where it will run, what to avoid" ${busy ? 'disabled' : ''}>${h(b.more)}</textarea></div>
         <div class="brief__att">${chips ? `<ul class="attchs" aria-label="Attached from the Warehouse">${chips}</ul>` : ''}${btn(b.files.length ? 'Attach more' : 'Attach from the Warehouse', { kind: 'tertiary', icon: 'clip', act: 'brief-attach', disabled: busy, attrs: 'aria-haspopup="dialog"' })}<span class="brief__opt">Optional</span></div>
-        ${btn(busy ? 'Sending' : 'Send the brief', { kind: 'primary', size: 'lg', act: 'brief-send', disabled: busy, icon: busy ? '' : 'send', loading: busy, cls: 'brief__send' })}
       </form>`;
   }
+  const sendBtn = () => { const busy = S.ui.brief.state === 'sending'; return btn(busy ? 'Sending' : 'Send the brief', { kind: 'primary', size: 'lg', act: 'brief-send', disabled: busy, icon: busy ? '' : 'send', loading: busy }); };
   // Every brief sent, newest first, with where it is up to
   function ticketsTab() {
     const s = S.ui.sent;
@@ -859,9 +862,9 @@
   function viewHome() {
     if (S.ui.boot === 'loading') return `<main class="wall"><div class="boot" role="status">${pixel(WH.FOLDERS.map((x) => x.id))}<span class="boot__t shimmer">Opening ${h(S.brand.name)}’s Warehouse…</span></div></main>`;
     const per = innerWidth > 620 ? 4 : 2; // four to a shelf, two on a phone; a shorter last shelf is centred
-    // the brand's own folders first, then the four ShopOS set up, on a shelf of their own
-    const rows = [];
-    [BRAND_FOLDERS, SHOP_FOLDERS].forEach((set) => { for (let k = 0; k < set.length; k += per) rows.push(set.slice(k, k + per).map((f) => [f, WH.FOLDERS.indexOf(f)])); });
+    // the brand's own folders, then one card for what ShopOS set up, beside Rules
+    const all = [...BRAND_FOLDERS, SHOP_CARD], rows = [];
+    for (let k = 0; k < all.length; k += per) rows.push(all.slice(k, k + per).map((f, j) => [f, k + j]));
     const hr = new Date().getHours();
     const hello = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
     return `<main class="wall${A('arrive', 'is-arriving')}">
@@ -870,7 +873,7 @@
         ${searchBtn('hero__search', 'lg')}
         ${actions()}
       </section>
-      <div class="shelves" style="--per:${per}">${rows.map((row, ri) => `<section class="shelf${row[0][0].by ? ' shelf--shop' : ''}" style="--r:${ri};--n:${row.length}" aria-label="${row[0][0].by ? 'Set up by ShopOS' : 'Your folders'}">
+      <div class="shelves" style="--per:${per}">${rows.map((row, ri) => `<section class="shelf" style="--r:${ri};--n:${row.length}" aria-label="Your folders">
         <div class="shelf__row">${row.map(([f, i]) => sleeve(f, i)).join('')}</div>
         <span class="plank"></span>
         <div class="shelf__labels">${row.map(([f, i]) => label(f, i)).join('')}</div></section>`).join('')}</div>
@@ -887,6 +890,7 @@
     reviews: [['review', 'Reviews'], ['report', 'Daily reports']],
   };
   const groupOf = (x) => (x.folder === 'reviews' ? x.kind : x.folder === 'images' ? (x.group === 'voice' ? 'voice' : x.kind === 'video' ? 'video' : 'image') : x.folder === 'playbook' ? x.group || 'rule' : x.kind === 'board' ? 'board' : 'ref');
+  const shopTabs = (fid) => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="Set up for you">${SHOP_FOLDERS.map((x) => `<a class="ds-tab" role="tab" aria-selected="${x.id === fid}" href="#/f/${x.id}" data-act="nav" data-id="/f/${x.id}">${h(x.name)}<span class="tab__n num">${filesIn(x.id).length}</span></a>`).join('')}</div>`;
   const groupTabs = (fid) => `<div class="ds-tabs ds-tabs--underline kit__tabs" role="tablist" aria-label="What is in ${h(folder(fid).name)}">${[['all', 'All'], ...GROUPS[fid]].map(([id, n]) => { const c = id === 'all' ? filesIn(fid).length : filesIn(fid).filter((x) => groupOf(x) === id).length; return `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === id}" data-act="grp" data-id="${id}">${n}<span class="tab__n num">${c}</span></button>`; }).join('')}${folder(fid).process ? `<button type="button" class="ds-tab" role="tab" aria-selected="${S.ui.grp === 'proc'}" data-act="grp" data-id="proc">Processing</button>` : ''}</div>`;
   function listOf(id) {
     return filesIn(id).filter((x) => !GROUPS[id] || S.ui.grp === 'all' || groupOf(x) === S.ui.grp).sort((a, b) => (S.ui.sort === 'name' ? a.name.localeCompare(b.name) : (b.pin ? 1 : 0) - (a.pin ? 1 : 0) || b.added - a.added));   // a pinned file (read this first) stays at the top
@@ -1239,13 +1243,13 @@
     return `<main class="page">
       <a class="back" href="#/" data-act="home">${ic('left')}Warehouse</a>
       <div class="fhead${A('view', 'enter')}">
-        ${cover(f, true)}
-        <div class="fhead__text"><h1>${h(f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? `<p class="fhead__by">${shopTag}Set up for you</p>` : useChip(f)}</div>
+        ${cover(f.by ? SHOP_CARD : f, true)}
+        <div class="fhead__text"><h1>${h(f.by ? SHOP_CARD.name : f.name)}</h1><p>${h(f.blurb)}</p>${f.by ? `<p class="fhead__by">${shopTag}Skills, routines, dashboards and workflows</p>` : useChip(f)}</div>
         ${all.length || loading ? `<div class="fhead__tools"><div class="fhead__more">
           ${all.length > 10 ? `<div class="has-pop">${iconbtn('filter', 'Sort', 'menu', `data-id="sort" aria-expanded="${S.ui.menu === 'sort'}" aria-haspopup="menu"`)}${S.ui.menu === 'sort' ? `<div class="ds-menu pop pop--right" role="menu"><div class="ds-menu__header">Sort by</div>${[['new', 'Newest first'], ['name', 'Name, A to Z']].map(([id, n]) => `<button type="button" class="ds-menu__item ${S.ui.sort === id ? 'is-selected' : ''}" role="menuitemradio" aria-checked="${S.ui.sort === id}" data-act="sort" data-id="${id}"><span>${n}</span>${S.ui.sort === id ? ic('tick') : ''}</button>`).join('')}</div>` : ''}</div>` : ''}
           ${more}</div>${acts}</div>` : ''}
       </div>
-      ${f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id) : ''}
+      ${f.by ? shopTabs(f.id) : f.id === 'brand-kit' && all.length ? kitTabs() : GROUPS[f.id] && all.length && !loading ? groupTabs(f.id) : ''}
       ${f.id === 'brand-kit' && !loading && all.length && S.ui.kit !== 'files' ? kitPanel(list, r.b) : body}
     </main>`;
   }
@@ -2138,6 +2142,16 @@
     if (e.altKey && S.flow && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ACT['flow-step']({ dataset: { id: e.key === 'ArrowRight' ? 1 : -1 } }); return; }
     if (r.name === 'f' && r.b && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); ACT['step-file']({ dataset: { id: e.key === 'ArrowRight' ? 1 : -1 } }); }
   });
+  // Sloosh's eyes follow the pointer, the way its logo's do
+  let eyes = 0;
+  document.addEventListener('pointermove', (e) => {
+    if (eyes || REDUCED.matches) return;
+    eyes = requestAnimationFrame(() => {
+      eyes = 0; const fab = $('.hubfab'); if (!fab) return;
+      const b = fab.getBoundingClientRect(), dx = e.clientX - (b.left + b.width / 2), dy = e.clientY - (b.top + b.height / 2), d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160);
+      fab.style.setProperty('--lx', (dx / d * k).toFixed(2)); fab.style.setProperty('--ly', (dy / d * k).toFixed(2));
+    });
+  }, { passive: true });
   // dropping files anywhere in the app
   const hasFiles = (e) => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
   const inApp = () => S.user && S.ready && !S.ui.modal;
